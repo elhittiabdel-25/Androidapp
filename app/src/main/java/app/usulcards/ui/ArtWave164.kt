@@ -326,14 +326,14 @@ internal fun DrawScope.fsaqiqaScene(a: ArtCtx) {
     film98(a, "fsaqiqa", List(4) { Shot(Offset(w * 0.5f, h * 0.55f), 1f) },
         { day164() },
         { p, f ->
-            qIcon("child", Offset(w * 0.7f, h * 0.66f), w * 0.14f, Qn.Person, f, a.t)
+            qIcon("child", Offset(w * 0.7f, h * 0.66f), w * 0.14f, DayInk, f, a.t)
             sheep26(Offset(w * 0.32f, h * 0.74f), w * 0.12f, Cloth164, f * seg(p, 0.1f, 0.25f))
             tagAt(a.tag("fsaqiqa0", 0, 0), Offset(w * 0.32f, h * 0.5f), f * seg(p, 0.05f, 0.2f))
             tagAt(a.tag("fsaqiqa0", 0, 1), Offset(w * 0.7f, h * 0.44f), f * seg(p, 0.25f, 0.4f))
             tagAt(a.tag("fsaqiqa0", 0, 2), Offset(w * 0.5f, h * 0.2f), f * seg(p, 0.55f, 0.7f), ink = ArtInk.Gold)
         },
         { p, f ->
-            qIcon("child", Offset(w * 0.5f, h * 0.68f), w * 0.14f, Qn.Person, f, a.t)
+            qIcon("child", Offset(w * 0.5f, h * 0.68f), w * 0.14f, DayInk, f, a.t)
             tagAt(a.tag("fsaqiqa1", 0, 0), Offset(w * 0.5f, h * 0.88f), f * seg(p, 0.05f, 0.2f))
             dots164(Offset(w * 0.86f, h * 0.3f), 7, w * 0.12f, w * 0.025f, (seg(p, 0.15f, 0.45f) * 7f).toInt(), f)
             tagAt(a.tag("fsaqiqa1", 0, 1), Offset(w * 0.14f, h * 0.44f), f * seg(p, 0.4f, 0.55f), ink = ArtInk.Gold)
@@ -341,7 +341,7 @@ internal fun DrawScope.fsaqiqaScene(a: ArtCtx) {
             tagAt(a.tag("fsaqiqa1", 0, 2), Offset(w * 0.82f, h * 0.5f), f * seg(p, 0.6f, 0.75f))
         },
         { p, f ->
-            qIcon("child", Offset(w * 0.75f, h * 0.48f), w * 0.1f, Qn.Person, f, a.t)
+            qIcon("child", Offset(w * 0.75f, h * 0.48f), w * 0.1f, DayInk, f, a.t)
             sheep26(Offset(w * 0.68f, h * 0.76f), w * 0.09f, Cloth164, f * seg(p, 0.1f, 0.2f))
             sheep26(Offset(w * 0.84f, h * 0.76f), w * 0.09f, Cloth164, f * seg(p, 0.15f, 0.25f))
             tagAt(a.tag("fsaqiqa2", 0, 0), Offset(w * 0.75f, h * 0.24f), f * seg(p, 0.1f, 0.25f))

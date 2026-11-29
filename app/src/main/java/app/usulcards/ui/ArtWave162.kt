@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
  * Prophet ﷺ only his named light; companions roundels; women covered silhouettes; Allah never drawn.
  */
 
+internal val DayInk = Color(0xFF3A3346)
 private val Mat162 = Color(0xFF3F9A5C)
 private val Sand162 = Color(0xFFCBB48A)
 
@@ -380,8 +381,8 @@ internal fun DrawScope.fsidScene(a: ArtCtx) {
             drawLine(Qn.Soil, Offset(w * 0.75f, h * 0.84f), Offset(w * 0.2f, h * 0.84f), w * 0.01f, alpha = f * 0.8f)
             val go = seg(p, 0.3f, 0.6f)
             val back = seg(p, 0.65f, 0.95f)
-            if (back <= 0f) walker153(Offset(mix(w * 0.75f, w * 0.25f, go), h * 0.58f), h * 0.14f, Qn.Person, f, a.t * 0.7f, -1f)
-            else figure(Offset(mix(w * 0.25f, w * 0.75f, back), h * 0.84f), h * 0.14f, Qn.Person, f, walk = a.t * 0.7f, face = 1f)
+            if (back <= 0f) walker153(Offset(mix(w * 0.75f, w * 0.25f, go), h * 0.58f), h * 0.14f, DayInk, f, a.t * 0.7f, -1f)
+            else figure(Offset(mix(w * 0.25f, w * 0.75f, back), h * 0.84f), h * 0.14f, DayInk, f, walk = a.t * 0.7f, face = 1f)
             tagAt(a.tag("fsid3", 0, 0), Offset(w * 0.5f, h * 0.24f), f * seg(p, 0.05f, 0.2f))
             tagAt(a.tag("fsid3", 0, 1), Offset(w * 0.5f, h * 0.94f), f * seg(p, 0.65f, 0.8f), ink = ArtInk.Gold)
         },
@@ -458,7 +459,7 @@ internal fun DrawScope.fsistisqaScene(a: ArtCtx) {
             sun12(Offset(w * 0.8f, h * 0.2f), w * 0.05f, f)
             dry(f)
             qIcon("tree", Offset(w * 0.75f, h * 0.68f), w * 0.14f, Color(0xFF8A7058), f, a.t)
-            dua153(Offset(w * 0.35f, h * 0.6f), w * 0.12f, Qn.Person, f * seg(p, 0.3f, 0.45f), a.t)
+            dua153(Offset(w * 0.35f, h * 0.6f), w * 0.12f, DayInk, f * seg(p, 0.3f, 0.45f), a.t)
             tagAt(a.tag("fsistisqa0", 0, 0), Offset(w * 0.45f, h * 0.18f), f * seg(p, 0.3f, 0.45f), ink = ArtInk.Gold)
             tagAt(a.tag("fsistisqa0", 0, 1), Offset(w * 0.6f, h * 0.94f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Ember)
         },

@@ -72,10 +72,10 @@ internal fun DrawScope.fstasirScene(a: ArtCtx) {
         { p, f ->
             qIcon("scale", Offset(w * 0.5f, h * 0.5f), w * 0.16f, Qn.Gold, f, a.t)
             tagAt(a.tag("fstasir0", 0, 0), Offset(w * 0.5f, h * 0.22f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Gold)
-            figure(Offset(w * 0.8f, h * 0.8f), h * 0.18f, Qn.Person, f)
+            figure(Offset(w * 0.8f, h * 0.8f), h * 0.18f, DayInk, f)
             sack153(Offset(w * 0.68f, h * 0.74f), w * 0.06f, f)
             tagAt(a.tag("fstasir0", 0, 1), Offset(w * 0.78f, h * 0.9f), f * seg(p, 0.3f, 0.45f))
-            figure(Offset(w * 0.2f, h * 0.8f), h * 0.18f, Qn.Person, f, face = 1f)
+            figure(Offset(w * 0.2f, h * 0.8f), h * 0.18f, DayInk, f, face = 1f)
             coins163(Offset(w * 0.32f, h * 0.8f), 2, w * 0.05f, f)
             tagAt(a.tag("fstasir0", 0, 2), Offset(w * 0.24f, h * 0.9f), f * seg(p, 0.55f, 0.7f))
         },
@@ -89,7 +89,7 @@ internal fun DrawScope.fstasirScene(a: ArtCtx) {
             tagAt(a.tag("fstasir1", 0, 2), Offset(w * 0.8f, h * 0.9f), f * seg(p, 0.6f, 0.75f))
         },
         { p, f ->
-            figure(Offset(w * 0.7f, h * 0.8f), h * 0.18f, Qn.Person, f)
+            figure(Offset(w * 0.7f, h * 0.8f), h * 0.18f, DayInk, f)
             for (k in 0 until 3) sack153(Offset(w * (0.36f + 0.1f * k), h * 0.74f), w * 0.06f, f)
             tagAt(a.tag("fstasir2", 0, 0), Offset(w * 0.5f, h * 0.24f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Jade)
             qIcon("lock", Offset(w * 0.46f, h * 0.52f), w * 0.09f, Qn.Rose, f * seg(p, 0.45f, 0.6f), a.t)
@@ -167,8 +167,8 @@ internal fun DrawScope.fsmuzaraaScene(a: ArtCtx) {
         { day163() },
         { p, f ->
             plot163(w * 0.25f, w * 0.75f, h * 0.8f, Field163, f)
-            figure(Offset(w * 0.85f, h * 0.8f), h * 0.18f, Qn.Person, f, arms = 0.5f * seg(p, 0.1f, 0.25f))
-            figure(Offset(mix(w * 0.05f, w * 0.2f, seg(p, 0.05f, 0.3f)), h * 0.8f), h * 0.18f, Qn.Person, f, face = 1f)
+            figure(Offset(w * 0.85f, h * 0.8f), h * 0.18f, DayInk, f, arms = 0.5f * seg(p, 0.1f, 0.25f))
+            figure(Offset(mix(w * 0.05f, w * 0.2f, seg(p, 0.05f, 0.3f)), h * 0.8f), h * 0.18f, DayInk, f, face = 1f)
             val g = seg(p, 0.35f, 0.7f)
             for (k in 0 until 5) qIcon("sprout", Offset(w * (0.3f + 0.1f * k), h * 0.76f), w * 0.05f * (0.4f + 0.6f * g), Qn.Leaf, f * g, a.t)
             tagAt(a.tag("fsmuzaraa0", 0, 0), Offset(w * 0.5f, h * 0.3f), f * seg(p, 0.05f, 0.2f))
@@ -184,20 +184,20 @@ internal fun DrawScope.fsmuzaraaScene(a: ArtCtx) {
             tagAt(a.tag("fsmuzaraa1", 0, 1), Offset(w * 0.5f, h * 0.92f), f * half, ink = ArtInk.Gold)
         },
         { p, f ->
-            figure(Offset(w * 0.75f, h * 0.8f), h * 0.18f, Qn.Person, f, lean = 0.3f)
+            figure(Offset(w * 0.75f, h * 0.8f), h * 0.18f, DayInk, f, lean = 0.3f)
             val g = seg(p, 0.1f, 0.35f)
             qIcon("tree", Offset(w * 0.55f, h * 0.8f - w * 0.06f * g), w * 0.06f + w * 0.08f * g, Qn.Leaf, f, a.t)
             tagAt(a.tag("fsmuzaraa2", 0, 0), Offset(w * 0.7f, h * 0.36f), f * seg(p, 0.05f, 0.2f))
             bird163(Offset(mix(w * 0.15f, w * 0.48f, seg(p, 0.35f, 0.5f)), h * 0.5f), w * 0.05f, f * seg(p, 0.35f, 0.45f), a.t)
-            figure(Offset(w * 0.25f, h * 0.8f), h * 0.15f, Qn.Person, f * seg(p, 0.45f, 0.55f), face = 1f)
+            figure(Offset(w * 0.25f, h * 0.8f), h * 0.15f, DayInk, f * seg(p, 0.45f, 0.55f), face = 1f)
             camelFar153(Offset(w * 0.12f, h * 0.8f), w * 0.07f, 1f, f * seg(p, 0.5f, 0.6f))
             tagAt(a.tag("fsmuzaraa2", 0, 1), Offset(w * 0.3f, h * 0.3f), f * seg(p, 0.4f, 0.55f))
             softGlow(Offset(w * 0.75f, h * 0.65f), w * 0.12f, Qn.GoldLight, f * seg(p, 0.65f, 0.8f) * 0.6f)
             tagAt(a.tag("fsmuzaraa2", 0, 2), Offset(w * 0.75f, h * 0.18f), f * seg(p, 0.65f, 0.8f), ink = ArtInk.Gold)
         },
         { p, f ->
-            figure(Offset(w * 0.85f, h * 0.8f), h * 0.18f, Qn.Person, f)
-            figure(Offset(w * 0.15f, h * 0.8f), h * 0.18f, Qn.Person, f, face = 1f)
+            figure(Offset(w * 0.85f, h * 0.8f), h * 0.18f, DayInk, f)
+            figure(Offset(w * 0.15f, h * 0.8f), h * 0.18f, DayInk, f, face = 1f)
             tagAt(a.tag("fsmuzaraa3", 0, 0), Offset(w * 0.82f, h * 0.36f), f * seg(p, 0.05f, 0.2f))
             val m = seg(p, 0.35f, 0.65f)
             for (k in 0 until 3) {
@@ -228,7 +228,7 @@ internal fun DrawScope.fsihyaScene(a: ArtCtx) {
         },
         { p, f ->
             plot163(0f, w, h * 0.8f, Barren163, f)
-            walker153(Offset(mix(w * 0.9f, w * 0.55f, seg(p, 0.05f, 0.3f)), h * 0.8f), h * 0.18f, Qn.Person, f, a.t * 0.7f, -1f)
+            walker153(Offset(mix(w * 0.9f, w * 0.55f, seg(p, 0.05f, 0.3f)), h * 0.8f), h * 0.18f, DayInk, f, a.t * 0.7f, -1f)
             val fence = seg(p, 0.3f, 0.6f)
             for (k in 0 until 6) drawLine(Qn.Soil, Offset(w * (0.12f + 0.07f * k), h * 0.8f), Offset(w * (0.12f + 0.07f * k), h * 0.72f), w * 0.01f, alpha = f * seg(fence, k / 6f, (k + 1) / 6f))
             sirajMunir(Offset(w * 0.75f, h * 0.36f), w * 0.012f, f, a.t, nameAt = Offset(w * 0.75f, h * 0.26f))
@@ -239,7 +239,7 @@ internal fun DrawScope.fsihyaScene(a: ArtCtx) {
         { p, f ->
             plot163(0f, w, h * 0.8f, Field163, f)
             for (k in 0 until 5) qIcon("wheat", Offset(w * (0.2f + 0.15f * k), h * 0.74f), w * 0.07f, Qn.Gold, f, a.t)
-            figure(Offset(w * 0.85f, h * 0.8f), h * 0.16f, Qn.Person, f)
+            figure(Offset(w * 0.85f, h * 0.8f), h * 0.16f, DayInk, f)
             tagAt(a.tag("fsihya2", 0, 0), Offset(w * 0.75f, h * 0.24f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Gold)
             for (k in 0 until 3) bird163(Offset(w * (0.25f + 0.15f * k), h * (0.45f + 0.05f * k)), w * 0.045f, f * seg(p, 0.3f, 0.4f), a.t + k)
             tagAt(a.tag("fsihya2", 0, 1), Offset(w * 0.4f, h * 0.3f), f * seg(p, 0.3f, 0.45f))
@@ -250,7 +250,7 @@ internal fun DrawScope.fsihyaScene(a: ArtCtx) {
             val g = seg(p, 0.55f, 0.85f)
             plot163(0f, w, h * 0.8f, lerpColor(Barren163, Field163, g), f)
             tagAt(a.tag("fsihya3", 0, 0), Offset(w * 0.5f, h * 0.2f), f * seg(p, 0.05f, 0.2f))
-            figure(Offset(w * 0.62f, h * 0.8f), h * 0.17f, Qn.Person, f, lean = 0.35f * seg(p, 0.2f, 0.3f))
+            figure(Offset(w * 0.62f, h * 0.8f), h * 0.17f, DayInk, f, lean = 0.35f * seg(p, 0.2f, 0.3f))
             drawCircle(Color(0xFF4A3A2A), w * 0.05f, Offset(w * 0.45f, h * 0.84f), alpha = f * seg(p, 0.25f, 0.4f))
             qIcon("drop", Offset(w * 0.45f, h * 0.66f), w * 0.06f, Color(0xFF6FB8E8), f * seg(p, 0.4f, 0.5f), a.t)
             tagAt(a.tag("fsihya3", 0, 1), Offset(w * 0.3f, h * 0.5f), f * seg(p, 0.3f, 0.45f))
@@ -275,7 +275,7 @@ internal fun DrawScope.fsmusaqatScene(a: ArtCtx) {
         { day163() },
         { p, f ->
             palms(f, seg(p, 0.6f, 0.8f))
-            figure(Offset(w * 0.85f, h * 0.8f), h * 0.18f, Qn.Person, f, arms = 0.5f)
+            figure(Offset(w * 0.85f, h * 0.8f), h * 0.18f, DayInk, f, arms = 0.5f)
             for (k in 0 until 3) qIcon("drop", Offset(w * (0.7f - 0.06f * k), h * (0.6f + 0.06f * ((a.t * 2f + k) % 1f))), w * 0.03f, Color(0xFF6FB8E8), f * seg(p, 0.25f, 0.35f), a.t)
             tagAt(a.tag("fsmusaqat0", 0, 0), Offset(w * 0.5f, h * 0.2f), f * seg(p, 0.05f, 0.2f))
             tagAt(a.tag("fsmusaqat0", 0, 1), Offset(w * 0.7f, h * 0.36f), f * seg(p, 0.25f, 0.4f), ink = ArtInk.Jade)
@@ -286,7 +286,7 @@ internal fun DrawScope.fsmusaqatScene(a: ArtCtx) {
             sirajMunir(Offset(w * 0.4f, h * 0.34f), w * 0.012f, f, a.t, nameAt = Offset(w * 0.4f, h * 0.24f))
             qIcon("cross", Offset(w * 0.5f, h * 0.5f), w * 0.05f, Qn.Rose, f * seg(p, 0.15f, 0.25f) * (1f - seg(p, 0.3f, 0.4f)), a.t)
             for (k in 0 until 3) qIcon("tree", Offset(w * (0.2f + 0.14f * k), h * 0.7f), w * 0.1f, Qn.Leaf, f, a.t)
-            figure(Offset(w * 0.75f, h * 0.84f), h * 0.15f, Qn.Person, f * seg(p, 0.3f, 0.4f), arms = 0.4f)
+            figure(Offset(w * 0.75f, h * 0.84f), h * 0.15f, DayInk, f * seg(p, 0.3f, 0.4f), arms = 0.4f)
             tagAt(a.tag("fsmusaqat1", 0, 1), Offset(w * 0.75f, h * 0.56f), f * seg(p, 0.3f, 0.45f))
             dates153(Offset(w * 0.34f, h * 0.88f), w * 0.05f, f * seg(p, 0.6f, 0.7f))
             dates153(Offset(w * 0.46f, h * 0.88f), w * 0.05f, f * seg(p, 0.6f, 0.7f))
@@ -294,7 +294,7 @@ internal fun DrawScope.fsmusaqatScene(a: ArtCtx) {
         },
         { p, f ->
             lawBook153(Offset(w * 0.7f, h * 0.55f), w * 0.14f, f * seg(p, 0.05f, 0.2f))
-            for (k in 0 until 5) figure(Offset(w * (0.58f + 0.06f * k), h * 0.86f), h * 0.12f, Qn.Person, f * seg(p, 0.05f, 0.2f))
+            for (k in 0 until 5) figure(Offset(w * (0.58f + 0.06f * k), h * 0.86f), h * 0.12f, DayInk, f * seg(p, 0.05f, 0.2f))
             qIcon("check", Offset(w * 0.7f, h * 0.36f), w * 0.07f, Qn.Jade, f * seg(p, 0.2f, 0.3f), a.t)
             tagAt(a.tag("fsmusaqat2", 0, 0), Offset(w * 0.7f, h * 0.2f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Jade)
             lawBook153(Offset(w * 0.3f, h * 0.55f), w * 0.11f, f * seg(p, 0.5f, 0.65f))
@@ -304,7 +304,7 @@ internal fun DrawScope.fsmusaqatScene(a: ArtCtx) {
         { p, f ->
             palms(f, seg(p, 0.55f, 0.7f))
             camelFar153(Offset(mix(w * 0.85f, w * 1.1f, seg(p, 0.2f, 0.45f)), h * 0.82f), w * 0.09f, 1f, f * (1f - seg(p, 0.4f, 0.45f)), a.t)
-            figure(Offset(w * 0.12f, h * 0.84f), h * 0.15f, Qn.Person, f, arms = 0.4f, face = 1f)
+            figure(Offset(w * 0.12f, h * 0.84f), h * 0.15f, DayInk, f, arms = 0.4f, face = 1f)
             tagAt(a.tag("fsmusaqat3", 0, 0), Offset(w * 0.4f, h * 0.24f), f * seg(p, 0.05f, 0.2f))
             tagAt(a.tag("fsmusaqat3", 0, 1), Offset(w * 0.82f, h * 0.5f), f * seg(p, 0.2f, 0.35f))
             dates153(Offset(w * 0.25f, h * 0.9f), w * 0.05f, f * seg(p, 0.7f, 0.8f))
@@ -494,7 +494,7 @@ internal fun DrawScope.fsjualaScene(a: ArtCtx) {
             sirajMunir(Offset(w * 0.5f, h * 0.24f), w * 0.012f, f, a.t, nameAt = Offset(w * 0.5f, h * 0.14f))
             qIcon("book", Offset(w * 0.7f, h * 0.55f), w * 0.12f, Qn.Gold, f, a.t)
             speech153(Offset(w * 0.6f, h * 0.55f), w * 0.05f, V153.Wave, f * seg(p, 0.1f, 0.2f), a.t, -1f)
-            figure(Offset(w * 0.4f, h * 0.8f), h * 0.15f, Qn.Person, f * seg(p, 0.1f, 0.2f), face = 1f)
+            figure(Offset(w * 0.4f, h * 0.8f), h * 0.15f, DayInk, f * seg(p, 0.1f, 0.2f), face = 1f)
             tagAt(a.tag("fsjuala2", 0, 1), Offset(w * 0.7f, h * 0.76f), f * seg(p, 0.1f, 0.25f), ink = ArtInk.Gold)
             coins163(Offset(w * 0.2f, h * 0.8f), 3, w * 0.05f, f * seg(p, 0.55f, 0.65f))
             qIcon("check", Offset(w * 0.2f, h * 0.48f), w * 0.06f, Qn.Jade, f * seg(p, 0.6f, 0.7f), a.t)
@@ -503,10 +503,10 @@ internal fun DrawScope.fsjualaScene(a: ArtCtx) {
         { p, f ->
             cat163(Offset(mix(w * 0.1f, w * 0.45f, seg(p, 0.35f, 0.55f)), h * 0.8f), w * 0.1f, f)
             tagAt(a.tag("fsjuala3", 0, 0), Offset(w * 0.3f, h * 0.5f), f * seg(p, 0.05f, 0.2f))
-            figure(Offset(w * 0.8f, h * 0.8f), h * 0.18f, Qn.Person, f)
+            figure(Offset(w * 0.8f, h * 0.8f), h * 0.18f, DayInk, f)
             coins163(Offset(w * 0.68f, h * 0.8f), 4, w * 0.05f, f * seg(p, 0.1f, 0.25f))
             tagAt(a.tag("fsjuala3", 0, 1), Offset(w * 0.74f, h * 0.36f), f * seg(p, 0.1f, 0.25f), ink = ArtInk.Gold)
-            figure(Offset(w * 0.55f, h * 0.8f), h * 0.16f, Qn.Person, f * seg(p, 0.35f, 0.45f))
+            figure(Offset(w * 0.55f, h * 0.8f), h * 0.16f, DayInk, f * seg(p, 0.35f, 0.45f))
             qIcon("check", Offset(w * 0.55f, h * 0.48f), w * 0.06f, Qn.Jade, f * seg(p, 0.65f, 0.75f), a.t)
             tagAt(a.tag("fsjuala3", 0, 2), Offset(w * 0.5f, h * 0.2f), f * seg(p, 0.65f, 0.8f), ink = ArtInk.Jade)
         },
