@@ -1069,6 +1069,18 @@ ART_KINDS = {
     "fsaqiqa": {"fsaqiqa0", "fsaqiqa1", "fsaqiqa2", "fsaqiqa3"},
     "fstasmiya": {"fstasmiya0", "fstasmiya1", "fstasmiya2", "fstasmiya3"},
     "fshadana": {"fshadana0", "fshadana1", "fshadana2", "fshadana3"},
+    "htsharr": {"htsharr0", "htsharr1", "htsharr2", "htsharr3"},
+    "hthararah": {"hthararah0", "hthararah1", "hthararah2", "hthararah3"},
+    "htmarifa": {"htmarifa0", "htmarifa1", "htmarifa2", "htmarifa3"},
+    "htqawaid": {"htqawaid0", "htqawaid1", "htqawaid2", "htqawaid3"},
+    "htanbiya": {"htanbiya0", "htanbiya1", "htanbiya2", "htanbiya3"},
+    "htghayb": {"htghayb0", "htghayb1", "htghayb2", "htghayb3"},
+    "httaklif": {"httaklif0", "httaklif1", "httaklif2", "httaklif3"},
+    "htghina": {"htghina0", "htghina1", "htghina2", "htghina3"},
+    "httasalsul": {"httasalsul0", "httasalsul1", "httasalsul2", "httasalsul3"},
+    "htqanun": {"htqanun0", "htqanun1", "htqanun2", "htqanun3"},
+    "htkhaliq": {"htkhaliq0", "htkhaliq1", "htkhaliq2", "htkhaliq3"},
+    "htilm": {"htilm0", "htilm1", "htilm2", "htilm3"},
 }
 TARGET = {"title": "title", "face": "face", "deep": "deeper", "had": "hadith"}
 
