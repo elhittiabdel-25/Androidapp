@@ -1018,6 +1018,19 @@ ART_KINDS = {
     "fqghayth": {"fqghayth0", "fqghayth1", "fqghayth2", "fqghayth3"},
     "fqfahm": {"fqfahm0", "fqfahm1", "fqfahm2", "fqfahm3"},
     "fqziyad": {"fqziyad0", "fqziyad1", "fqziyad2", "fqziyad3"},
+    "fqaqmaa": {"fqaqmaa0", "fqaqmaa1", "fqaqmaa2", "fqaqmaa3"},
+    "fqkhawarij": {"fqkhawarij0", "fqkhawarij1", "fqkhawarij2", "fqkhawarij3"},
+    "fqkitman": {"fqkitman0", "fqkitman1", "fqkitman2", "fqkitman3"},
+    "fqawwal": {"fqawwal0", "fqawwal1", "fqawwal2", "fqawwal3"},
+    "fqqidh": {"fqqidh0", "fqqidh1", "fqqidh2", "fqqidh3"},
+    "fqsamura": {"fqsamura0", "fqsamura1", "fqsamura2", "fqsamura3"},
+    "fqqaswa": {"fqqaswa0", "fqqaswa1", "fqqaswa2", "fqqaswa3"},
+    "fqthaqalayn": {"fqthaqalayn0", "fqthaqalayn1", "fqthaqalayn2", "fqthaqalayn3"},
+    "fqqasas": {"fqqasas0", "fqqasas1", "fqqasas2", "fqqasas3"},
+    "fqsunan": {"fqsunan0", "fqsunan1", "fqsunan2", "fqsunan3"},
+    "fqmuadh": {"fqmuadh0", "fqmuadh1", "fqmuadh2", "fqmuadh3"},
+    "fqsab": {"fqsab0", "fqsab1", "fqsab2", "fqsab3"},
+    "fqarika": {"fqarika0", "fqarika1", "fqarika2", "fqarika3"},
 }
 TARGET = {"title": "title", "face": "face", "deep": "deeper", "had": "hadith"}
 
