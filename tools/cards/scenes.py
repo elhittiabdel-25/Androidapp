@@ -7040,4 +7040,47 @@ SCENES = {
         I("غير منضبط", None, "face-2", sub="غَيْرُ مُنْضَبِطٍ|تَفْسِيرًا", kind="ayshatat2"),
         I("طبيب", None, "deep-2", sub="طَبِيبٌ|إِعْلَانُ عَجْزٍ", kind="ayshatat3"),
     ], layout="ayshatat"),
+    # ── wave 174: عيادة الملحدين 4 ──
+    "ay-rububiyya": S("art", [
+        I("بالخلق", None, "face-0", sub="بِالْخَلْقِ|بِالطَّاعَةِ", kind="ayrububiyya0"),
+        I("متفاوتة", None, "face-1", sub="وَالْعُقُولُ مُتَفَاوِتَةٌ|نُسَخٌ", kind="ayrububiyya1"),
+        I("بعثة الرسل", None, "face-2", sub="بِأَيِّ نُسْخَةٍ|بَعْثَةُ الرُّسُلِ", kind="ayrububiyya2"),
+        I("ابن قتيبة", None, "deep-0", sub="ابْنُ قُتَيْبَةَ|الْحُسَّابُ وَالْمُهَنْدِسُونَ", kind="ayrububiyya3"),
+    ], layout="ayrububiyya"),
+    "ay-ruh": S("art", [
+        I("كل خير", None, "face-0", sub="كُلُّ خَيْرٍ|مُخَالَفَةُ الرَّسُولِ", kind="ayruh0"),
+        I("روح العالم", None, "face-1", sub="رُوحُ الْعَالَمِ|شَمْسُ الرِّسَالَةِ", kind="ayruh1"),
+        I("فأحياه", None, "face-2", sub="مَيِّتًا|فَأَحْيَاهُ اللَّهُ", kind="ayruh2"),
+        I("جثة", None, "deep-2", sub="جَسَدٌ|جُثَّةٌ هَامِدَةٌ", kind="ayruh3"),
+    ], layout="ayruh"),
+    "ay-zahira": S("art", [
+        I("أصقاع", None, "face-0", sub="أَصْقَاعٍ شَتَّى|أَزْمَانٍ مُتَبَايِنَةٍ", kind="ayzahira0"),
+        I("مالك بن نبي", None, "face-1", sub="مَالِكُ بْنُ نَبِيٍّ|دُعَاةُ التَّجْرِيبِ", kind="ayzahira1"),
+        I("رهبوا", None, "face-2", sub="رَهِبُوا الْمَوْقِفَ|مِنْ خَارِجِ أَنْفُسِهِمْ", kind="ayzahira2"),
+        I("رسائل", None, "deep-2", sub="رَسَائِلُ|مُرْسِلَهَا وَاحِدٌ", kind="ayzahira3"),
+    ], layout="ayzahira"),
+    "ay-sidq": S("art", [
+        I("أصدق الصادقين", None, "face-0", sub="أَصْدَقَ الصَّادِقِينَ|أَكْذَبَ الْكَاذِبِينَ", kind="aysidq0"),
+        I("أبو بكر", None, "face-1", sub="أَبُو بَكْرٍ الصِّدِّيقُ|خَدِيجَةُ", kind="aysidq1"),
+        I("ما جربنا", None, "face-2", sub="مَا جَرَّبْنَا عَلَيْكَ كَذِبًا", kind="aysidq2"),
+        I("أربعين سنة", None, "deep-2", sub="أَرْبَعِينَ سَنَةً|عَلَى اللَّهِ", kind="aysidq3"),
+    ], layout="aysidq"),
+    "ay-kull": S("art", [
+        I("لا يستقيم", None, "face-0", sub="أَحَدِ الْأَنْبِيَاءِ|بِمُحَمَّدٍ", kind="aykull0"),
+        I("موسى وعيسى", None, "face-1", sub="مُوسَى وَعِيسَى|بِطَرِيقِ الْأَوْلَى", kind="aykull1"),
+        I("العدل والفضل", None, "face-2", sub="بِالْعَدْلِ|بِالْفَضْلِ", kind="aykull2"),
+        I("أبي حنيفة", None, "deep-1", sub="أَبِي حَنِيفَةَ وَالشَّافِعِيِّ|لَيْسُوا فُقَهَاءَ", kind="aykull3"),
+    ], layout="aykull"),
+    "ay-mubahala": S("art", [
+        I("نجران", None, "face-0", sub="نَصَارَى نَجْرَانَ|الْمُبَاهَلَةِ", kind="aymubahala0"),
+        I("علي وفاطمة", None, "face-1", sub="عَلِيٌّ|فَاطِمَةُ|الْحَسَنُ|الْحُسَيْنُ", kind="aymubahala1"),
+        I("ذو رأيهم", None, "face-2", sub="إِلَّا هَلَكُوا|الْجِزْيَةِ", kind="aymubahala2"),
+        I("يحلف", None, "deep-2", sub="الْقَاضِي|الْمَالَ", kind="aymubahala3"),
+    ], layout="aymubahala"),
+    "ay-kisra": S("art", [
+        I("عبد الله بن حذافة", None, "face-0", sub="عَبْدِ اللَّهِ بْنِ حُذَافَةَ السَّهْمِيِّ|فَمَزَّقَهُ", kind="aykisra0"),
+        I("باذان", None, "face-1", sub="بَاذَانَ|رَجُلَيْنِ", kind="aykisra1"),
+        I("قتل ربه", None, "face-2", sub="اللَّيْلَةَ|بَعْدَ شُهُورٍ", kind="aykisra2"),
+        I("معاذ", None, "deep-0", sub="أَهْلُ الْيَمَنِ|مُعَاذَ بْنَ جَبَلٍ", kind="aykisra3"),
+    ], layout="aykisra"),
 }
