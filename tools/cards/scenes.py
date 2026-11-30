@@ -6948,4 +6948,47 @@ SCENES = {
         I("النمرود", None, "face-2", sub="النَّمْرُودُ|أُحْيِي وَأُمِيتُ|بِالشَّمْسِ", kind="aytafasil2"),
         I("الفراغ الكمومي", None, "deep-1", sub="الْفَرَاغِ الْكُمُومِيِّ|مَا مَصْدَرُ", kind="aytafasil3"),
     ], layout="aytafasil"),
+    # ── wave 172: عيادة الملحدين 2 ──
+    "ay-insaniyya": S("art", [
+        I("لنؤمن بالإنسان", None, "face-0", sub="بِالْإِنْسَانِ|الطَّبِيعَةَ", kind="ayinsaniyya0"),
+        I("سبنسر", None, "face-1", sub="الضُّعَفَاءِ|هِرْبِرْتْ سِبِنْسَرْ", kind="ayinsaniyya1"),
+        I("بيتر سنجر", None, "face-2", sub="رَضِيعٍ|بِيتَرْ سِنْجَرْ", kind="ayinsaniyya2"),
+        I("الممرضة", None, "deep-2", sub="الْمُمَرِّضَةُ|كَرَامَةُ الْإِنْسَانِ", kind="ayinsaniyya3"),
+    ], layout="ayinsaniyya"),
+    "ay-ama": S("art", [
+        I("أعمى", None, "face-0", sub="أَعْمَى|بِالْإِيمَانِ", kind="ayama0"),
+        I("ذرات تتحرك", None, "face-1", sub="مَعْنَى الْإِنْسَانِ|ذَرَّاتٍ", kind="ayama1"),
+        I("صمام أمان", None, "face-2", sub="صِمَامُ أَمَانٍ|الْمُحَرَّمَاتِ", kind="ayama2"),
+        I("نظارة", None, "deep-2", sub="أَقْوَى نَظَّارَةٍ|مُغْمَضُ الْعَيْنَيْنِ", kind="ayama3"),
+    ], layout="ayama"),
+    "ay-fann": S("art", [
+        I("دراما الوجود", None, "face-0", sub="الْعِلْمُ|الْفَنُّ|الْخُلُودِ", kind="ayfann0"),
+        I("عالم آخر", None, "face-1", sub="عَالَمٍ آخَرَ", kind="ayfann1"),
+        I("بحث عن المطلق", None, "face-2", sub="بَحْثٌ عَنِ الْمُطْلَقِ", kind="ayfann2"),
+        I("سجادة", None, "deep-1", sub="سَجَّادَةٍ مُكَوَّمَةٍ|عَامِلُ النَّظَافَةِ", kind="ayfann3"),
+    ], layout="ayfann"),
+    "ay-wai": S("art", [
+        I("الغرض والغاية", None, "face-0", sub="الْغَرَضُ وَالْغَايَةُ", kind="aywai0"),
+        I("الأميبا", None, "face-1", sub="الْأَمِيبَا|الْغِذَاءِ الْمُتَحَرِّكِ", kind="aywai1"),
+        I("الحاسوب", None, "face-2", sub="الْحَاسُوبُ|أَبْسَطَ دَرَجَاتِ الْوَعْيِ", kind="aywai2"),
+        I("أحبك", None, "deep-1", sub="أُحِبُّكَ|هُرْمُونَاتِ السَّعَادَةِ|هُرْمُونَاتِ التَّوَتُّرِ", kind="aywai3"),
+    ], layout="aywai"),
+    "ay-aql": S("art", [
+        I("يهدم الثقة بعقله", None, "face-0", sub="يَهْدِمُ الثِّقَةَ|كَائِنَاتٍ أَدْنَى", kind="ayaql0"),
+        I("قال داروين", None, "face-1", sub="دَارْوِينُ|مَحَلًّا لِثِقَتِنَا", kind="ayaql1"),
+        I("بلانتينجا", None, "deep-0", sub="بْلَانْتِينْجَا|الْبَقَاءِ", kind="ayaql2"),
+        I("الآلة الحاسبة", None, "deep-2", sub="الْآلَةُ الْحَاسِبَةُ|عَشْوَائِيًّا", kind="ayaql3"),
+    ], layout="ayaql"),
+    "ay-law": S("art", [
+        I("نسق ثابت", None, "face-0", sub="نَسَقٍ ثَابِتٍ|ذَرَّاتُ دِمَاغِكَ", kind="aylaw0"),
+        I("لما عرفنا", None, "face-1", sub="خَيْرًا|صَوَابًا", kind="aylaw1"),
+        I("خير من الدين", None, "face-2", sub="خَيْرٌ مِنَ الدِّينِ", kind="aylaw2"),
+        I("يغضب", None, "deep-1", sub="اسْمُهُ صَوَابٌ|يَغْضَبُ", kind="aylaw3"),
+    ], layout="aylaw"),
+    "ay-asila": S("art", [
+        I("أخلاق مصلحة", None, "face-0", sub="أَخْلَاقُ مَصْلَحَةٍ|الْإِيثَارِ", kind="ayasila0"),
+        I("ضد المصلحة", None, "face-1", sub="ضِدَّ الْمَصْلَحَةِ الشَّخْصِيَّةِ", kind="ayasila1"),
+        I("أكبر ضربة", None, "face-2", sub="أَكْبَرُ ضَرْبَةٍ لِلْإِلْحَادِ", kind="ayasila2"),
+        I("محفظة", None, "deep-2", sub="مَحْفَظَةً ضَائِعَةً|مُكَافَأَةً", kind="ayasila3"),
+    ], layout="ayasila"),
 }
