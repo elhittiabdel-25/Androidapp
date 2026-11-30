@@ -7298,4 +7298,41 @@ SCENES = {
         I("قوانين", None, "face-2", sub="قَوَانِينَ ثَابِتَةٍ|قِصَّةِ الْعِلْمِ", kind="ayilmdin2"),
         I("الساعة", None, "deep-2", sub="كَيْفَ تَعْمَلُ|لِمَاذَا صُنِعَتْ", kind="ayilmdin3"),
     ], layout="ayilmdin"),
+    # ── wave 180: رسول الأميين 1 ──
+    "ru-nashaa": S("art", [
+        I("البدائي", None, "face-0", sub="الْإِنْسَانِ الْبِدَائِيِّ|وَخَوْفِهِ", kind="runashaa0"),
+        I("شعائر", None, "face-1", sub="ظَاهِرَةٍ كَوْنِيَّةٍ|شَعَائِرُ وَتَشْرِيعَاتٌ", kind="runashaa1"),
+        I("مألوفة", None, "face-2", sub="نَسَقٍ وَاحِدٍ|مَأْلُوفَةً", kind="runashaa2"),
+        I("الموج", None, "deep-2", sub="الْمَوْجَ|يَأْلَفُونَهُ", kind="runashaa3"),
+    ], layout="runashaa"),
+    "ru-tawhid": S("art", [
+        I("مرحلة تالية", None, "face-0", sub="التَّوْحِيدِ النَّقِيِّ|تَعَدُّدُ الْآلِهَةِ", kind="rutawhid0"),
+        I("شميت", None, "face-1", sub="فِيلْهِلْمْ شْمِيتْ|الْأَقْزَامِ|بِإِلَهٍ أَعْلَى", kind="rutawhid1"),
+        I("لانج", None, "face-2", sub="أَنْدْرُو لَانْجْ|أَفْرِيقِيَا", kind="rutawhid2"),
+        I("نهر", None, "deep-2", sub="نَهْرٌ صَافٍ|الشَّوَائِبُ", kind="rutawhid3"),
+    ], layout="rutawhid"),
+    "ru-wasait": S("art", [
+        I("لذاتها", None, "face-0", sub="الْأَصْنَامُ|وَسَائِطَ", kind="ruwasait0"),
+        I("ابن تيمية", None, "face-1", sub="ابْنُ تَيْمِيَّةَ|تَخْلُقُ الْعَالَمَ", kind="ruwasait1"),
+        I("الألوهية", None, "face-2", sub="تَوْحِيدِ الْأُلُوهِيَّةِ|بِتَوْحِيدِ الرُّبُوبِيَّةِ", kind="ruwasait2"),
+        I("حارس", None, "deep-2", sub="حَارِسِ الْبَابِ|صَاحِبَ الدَّارِ", kind="ruwasait3"),
+    ], layout="ruwasait"),
+    "ru-fil": S("art", [
+        I("العميان", None, "face-0", sub="سِتَّةً مِنَ الْعُمْيَانِ|رُمْحٌ|شَجَرَةٌ", kind="rufil0"),
+        I("المشهد كله", None, "face-1", sub="الْمَشْهَدَ كُلَّهُ", kind="rufil1"),
+        I("الوحي", None, "face-2", sub="الْعَقْلِ|وَالتَّجْرِبَةِ|وَالْحِسِّ|وَالْفَلْسَفَةِ|الْوَحْيِ", kind="rufil2"),
+        I("الغاية", None, "deep-1", sub="الْغَايَةِ وَالْمَعْنَى|بِغَايَةِ وُجُودِكَ", kind="rufil3"),
+    ], layout="rufil"),
+    "ru-qiyam": S("art", [
+        I("ذرة", None, "face-0", sub="ذَرَّةٌ|لِلْأَمَانَةِ|الْخِيَانَةِ", kind="ruqiyam0"),
+        I("شرودنجر", None, "face-1", sub="شْرُودِنْجَرْ|لِنَضْحَكَ", kind="ruqiyam1"),
+        I("نور الوحي", None, "face-2", sub="الصِّدْقِ وَالْكَذِبِ|بِنُورِ الْوَحْيِ", kind="ruqiyam2"),
+        I("المجهر", None, "deep-2", sub="رِسَالَةَ حُبٍّ|رِسَالَةَ تَهْدِيدٍ|الْمِجْهَرِ", kind="ruqiyam3"),
+    ], layout="ruqiyam"),
+    "ru-aqlana": S("art", [
+        I("يبرر", None, "face-0", sub="الْفِطْرَةَ|إِبَادَةٍ", kind="ruaqlana0"),
+        I("النازيون", None, "face-1", sub="النَّازِيُّونَ|أَعْرَاقًا أَدْنَى", kind="ruaqlana1"),
+        I("تي فير", None, "face-2", sub="أَكْتْزِيُونْ تِي فِيرْ|وَالْبَقَاءِ لِلْأَصْلَحِ", kind="ruaqlana2"),
+        I("آلة حاسبة", None, "deep-2", sub="آلَةٌ حَاسِبَةٌ|لَا تَهْدِمْ", kind="ruaqlana3"),
+    ], layout="ruaqlana"),
 }
