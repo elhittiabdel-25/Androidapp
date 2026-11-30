@@ -7169,4 +7169,53 @@ SCENES = {
         I("طفل", None, "face-2", sub="طِفْلٍ صَغِيرٍ|وَحْيًا يُوحَى", kind="aysayyid2"),
         I("كسرى", None, "deep-1", sub="كِسْرَى|قَيْصَرُ|كُنُوزُهُمَا", kind="aysayyid3"),
     ], layout="aysayyid"),
+    # ── wave 177: عيادة الملحدين 7 ──
+    "ay-hifz": S("art", [
+        I("لا يوجد كتاب", None, "face-0", sub="بِالتَّوْحِيدِ|مِثْلَ الْقُرْآنِ", kind="ayhifz0"),
+        I("دفع", None, "face-1", sub="الْأَمْوَالِ|لِمَحْوِ الْقُرْآنِ", kind="ayhifz1"),
+        I("فبقي", None, "face-2", sub="رَافِعًا أَعْلَامَهُ|حَافِظًا أَحْكَامَهُ", kind="ayhifz2"),
+        I("الملايين", None, "deep-2", sub="الْمَلَايِينُ|فِي يَوْمٍ", kind="ayhifz3"),
+    ], layout="ayhifz"),
+    "ay-mana": S("art", [
+        I("ليس في بلاغته", None, "face-0", sub="اللَّفْظَ|وَالْمَعْنَى|وَالْأَحْكَامَ", kind="aymana0"),
+        I("ابن تيمية", None, "face-1", sub="عُقَلَاءِ الْأُمَمِ|مَعَانِيهِ|لَفْظِهِ", kind="aymana1"),
+        I("كمال الداعي", None, "face-2", sub="كَمَالِ الدَّاعِي|عَدَمَ الْقُدْرَةِ", kind="aymana2"),
+        I("جائزة", None, "deep-2", sub="جَائِزَةً|جِدَارًا", kind="aymana3"),
+    ], layout="aymana"),
+    "ay-lafza": S("art", [
+        I("لغة العرب", None, "face-0", sub="لُغَةَ الْعَرَبِ كُلَّهَا", kind="aylafza0"),
+        I("فأسقيناكموه", None, "face-1", sub="فَأَسْقَيْنَاكُمُوهُ|حَرْفُ عَطْفٍ|مَفْعُولٌ ثَانٍ", kind="aylafza1"),
+        I("أنلزمكموها", None, "face-2", sub="أَنُلْزِمُكُمُوهَا|سَبْعِ كَلِمَاتٍ", kind="aylafza2"),
+        I("بالنصر", None, "deep-1", sub="بِالنَّصْرِ|بِالْعَجْزِ", kind="aylafza3"),
+    ], layout="aylafza"),
+    "ay-jubayr": S("art", [
+        I("خطف", None, "face-0", sub="خَطَفَ أَسْمَاعَهُمْ", kind="ayjubayr0"),
+        I("جبير", None, "face-1", sub="جُبَيْرُ بْنُ مُطْعِمٍ|سُورَةِ الطُّورِ", kind="ayjubayr1"),
+        I("يطير", None, "face-2", sub="كَادَ قَلْبِي أَنْ يَطِيرَ", kind="ayjubayr2"),
+        I("فرادى", None, "deep-0", sub="لَا تَسْمَعُوا|فُرَادَى", kind="ayjubayr3"),
+    ], layout="ayjubayr"),
+    "ay-ummi": S("art", [
+        I("أمي", None, "face-0", sub="أُمِّيٌّ|رَاعٍ|تَاجِرٌ", kind="ayummi0"),
+        I("أربعين", None, "face-1", sub="أَرْبَعِينَ سَنَةً|فَجْأَةً", kind="ayummi1"),
+        I("سر آخر", None, "face-2", sub="سِرٌّ آخَرُ|خَارِجَ حُدُودِ النَّفْسِ", kind="ayummi2"),
+        I("الروح الأمين", None, "deep-1", sub="الرُّوحِ الْأَمِينِ", kind="ayummi3"),
+    ], layout="ayummi"),
+    "ay-istiqlal": S("art", [
+        I("نكبات", None, "face-0", sub="مَوْتِ خَدِيجَةَ|أَبِي طَالِبٍ", kind="ayistiqlal0"),
+        I("أسماء زوجاته", None, "face-1", sub="أَسْمَاءَ زَوْجَاتِهِ", kind="ayistiqlal1"),
+        I("مريم", None, "face-2", sub="مَرْيَمَ", kind="ayistiqlal2"),
+        I("مذكرات", None, "deep-2", sub="مُذَكِّرَاتِهِ|زَوْجَتَهُ", kind="ayistiqlal3"),
+    ], layout="ayistiqlal"),
+    "ay-mualim": S("art", [
+        I("الحدادة", None, "face-0", sub="نَصْرَانِيٍّ|مِطْرَقَتِهِ|أَعْجَمِيٌّ", kind="aymualim0"),
+        I("بحيرا", None, "face-1", sub="بَحِيرَا الرَّاهِبِ|طِفْلٌ", kind="aymualim1"),
+        I("السكوت", None, "face-2", sub="السُّكُوتُ أَسْتَرَ", kind="aymualim2"),
+        I("عربي", None, "deep-1", sub="أَعْجَمِيُّ اللِّسَانِ|عَرَبِيٌّ بَيِّنٌ", kind="aymualim3"),
+    ], layout="aymualim"),
+    "ay-arastu": S("art", [
+        I("أرسطو", None, "face-0", sub="أَرِسْطُو|الطَّبِيعِيَّاتِ|السَّمَاوَاتِ|الْأَرْضِ", kind="ayarastu0"),
+        I("أسنان", None, "face-1", sub="أَسْنَانَ الْمَرْأَةِ|تَبْرِيدُ الدَّمِ", kind="ayarastu1"),
+        I("خطأ", None, "face-2", sub="كِتَابُ هِدَايَةٍ|خَطَأٌ عِلْمِيٌّ", kind="ayarastu2"),
+        I("المياه الجوفية", None, "deep-0", sub="فَجْوَةٍ|يَنَابِيعَ", kind="ayarastu3"),
+    ], layout="ayarastu"),
 }
