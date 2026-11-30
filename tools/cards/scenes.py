@@ -6899,4 +6899,53 @@ SCENES = {
         I("الانتصارات", None, "face-2", sub="الْمِصْرِيُّونَ الْقُدَمَاءُ|الِانْتِصَارَاتِ", kind="htathar2"),
         I("تل دان", None, "deep-0", sub="نَقْشُ تَلِّ دَانٍ|بَيْتَ دَاوُدَ", kind="htathar3"),
     ], layout="htathar"),
+    # ── v2.0: atheists' clinic part 1 (wave 171) ──
+    "ay-mantaj": S("art", [
+        I("الإنسان البدائي", None, "face-0", sub="الْإِنْسَانِ الْبِدَائِيِّ|خَالِقٍ غَيْبِيٍّ", kind="aymantaj0"),
+        I("جميع الأمم", None, "face-1", sub="نَسَقٍ وَاحِدٍ|جَمِيعِ الْأُمَمِ", kind="aymantaj1"),
+        I("المعدة", None, "face-2", sub="دُورْكَايْمُ|الْمَعِدَةُ|الطَّعَامَ", kind="aymantaj2"),
+        I("العطش", None, "deep-2", sub="الْعَطَشُ|الْمَاءِ|فِطْرَةٍ", kind="aymantaj3"),
+    ], layout="aymantaj"),
+    "ay-katalog": S("art", [
+        I("تبرمج وظائفه", None, "face-0", sub="تُبَرْمَجُ وَظَائِفُهُ|جِينُومِهِ", kind="aykatalog0"),
+        I("حالات الطوارئ", None, "face-1", sub="طُولُكَ|لَوْنُ عَيْنَيْكَ|حَالَاتُ الطَّوَارِئِ", kind="aykatalog1"),
+        I("فرانسيس كولينز", None, "face-2", sub="فِرَانْسِيسْ كُولِينْزَ|الْخَالِقِ الْعَلِيمِ", kind="aykatalog2"),
+        I("برنامج هاتفه", None, "deep-1", sub="بَرْنَامَجَ هَاتِفِهِ|بِالصُّدْفَةِ", kind="aykatalog3"),
+    ], layout="aykatalog"),
+    "ay-sababiyya": S("art", [
+        I("بأثرها", None, "face-0", sub="الْجَاذِبِيَّةَ|بِأَثَرِهَا", kind="aysababiyya0"),
+        I("بديهة", None, "face-1", sub="أَنْكَرَ السَّبَبِيَّةَ|بَدِيهَةً", kind="aysababiyya1"),
+        I("ما صحت معادلة", None, "face-2", sub="مَا صَحَّتْ مُعَادَلَةٌ|لَغْوًا", kind="aysababiyya2"),
+        I("الكهرباء", None, "deep-1", sub="الْكَهْرَبَاءَ|الْمِصْبَاحُ|دَلِيلُ الْمُؤَثِّرِ", kind="aysababiyya3"),
+    ], layout="aysababiyya"),
+    "ay-sudfa": S("art", [
+        I("الزمن", None, "face-0", sub="الصُّدْفَةُ|الزَّمَنِ", kind="aysudfa0"),
+        I("مادة", None, "face-1", sub="مَادَّةٍ|الْمَادَّةُ نَفْسُهَا", kind="aysudfa1"),
+        I("أزلية الكون", None, "face-2", sub="أَزَلِيَّةِ الْكَوْنِ|بِدَايَةً", kind="aysudfa2"),
+        I("زهر النرد", None, "deep-0", sub="زَهْرُ النَّرْدِ|صَنَعَتِ النَّرْدَ", kind="aysudfa3"),
+    ], layout="aysudfa"),
+    "ay-muayara": S("art", [
+        I("آلاف الثوابت", None, "face-0", sub="آلَافِ الثَّوَابِتِ|بِمِقْدَارٍ ضَئِيلٍ", kind="aymuayara0"),
+        I("هاوكنج", None, "face-1", sub="هَاوْكِنْجُ|سُرْعَةَ تَوَسُّعِ الْكَوْنِ|لَانْهَارَ", kind="aymuayara1"),
+        I("حافة سكين", None, "deep-1", sub="سُوسْكِايْنْدُ|حَافَّةِ سِكِّينٍ", kind="aymuayara2"),
+        I("خزنة بألف قفل", None, "deep-2", sub="خَزْنَةٌ بِأَلْفِ قُفْلٍ|ضُبِطَتْ وَحْدَهَا", kind="aymuayara3"),
+    ], layout="aymuayara"),
+    "ay-akwan": S("art", [
+        I("أكوانا لا نهاية لها", None, "face-0", sub="أَكْوَانًا لَا نِهَايَةَ لَهَا|الِاحْتِمَالَاتِ", kind="ayakwan0"),
+        I("رصد كون آخر", None, "face-1", sub="رَصْدُ كَوْنٍ آخَرَ|مُسْتَحِيلٌ", kind="ayakwan1"),
+        I("من الذي يرمي النرد", None, "deep-0", sub="نَرْدٍ|مَنِ الَّذِي يَرْمِي النَّرْدَ", kind="ayakwan2"),
+        I("رسالة مكتوبة على الرمل", None, "deep-2", sub="رِسَالَةً|الرَّمْلِ|هَرَبَ مِنَ السُّؤَالِ", kind="ayakwan3"),
+    ], layout="ayakwan"),
+    "ay-hayat": S("art", [
+        I("تشفير معلوماتي", None, "face-0", sub="عُضَيَّةٌ وَاحِدَةٌ|تَشْفِيرٌ مَعْلُومَاتِيٌّ", kind="ayhayat0"),
+        I("عمر الكون", None, "face-1", sub="عُمُرُ الْكَوْنِ|الْعَشْوَائِيَّةِ", kind="ayhayat1"),
+        I("أبسط صور الحياة", None, "face-2", sub="جَامِعَاتِ الْعَالَمِ|أَبْسَطِ صُوَرِ الْحَيَاةِ", kind="ayhayat2"),
+        I("البعوضة", None, "deep-2", sub="الْبَعُوضَةُ|جِهَازُ تَخْدِيرٍ|جِهَازُ شَمٍّ", kind="ayhayat3"),
+    ], layout="ayhayat"),
+    "ay-tafasil": S("art", [
+        I("التفاصيل", None, "face-0", sub="السَّفْسَطَةِ|التَّفَاصِيلِ", kind="aytafasil0"),
+        I("رده إلى الأصل", None, "face-1", sub="رُدَّهُ إِلَى الْأَصْلِ|بَدِيهِيَّاتِكَ", kind="aytafasil1"),
+        I("النمرود", None, "face-2", sub="النَّمْرُودُ|أُحْيِي وَأُمِيتُ|بِالشَّمْسِ", kind="aytafasil2"),
+        I("الفراغ الكمومي", None, "deep-1", sub="الْفَرَاغِ الْكُمُومِيِّ|مَا مَصْدَرُ", kind="aytafasil3"),
+    ], layout="aytafasil"),
 }
