@@ -7335,4 +7335,47 @@ SCENES = {
         I("تي فير", None, "face-2", sub="أَكْتْزِيُونْ تِي فِيرْ|وَالْبَقَاءِ لِلْأَصْلَحِ", kind="ruaqlana2"),
         I("آلة حاسبة", None, "deep-2", sub="آلَةٌ حَاسِبَةٌ|لَا تَهْدِمْ", kind="ruaqlana3"),
     ], layout="ruaqlana"),
+    # ── wave 181: رسول الأميين 2 ──
+    "ru-awwaliyyat": S("art", [
+        I("خلط", None, "face-0", sub="الْبَدِيهِيَّاتِ الْعَقْلِيَّةِ|الْعَمَلِيَّاتِ الْعَقْلِيَّةِ الْقَاصِرَةِ", kind="ruawwaliyyat0"),
+        I("عدم التناقض", None, "face-1", sub="الْخَالِقِ|عَدَمِ التَّنَاقُضِ|وَالسَّبَبِيَّةِ", kind="ruawwaliyyat1"),
+        I("المكتسبات", None, "face-2", sub="الْمُكْتَسَبَاتُ الْعَقْلِيَّةُ|الْخُرَافَةِ|النَّازِيَّةِ", kind="ruawwaliyyat2"),
+        I("العين", None, "deep-2", sub="الْعَيْنُ السَّلِيمَةُ|الضَّوْءُ", kind="ruawwaliyyat3"),
+    ], layout="ruawwaliyyat"),
+    "ru-khanadiq": S("art", [
+        I("الهلع", None, "face-0", sub="الِافْتِقَارِ إِلَى اللَّهِ|الْهَلَعِ", kind="rukhanadiq0"),
+        I("الخنادق", None, "face-1", sub="قَادَةُ الْمَعَارِكِ|الْخَنَادِقِ", kind="rukhanadiq1"),
+        I("السفن", None, "face-2", sub="السُّفُنَ|الْغَرَقَ", kind="rukhanadiq2"),
+        I("السوق", None, "deep-2", sub="السُّوقِ الْمُزْدَحِمِ|صَرَخَ", kind="rukhanadiq3"),
+    ], layout="rukhanadiq"),
+    "ru-jafar": S("art", [
+        I("الفطرة", None, "face-0", sub="الْفِطْرَةَ|التَّوْحِيدِ وَالْأَخْلَاقِ", kind="rujafar0"),
+        I("جعفر", None, "face-1", sub="جَعْفَرُ بْنُ أَبِي طَالِبٍ|لِلنَّجَاشِيِّ|الْأَصْنَامَ", kind="rujafar1"),
+        I("بعث الله", None, "face-2", sub="رَسُولًا|صِدْقَهُ وَأَمَانَتَهُ", kind="rujafar2"),
+        I("صدق الحديث", None, "deep-0", sub="بِصِدْقِ الْحَدِيثِ|وَأَدَاءِ الْأَمَانَةِ|وَصِلَةِ الرَّحِمِ", kind="rujafar3"),
+    ], layout="rujafar"),
+    "ru-muhal": S("art", [
+        I("بديهة", None, "face-0", sub="بِنَصٍّ شَرْعِيٍّ|بَدِيهَةً عَقْلِيَّةً", kind="rumuhal0"),
+        I("محالات", None, "face-1", sub="بِمُحَالَاتِ الْعُقُولِ|بِمُحَارَاتِهَا", kind="rumuhal1"),
+        I("المتشابه", None, "face-2", sub="الْمُتَشَابِهُ|الْمُحْكَمِ", kind="rumuhal2"),
+        I("يرد", None, "deep-1", sub="الْمُحْكَمِ|فَيَزُولُ الْإِشْكَالُ", kind="rumuhal3"),
+    ], layout="rumuhal"),
+    "ru-tawatur": S("art", [
+        I("معجزات", None, "face-0", sub="مُعْجِزَاتٌ كَثِيرَةٌ|أَصْدَقُ النَّاسِ", kind="rutawatur0"),
+        I("التواتر", None, "face-1", sub="مِئَاتُ الصَّحَابَةِ|التَّوَاتُرِ|الْعِلْمَ الْيَقِينِيَّ", kind="rutawatur1"),
+        I("الخندق", None, "face-2", sub="الطَّعَامِ الْقَلِيلِ|الْجَيْشُ كُلُّهُ", kind="rutawatur2"),
+        I("ألف رجل", None, "deep-2", sub="أَلْفُ رَجُلٍ|مَكَّةُ", kind="rutawatur3"),
+    ], layout="rutawatur"),
+    "ru-taeed": S("art", [
+        I("حجته", None, "face-0", sub="يُؤَيِّدَهُ اللَّهُ|حُجَّتُهُ", kind="rutaeed0"),
+        I("كسرى", None, "face-1", sub="كِسْرَى وَقَيْصَرَ|أَكْمَلَ اللَّهُ الدِّينَ", kind="rutaeed1"),
+        I("سورة النصر", None, "face-2", sub="سُورَةُ النَّصْرِ|مَا عِنْدَهُ", kind="rutaeed2"),
+        I("الرفيق", None, "deep-1", sub="مَرْهُونَةٌ|الرَّفِيقَ الْأَعْلَى", kind="rutaeed3"),
+    ], layout="rutaeed"),
+    "ru-tathniya": S("art", [
+        I("التثنية", None, "face-0", sub="سِفْرِ التَّثْنِيَةِ|مِنْ وَسَطِ إِخْوَتِهِمْ|مِثْلَكَ", kind="rutathniya0"),
+        I("إسماعيل", None, "face-1", sub="إِسْمَاعِيلَ|إِسْحَاقَ|إِسْرَائِيلَ", kind="rutathniya1"),
+        I("المسيح", None, "face-2", sub="الْمَسِيحُ|مُحَمَّدٍ", kind="rutathniya2"),
+        I("جد", None, "deep-2", sub="أَبْنَاءِ عَمِّكُمْ|أَبْنَائِهِ", kind="rutathniya3"),
+    ], layout="rutathniya"),
 }
