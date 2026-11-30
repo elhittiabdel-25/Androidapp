@@ -29,6 +29,9 @@ private fun DrawScope.screen172(c: Offset, s: Float, alpha: Float) {
 internal fun DrawScope.rtl172(block: DrawScope.() -> Unit) =
     withTransform({ scale(-1f, 1f, Offset(size.width / 2f, size.height / 2f)) }) { block() }
 
+internal fun DrawScope.qIconM172(name: String, c: Offset, s: Float, color: Color, alpha: Float, t: Float = 0f) =
+    withTransform({ scale(-1f, 1f, c) }) { qIcon(name, c, s, color, alpha, t) }
+
 internal fun DrawScope.tagM172(tl: TextLayoutResult?, c: Offset, alpha: Float, ink: Color = Color.Unspecified) =
     withTransform({ scale(-1f, 1f, c) }) { tagAt(tl, c, alpha, ink = ink) }
 

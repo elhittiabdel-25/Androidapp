@@ -23,7 +23,7 @@ internal fun DrawScope.ayrububiyyaScene(a: ArtCtx) {
             rtl172 {
                 veil131(f)
                 figure(Offset(w * 0.5f, h * 0.88f), h * 0.18f, Qn.Person, f)
-                qIcon("check", Offset(w * 0.3f, h * 0.5f), w * 0.08f, Qn.Jade, f * seg(p, 0.15f, 0.25f), a.t)
+                qIconM172("check", Offset(w * 0.3f, h * 0.5f), w * 0.08f, Qn.Jade, f * seg(p, 0.15f, 0.25f), a.t)
                 qIcon("cross", Offset(w * 0.7f, h * 0.5f), w * 0.08f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
                 tagM172(a.tag("ayrububiyya0", 0, 0), Offset(w * 0.3f, h * 0.34f), f * seg(p, 0.15f, 0.3f), ink = ArtInk.Jade)
                 tagM172(a.tag("ayrububiyya0", 0, 1), Offset(w * 0.7f, h * 0.34f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)
@@ -186,7 +186,7 @@ internal fun DrawScope.aysidqScene(a: ArtCtx) {
             rtl172 {
                 veil131(f)
                 qIcon("hourglass", Offset(w * 0.3f, h * 0.6f), w * 0.14f, Qn.Parch, f, a.t)
-                qIcon("check", Offset(w * 0.3f, h * 0.8f), w * 0.05f, Qn.Jade, f * seg(p, 0.2f, 0.3f), a.t)
+                qIconM172("check", Offset(w * 0.3f, h * 0.8f), w * 0.05f, Qn.Jade, f * seg(p, 0.2f, 0.3f), a.t)
                 qIcon("cross", Offset(w * 0.7f, h * 0.6f), w * 0.1f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
                 tagM172(a.tag("aysidq3", 0, 0), Offset(w * 0.3f, h * 0.36f), f * seg(p, 0.05f, 0.2f))
                 tagM172(a.tag("aysidq3", 0, 1), Offset(w * 0.7f, h * 0.36f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)

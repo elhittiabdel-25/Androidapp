@@ -376,7 +376,7 @@ internal fun DrawScope.ayshatatScene(a: ArtCtx) {
                 veil131(f)
                 figure(Offset(w * 0.3f, h * 0.88f), h * 0.18f, Qn.Person, f)
                 qIcon("bed", Offset(w * 0.68f, h * 0.8f), w * 0.24f, Qn.Parch, f, a.t)
-                qIcon("speech", Offset(w * 0.4f, h * 0.5f), w * 0.1f, Qn.Parch, f * seg(p, 0.3f, 0.4f), a.t)
+                qIconM172("speech", Offset(w * 0.4f, h * 0.5f), w * 0.1f, Qn.Parch, f * seg(p, 0.3f, 0.4f), a.t)
                 tagM172(a.tag("ayshatat3", 0, 0), Offset(w * 0.3f, h * 0.36f), f * seg(p, 0.05f, 0.2f))
                 tagM172(a.tag("ayshatat3", 0, 1), Offset(w * 0.68f, h * 0.5f), f * seg(p, 0.55f, 0.7f), ink = ArtInk.Ember)
             }
