@@ -6991,4 +6991,53 @@ SCENES = {
         I("أكبر ضربة", None, "face-2", sub="أَكْبَرُ ضَرْبَةٍ لِلْإِلْحَادِ", kind="ayasila2"),
         I("محفظة", None, "deep-2", sub="مَحْفَظَةً ضَائِعَةً|مُكَافَأَةً", kind="ayasila3"),
     ], layout="ayasila"),
+    # ── wave 173: عيادة الملحدين 3 ──
+    "ay-harara": S("art", [
+        I("الجسم الساكن", None, "face-0", sub="الْجِسْمُ السَّاكِنُ|قُوَّةٌ خَارِجِيَّةٌ", kind="ayharara0"),
+        I("مادة الكون", None, "face-1", sub="مَادَّةَ الْكَوْنِ|فِي لَحْظَةٍ", kind="ayharara1"),
+        I("التفكك", None, "face-2", sub="التَّفَكُّكِ وَالْبُرُودَةِ|التَّعْقِيدِ وَالْبِنَاءِ", kind="ayharara2"),
+        I("فنجان", None, "deep-2", sub="فِنْجَانُ الشَّايِ|يَبْرُدُ وَحْدَهُ", kind="ayharara3"),
+    ], layout="ayharara"),
+    "ay-zawj": S("art", [
+        I("الزوجين", None, "face-0", sub="الزَّوْجَيْنِ|الذَّكَرِ وَالْأُنْثَى", kind="ayzawj0"),
+        I("النبات", None, "face-1", sub="النَّبَاتِ|الْجُسَيْمَاتِ", kind="ayzawj1"),
+        I("القصد", None, "face-2", sub="الْقَصْدِ|الْمُصَادَفَةِ", kind="ayzawj2"),
+        I("المفتاح", None, "deep-2", sub="الْمِفْتَاحُ وَالْقُفْلُ|صَانِعًا وَاحِدًا", kind="ayzawj3"),
+    ], layout="ayzawj"),
+    "ay-musawat": S("art", [
+        I("حقوق الإنسان", None, "face-0", sub="حُقُوقُ الْإِنْسَانِ|مَخْلُوقًا لِلَّهِ", kind="aymusawat0"),
+        I("غير متساوين", None, "face-1", sub="غَيْرُ مُتَسَاوِينَ|الْمَالِ", kind="aymusawat1"),
+        I("الضعفاء", None, "face-2", sub="الضُّعَفَاءُ|مَدْخَلُ الدِّينِ", kind="aymusawat2"),
+        I("صف واحد", None, "deep-2", sub="صَفٍّ وَاحِدٍ|أَتْقَاهُمَا", kind="aymusawat3"),
+    ], layout="aymusawat"),
+    "ay-qadasa": S("art", [
+        I("حرمة", None, "face-0", sub="الْفَضَائِلَ|قَدَاسَةٍ", kind="ayqadasa0"),
+        I("جون لوك", None, "face-1", sub="جُونْ لُوكْ|الْآبَاءِ وَالْأَبْنَاءِ", kind="ayqadasa1"),
+        I("العفة", None, "face-2", sub="الْعِفَّةِ وَالطَّهَارَةِ|عَالَمٍ آخَرَ", kind="ayqadasa2"),
+        I("المقبرة", None, "deep-2", sub="الْمَقْبَرَةُ|احْتِرَامًا", kind="ayqadasa3"),
+    ], layout="ayqadasa"),
+    "ay-inaya": S("art", [
+        I("الليل والنهار", None, "face-0", sub="اللَّيْلُ وَالنَّهَارُ|الْفُصُولُ|الْهَوَاءُ", kind="ayinaya0"),
+        I("العلم غائي", None, "face-1", sub="الْعِلْمُ غَائِيٌّ|قَانُونٍ", kind="ayinaya1"),
+        I("عبثا", None, "face-2", sub="الْإِنْسَانُ وَحْدَهُ|عَبَثًا", kind="ayinaya2"),
+        I("بيت فيه نور", None, "deep-2", sub="نُورٌ|سَاكِنِهِ", kind="ayinaya3"),
+    ], layout="ayinaya"),
+    "ay-shudhudh": S("art", [
+        I("شذوذ", None, "face-0", sub="شُذُوذٍ فِكْرِيٍّ", kind="ayshudhudh0"),
+        I("بلوتارك", None, "face-1", sub="بِلَا أَسْوَارٍ|بِلَا مَعَابِدَ", kind="ayshudhudh1"),
+        I("توحيد", None, "face-2", sub="تَوْحِيدٌ|الْوَثَنِيَّاتُ", kind="ayshudhudh2"),
+        I("زعانف", None, "deep-0", sub="زَعَانِفِ سَمَكِ الْقِرْشِ|بَحْرِ الدِّينِ", kind="ayshudhudh3"),
+    ], layout="ayshudhudh"),
+    "ay-bidaya": S("art", [
+        I("ناسا", None, "face-0", sub="نَاسَا|الْإِشْعَاعِ الْكَوْنِيِّ|مُحْدَثٌ", kind="aybidaya0"),
+        I("حرج", None, "face-1", sub="حَرَجٍ كَبِيرٍ|ثَابِتٌ أَزَلِيٌّ", kind="aybidaya1"),
+        I("شياما", None, "face-2", sub="دِينِيسْ شِيَامَا|لِرَغْبَتِي", kind="aybidaya2"),
+        I("جمرا", None, "deep-2", sub="جَمْرًا|أَشْعَلَهَا", kind="aybidaya3"),
+    ], layout="aybidaya"),
+    "ay-shatat": S("art", [
+        I("ليس حلا", None, "face-0", sub="لَيْسَ حَلًّا|بِالْفَشَلِ", kind="ayshatat0"),
+        I("أشتات القطط", None, "face-1", sub="دُوكِنْزُ|أَشْتَاتَ الْقِطَطِ", kind="ayshatat1"),
+        I("غير منضبط", None, "face-2", sub="غَيْرُ مُنْضَبِطٍ|تَفْسِيرًا", kind="ayshatat2"),
+        I("طبيب", None, "deep-2", sub="طَبِيبٌ|إِعْلَانُ عَجْزٍ", kind="ayshatat3"),
+    ], layout="ayshatat"),
 }
