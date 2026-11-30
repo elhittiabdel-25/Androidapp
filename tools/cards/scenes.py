@@ -7083,4 +7083,41 @@ SCENES = {
         I("قتل ربه", None, "face-2", sub="اللَّيْلَةَ|بَعْدَ شُهُورٍ", kind="aykisra2"),
         I("معاذ", None, "deep-0", sub="أَهْلُ الْيَمَنِ|مُعَاذَ بْنَ جَبَلٍ", kind="aykisra3"),
     ], layout="aykisra"),
+    # ── wave 175: عيادة الملحدين 5 ──
+    "ay-tuma": S("art", [
+        I("طعمة", None, "face-0", sub="طُعْمَةُ|دِرْعًا|عِنْدَ يَهُودِيٍّ", kind="aytuma0"),
+        I("القرائن", None, "face-1", sub="الْقَرَائِنُ|الْعَصَبِيَّةُ", kind="aytuma1"),
+        I("نزل الوحي", None, "face-2", sub="بِكَشْفِ طُعْمَةَ|وَتَبْرِئَةِ الْيَهُودِيِّ", kind="aytuma2"),
+        I("قاض", None, "deep-2", sub="قَاضٍ|بِهَوَاهُ", kind="aytuma3"),
+    ], layout="aytuma"),
+    "ay-hatib": S("art", [
+        I("حاطب", None, "face-0", sub="حَاطِبُ بْنُ أَبِي بَلْتَعَةَ|قُرَيْشٍ", kind="ayhatib0"),
+        I("روضة خاخ", None, "face-1", sub="عَلِيًّا|وَالزُّبَيْرَ|وَالْمِقْدَادَ|رَوْضَةِ خَاخٍ", kind="ayhatib1"),
+        I("بامرأة", None, "face-2", sub="بِامْرَأَةٍ|الْكِتَابُ", kind="ayhatib2"),
+        I("اذهب", None, "deep-2", sub="رِسَالَةٌ|عِلْمًا", kind="ayhatib3"),
+    ], layout="ayhatib"),
+    "ay-zuwiya": S("art", [
+        I("التمكين", None, "face-0", sub="التَّمْكِينَ", kind="ayzuwiya0"),
+        I("زوى", None, "face-1", sub="زَوَى لِيَ الْأَرْضَ|مَشَارِقَهَا وَمَغَارِبَهَا", kind="ayzuwiya1"),
+        I("الصين", None, "face-2", sub="الصِّينِ|الْأَنْدَلُسِ", kind="ayzuwiya2"),
+        I("قلة", None, "deep-0", sub="قِلَّةٌ مُسْتَضْعَفُونَ|الْفُرْسِ وَالرُّومِ", kind="ayzuwiya3"),
+    ], layout="ayzuwiya"),
+    "ay-qilas": S("art", [
+        I("تقارب", None, "face-0", sub="بِتَقَارُبِ الزَّمَانِ|تُطْوَى", kind="ayqilas0"),
+        I("وسائل", None, "face-1", sub="وَسَائِلُ الِاتِّصَالِ وَالنَّقْلِ", kind="ayqilas1"),
+        I("القلاص", None, "face-2", sub="الْقِلَاصُ", kind="ayqilas2"),
+        I("شهرا", None, "deep-2", sub="شَهْرًا|سَاعَاتٌ", kind="ayqilas3"),
+    ], layout="ayqilas"),
+    "ay-rum": S("art", [
+        I("أدنى", None, "face-0", sub="غُلِبَتْ|أَدْنَى الْأَرْضِ|سَيَغْلِبُونَ", kind="ayrum0"),
+        I("راهن", None, "face-1", sub="أَبُو بَكْرٍ الصِّدِّيقُ|بِضْعِ سِنِينَ", kind="ayrum1"),
+        I("تسقط", None, "face-2", sub="الْفُرْسِ|تِسْعِ سِنِينَ", kind="ayrum2"),
+        I("جيبون", None, "deep-1", sub="إِدْوَارْدْ جِيبُونْ|أَبْعَدَ مِنْهَا وُقُوعًا", kind="ayrum3"),
+    ], layout="ayrum"),
+    "ay-milla": S("art", [
+        I("جميع الأنبياء", None, "face-0", sub="آدَمَ|نُوحٍ|إِبْرَاهِيمَ|مُوسَى|عِيسَى", kind="aymilla0"),
+        I("رب واحد", None, "face-1", sub="رَبٌّ وَاحِدٌ", kind="aymilla1"),
+        I("أصل الديانات", None, "face-2", sub="أَصْلُ الدِّيَانَاتِ|وَتَصْحِيحٌ", kind="aymilla2"),
+        I("نسخ", None, "deep-2", sub="نُسَخٌ كَثِيرَةٌ|نُسْخَةٌ مَحْفُوظَةٌ", kind="aymilla3"),
+    ], layout="aymilla"),
 }

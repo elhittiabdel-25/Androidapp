@@ -1138,6 +1138,12 @@ ART_KINDS = {
     "aykull": {"aykull0", "aykull1", "aykull2", "aykull3"},
     "aymubahala": {"aymubahala0", "aymubahala1", "aymubahala2", "aymubahala3"},
     "aykisra": {"aykisra0", "aykisra1", "aykisra2", "aykisra3"},
+    "aytuma": {"aytuma0", "aytuma1", "aytuma2", "aytuma3"},
+    "ayhatib": {"ayhatib0", "ayhatib1", "ayhatib2", "ayhatib3"},
+    "ayzuwiya": {"ayzuwiya0", "ayzuwiya1", "ayzuwiya2", "ayzuwiya3"},
+    "ayqilas": {"ayqilas0", "ayqilas1", "ayqilas2", "ayqilas3"},
+    "ayrum": {"ayrum0", "ayrum1", "ayrum2", "ayrum3"},
+    "aymilla": {"aymilla0", "aymilla1", "aymilla2", "aymilla3"},
 }
 TARGET = {"title": "title", "face": "face", "deep": "deeper", "had": "hadith"}
 
