@@ -6769,4 +6769,41 @@ SCENES = {
         I("ضعوا هذه", None, "face-2", sub="السُّورَةِ الْكَامِلَةِ|ضَعُوا هَذِهِ", kind="htsar2"),
         I("حديث جبريل", None, "deep-3", sub="حَدِيثُ جِبْرِيلَ|صُورَةِ رَجُلٍ|فَرَآهُ الصَّحَابَةُ", kind="htsar3"),
     ], layout="htsar"),
+    # ── v2.0: refuting atheists' doubts part 3 (wave 167) ──
+    "ht-mujiza": S("art", [
+        I("لما كانت معجزات", None, "face-0", sub="النَّوَامِيسَ|لَمَا كَانَتْ مُعْجِزَاتٍ", kind="htmujiza0"),
+        I("الأنظمة المعزولة", None, "face-1", sub="الْأَنْظِمَةِ الْمَعْزُولَةِ|قَيُّومِيَّةِ اللَّهِ", kind="htmujiza1"),
+        I("كرة على طاولة", None, "deep-0", sub="كُرَةٌ عَلَى طَاوِلَةٍ|دَفَعْتَهَا بِيَدِكَ|وَلَمْ يَنْخَرِقْ قَانُونٌ", kind="htmujiza2"),
+        I("بيت المقدس", None, "deep-1", sub="قُرَيْشٌ|بَيْتِ الْمَقْدِسِ|فَجَلَّاهُ اللَّهُ لَهُ", kind="htmujiza3"),
+    ], layout="htmujiza"),
+    "ht-ajniha": S("art", [
+        I("فضاء لا هواء فيه", None, "face-0", sub="أَجْنِحَةٌ|فَضَاءٍ لَا هَوَاءَ فِيهِ", kind="htajniha0"),
+        I("قوانين الفيزياء", None, "face-1", sub="بِدَفْعِ الْهَوَاءِ|قَوَانِينُ الْفِيزْيَاءِ", kind="htajniha1"),
+        I("أجسام نورانية", None, "face-2", sub="أَجْسَامٌ نُورَانِيَّةٌ غَيْبِيَّةٌ|كَيْفِيَّتَهُ", kind="htajniha2"),
+        I("الضوء", None, "deep-1", sub="جَنَاحِ طَائِرٍ|الضَّوْءِ|كَالصَّوْتِ", kind="htajniha3"),
+    ], layout="htajniha"),
+    "ht-dhulqarnayn": S("art", [
+        I("الإسكندر الأكبر", None, "face-0", sub="ذِي الْقَرْنَيْنِ|نُسَخٍ سُرْيَانِيَّةٍ|الْإِسْكَنْدَرِ الْأَكْبَرِ", kind="htdhulqarnayn0"),
+        I("سنة 629", None, "face-1", sub="الْخَزَرِ|أَرْمِينْيَا|سَنَةَ 629", kind="htdhulqarnayn1"),
+        I("مكية", None, "face-2", sub="سُورَةُ الْكَهْفِ مَكِّيَّةٌ|السَّابِقُ عَنِ اللَّاحِقِ", kind="htdhulqarnayn2"),
+        I("2020", None, "deep-2", sub="سَنَةَ 2020|سَنَةَ 2010", kind="htdhulqarnayn3"),
+    ], layout="htdhulqarnayn"),
+    "ht-suryani": S("art", [
+        I("لوكسنبرج", None, "face-0", sub="لُوكْسِنْبِرْجُ|السُّرْيَانِيَّةِ", kind="htsuryani0"),
+        I("فعلان", None, "face-1", sub="قُرْآنٍ|فُعْلَانٍ|لَا وُجُودَ لَهُ", kind="htsuryani1"),
+        I("شور", None, "deep-1", sub="ثَوْرٍ|شُورِ", kind="htsuryani2"),
+        I("الحوايا", None, "deep-2", sub="الْحَوَايَا|عَرَبِيَّةٌ أَصِيلَةٌ|مَا تَحْوِيهِ الْبُطُونُ", kind="htsuryani3"),
+    ], layout="htsuryani"),
+    "ht-qiraat": S("art", [
+        I("سبعة أحرف", None, "face-0", sub="سَبْعَةِ أَحْرُفٍ|مُتَوَاتِرٌ", kind="htqiraat0"),
+        I("فيسمى اختياره قراءة", None, "face-1", sub="التَّابِعِيُّ|بِحَرْفٍ|قِرَاءَةً", kind="htqiraat1"),
+        I("لم ينقط عثمان", None, "deep-0", sub="لَمْ يُنَقِّطْ عُثْمَانُ|22 لِلْهِجْرَةِ", kind="htqiraat2"),
+        I("سورة الحديد", None, "deep-1", sub="سُورَةِ الْحَدِيدِ|بِزِيَادَةِ هُوَ|وَبِحَذْفِهَا", kind="htqiraat3"),
+    ], layout="htqiraat"),
+    "ht-sawti": S("art", [
+        I("كتاب صوتي", None, "face-0", sub="كِتَابٌ صَوْتِيٌّ|مِنَ الْفَمِ إِلَى الْفَمِ", kind="htsawti0"),
+        I("الإجازة", None, "face-1", sub="شَيْخُكَ|الْإِجَازَةَ|النَّبِيِّ", kind="htsawti1"),
+        I("في الصدور", None, "face-2", sub="كُلُّ الْمَصَاحِفِ|فِي الصُّدُورِ", kind="htsawti2"),
+        I("دفتر تلميذ", None, "deep-2", sub="دَفْتَرَ تِلْمِيذٍ|جَدْوَلِ الضَّرْبِ", kind="htsawti3"),
+    ], layout="htsawti"),
 }
