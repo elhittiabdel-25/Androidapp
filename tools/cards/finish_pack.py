@@ -1204,6 +1204,18 @@ ART_KINDS = {
     "rudukhan": {"rudukhan0", "rudukhan1", "rudukhan2", "rudukhan3"},
     "ruamshaj": {"ruamshaj0", "ruamshaj1", "ruamshaj2", "ruamshaj3"},
     "rualaqa": {"rualaqa0", "rualaqa1", "rualaqa2", "rualaqa3"},
+    "mrkarama": {"mrkarama0", "mrkarama1", "mrkarama2", "mrkarama3"},
+    "mrjahiliyya": {"mrjahiliyya0", "mrjahiliyya1", "mrjahiliyya2", "mrjahiliyya3"},
+    "mrdhimma": {"mrdhimma0", "mrdhimma1", "mrdhimma2", "mrdhimma3"},
+    "mrqiwama": {"mrqiwama0", "mrqiwama1", "mrqiwama2", "mrqiwama3"},
+    "mrwilaya": {"mrwilaya0", "mrwilaya1", "mrwilaya2", "mrwilaya3"},
+    "mrmirath": {"mrmirath0", "mrmirath1", "mrmirath2", "mrmirath3"},
+    "mrshahada": {"mrshahada0", "mrshahada1", "mrshahada2", "mrshahada3"},
+    "mrtaaddud": {"mrtaaddud0", "mrtaaddud1", "mrtaaddud2", "mrtaaddud3"},
+    "mrfatima": {"mrfatima0", "mrfatima1", "mrfatima2", "mrfatima3"},
+    "mrniswiyya": {"mrniswiyya0", "mrniswiyya1", "mrniswiyya2", "mrniswiyya3"},
+    "mrmarjiiyya": {"mrmarjiiyya0", "mrmarjiiyya1", "mrmarjiiyya2", "mrmarjiiyya3"},
+    "mrmiyar": {"mrmiyar0", "mrmiyar1", "mrmiyar2", "mrmiyar3"},
 }
 TARGET = {"title": "title", "face": "face", "deep": "deeper", "had": "hadith"}
 

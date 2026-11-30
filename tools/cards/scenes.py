@@ -7489,4 +7489,78 @@ SCENES = {
         I("مضغة", None, "face-2", sub="مُضْغَةً|آثَارَ الْأَسْنَانِ", kind="rualaqa2"),
         I("قزم", None, "deep-0", sub="مَرْحَلَةً بَعْدَ مَرْحَلَةٍ|قَزَمٌ", kind="rualaqa3"),
     ], layout="rualaqa"),
+    # ── wave 185: المرأة بين الإسلام والإلحاد 1 ──
+    "mr-karama": S("art", [
+        I("النظرة المادية", None, "face-0", sub="شَجَرَةِ التَّطَوُّرِ|جَسَدٍ", kind="mrkarama0"),
+        I("مكرمة", None, "face-1", sub="جَنِينًا|أَمَّا|عَجُوزًا", kind="mrkarama1"),
+        I("الزم", None, "face-2", sub="الْزَمْ رِجْلَهَا|الْجَنَّةُ", kind="mrkarama2"),
+        I("أحق الناس", None, "deep-0", sub="أُمُّكَ|أَبُوكَ", kind="mrkarama3"),
+    ], layout="mrkarama"),
+    "mr-jahiliyya": S("art", [
+        I("تورث", None, "face-0", sub="تُورَثُ|الْمَتَاعُ", kind="mrjahiliyya0"),
+        I("عمر بن الخطاب", None, "face-1", sub="عُمَرُ بْنُ الْخَطَّابِ|أَمْرًا", kind="mrjahiliyya1"),
+        I("مصيبة", None, "face-2", sub="أُنْثَى|حَيَّةً", kind="mrjahiliyya2"),
+        I("تعود", None, "deep-1", sub="قَتْلِ الْأَجِنَّةِ|لِلتَّرْوِيجِ لِلسِّلَعِ", kind="mrjahiliyya3"),
+    ], layout="mrjahiliyya"),
+    "mr-dhimma": S("art", [
+        I("ذمة", None, "face-0", sub="ذِمَّةً مَالِيَّةً|بِاسْمِهَا", kind="mrdhimma0"),
+        I("ولاية", None, "face-1", sub="لَا زَوْجٌ|وَلَا أَبٌ|وَلَا أَخٌ", kind="mrdhimma1"),
+        I("نصيبا", None, "face-2", sub="نَصِيبًا مِنَ الْمِيرَاثِ", kind="mrdhimma2"),
+        I("مثاله", None, "deep-2", sub="تَتَاجِرُ|بِطِيبِ نَفْسِهَا", kind="mrdhimma3"),
+    ], layout="mrdhimma"),
+    "mr-qiwama": S("art", [
+        I("قائم على العمل", None, "face-0", sub="قَائِمٌ عَلَى الْعَمَلِ|إِتْمَامِهِ", kind="mrqiwama0"),
+        I("تكليف", None, "face-1", sub="يَحْمِيهَا|يُدَافِعُ عَنْهَا", kind="mrqiwama1"),
+        I("النفقة", None, "face-2", sub="الْأَبُ|الزَّوْجُ", kind="mrqiwama2"),
+        I("قائد السفينة", None, "deep-2", sub="قَائِدُ السَّفِينَةِ|مَسْؤُولِيَّةٌ", kind="mrqiwama3"),
+    ], layout="mrqiwama"),
+    "mr-wilaya": S("art", [
+        I("بغير إذن", None, "face-0", sub="وَلِيِّهَا|تَضْيِيقًا", kind="mrwilaya0"),
+        I("يحميها", None, "face-1", sub="سِرًّا|بِعَاطِفَتِهَا", kind="mrwilaya1"),
+        I("التضييق", None, "face-2", sub="الْخَاطِبِ|لَا عَلَى الْمَرْأَةِ", kind="mrwilaya2"),
+        I("ترضى", None, "deep-0", sub="تَرْضَى|تُسْتَأْذَنَ", kind="mrwilaya3"),
+    ], layout="mrwilaya"),
+    "mr-mirath": S("art", [
+        I("شبهة الميراث", None, "face-0", sub="بِنَاءٌ مُتَكَامِلٌ|حَالَةٌ وَاحِدَةٌ", kind="mrmirath0"),
+        I("مسؤول", None, "face-1", sub="الْمَهْرِ|وَالنَّفَقَةِ|وَالْكِسْوَةِ", kind="mrmirath1"),
+        I("قاعدة الضعف", None, "face-2", sub="قَاعِدَةُ الضِّعْفِ|جِيلِ الْأَبْنَاءِ", kind="mrmirath2"),
+        I("مثاله", None, "deep-0", sub="لِأَبِيهِ السُّدُسُ|لِأُمِّهِ السُّدُسُ", kind="mrmirath3"),
+    ], layout="mrmirath"),
+    # ── wave 186: المرأة بين الإسلام والإلحاد 2 ──
+    "mr-shahada": S("art", [
+        I("التجارة", None, "face-0", sub="أَحْوَالِ التِّجَارَةِ|عُقُودِ الْبَيْعِ", kind="mrshahada0"),
+        I("تذكرها", None, "face-1", sub="امْرَأَةً أُخْرَى|تُذَكِّرُهَا", kind="mrshahada1"),
+        I("عدل", None, "face-2", sub="عَدْلٌ وَتَشْرِيعٌ", kind="mrshahada2"),
+        I("الرضاع", None, "deep-1", sub="الرَّضَاعِ|شَهَادَةِ الرَّجُلِ", kind="mrshahada3"),
+    ], layout="mrshahada"),
+    "mr-taaddud": S("art", [
+        I("تشريع", None, "face-0", sub="سَمَاوِيٌّ|وَضْعِيٌّ", kind="mrtaaddud0"),
+        I("الفرق", None, "face-1", sub="رِبَاطٍ شَرْعِيٍّ|خَلِيلَاتٍ", kind="mrtaaddud1"),
+        I("لأول مرة", None, "face-2", sub="زَوْجَةٍ وَاحِدَةٍ|أَلَّا يَعْدِلَ", kind="mrtaaddud2"),
+        I("امرأتان", None, "deep-1", sub="فَمَالَ|وَشِقُّهُ مَائِلٌ", kind="mrtaaddud3"),
+    ], layout="mrtaaddud"),
+    "mr-fatima": S("art", [
+        I("لا تجتمع", None, "face-0", sub="بِنْتُ رَسُولِ اللَّهِ|بِنْتُ عَدُوِّ اللَّهِ", kind="mrfatima0"),
+        I("عليا", None, "face-1", sub="عَلِيًّا|أَبِي جَهْلٍ", kind="mrfatima1"),
+        I("وفاطمة", None, "face-2", sub="فَاطِمَةُ|أَكْمَلِ النِّسَاءِ", kind="mrfatima2"),
+        I("حسبك", None, "deep-1", sub="مَرْيَمُ|وَخَدِيجَةُ|وَفَاطِمَةُ|وَآسِيَةُ", kind="mrfatima3"),
+    ], layout="mrfatima"),
+    "mr-niswiyya": S("art", [
+        I("أيديولوجيا", None, "face-0", sub="أَيْدِيُولُوجْيَا|رَسْمِ الْعَالَمِ", kind="mrniswiyya0"),
+        I("معيار", None, "face-1", sub="مَا حَقَّقَهُ الرَّجُلُ|الْأُنُوثَةَ", kind="mrniswiyya1"),
+        I("حلبة", None, "face-2", sub="الْبُيُوتَ الْهَادِئَةَ|حَلْبَةِ صِرَاعٍ", kind="mrniswiyya2"),
+        I("وردة", None, "deep-2", sub="وَرْدَةٌ|شَجَرَةَ بَلُّوطٍ", kind="mrniswiyya3"),
+    ], layout="mrniswiyya"),
+    "mr-marjiiyya": S("art", [
+        I("إما", None, "face-0", sub="الْأُنْثَى|الْوَحْيِ", kind="mrmarjiiyya0"),
+        I("صارت", None, "face-1", sub="لَيْسَتْ نِسْوِيَّةً|دِينًا", kind="mrmarjiiyya1"),
+        I("النصارى", None, "face-2", sub="أَحْبَارَهُمْ|أَحَلُّوا وَحَرَّمُوا", kind="mrmarjiiyya2"),
+        I("هل يرضيني", None, "deep-2", sub="هَلْ يُرْضِينِي|مِنْ عِنْدِ اللَّهِ", kind="mrmarjiiyya3"),
+    ], layout="mrmarjiiyya"),
+    "mr-miyar": S("art", [
+        I("مكلفا", None, "face-0", sub="يَعِيشُ|يَمُوتُ|يُحَاسَبُ", kind="mrmiyar0"),
+        I("التقوى", None, "face-1", sub="التَّقْوَى|الْمَكَاسِبُ الْمَادِّيَّةُ", kind="mrmiyar1"),
+        I("ربح العالم", None, "face-2", sub="رَبِحَ الْعَالَمَ|خَسِرَ دِينَهُ", kind="mrmiyar2"),
+        I("حقوق", None, "deep-0", sub="حُقُوقٌ عَلَى الرَّجُلِ|حُقُوقٌ عَلَى الْمَرْأَةِ", kind="mrmiyar3"),
+    ], layout="mrmiyar"),
 }
