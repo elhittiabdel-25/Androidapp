@@ -7458,4 +7458,35 @@ SCENES = {
         I("اليقين", None, "face-2", sub="الْيَقِينِ|الْأَفْكَارِ الْمُنْحَرِفَةِ", kind="rutadabbur2"),
         I("أطلال", None, "deep-0", sub="الِابْتِلَاءِ|التَّسْلِيمِ|أَطْلَالٌ", kind="rutadabbur3"),
     ], layout="rutadabbur"),
+    # ── wave 184: رسول الأميين 5 ──
+    "ru-thaqafa": S("art", [
+        I("ألف آية", None, "face-0", sub="أَلْفِ آيَةٍ|الْأُسْطُورَةُ وَالْخُرَافَةُ", kind="ruthaqafa0"),
+        I("إما", None, "face-1", sub="ثَقَافَةِ ذَلِكَ الْعَصْرِ|مِنْ عِنْدِ اللَّهِ", kind="ruthaqafa1"),
+        I("أكبر إعجاز", None, "face-2", sub="أَكْبَرُ إِعْجَازٍ عِلْمِيٍّ|الْخُرَافَاتِ", kind="ruthaqafa2"),
+        I("أبقراط", None, "deep-0", sub="أَبُقْرَاطُ|جَالِينُوسُ", kind="ruthaqafa3"),
+    ], layout="ruthaqafa"),
+    "ru-dawabit": S("art", [
+        I("هداية", None, "face-0", sub="كِتَابُ هِدَايَةٍ|إِشَارَاتٌ", kind="rudawabit0"),
+        I("ثابتة", None, "face-1", sub="ثَابِتَةً|وَاضِحَةً", kind="rudawabit1"),
+        I("الوحيد", None, "face-2", sub="التَّفْسِيرُ الْوَحِيدُ|وَجْهٌ مِنْ وُجُوهِ", kind="rudawabit2"),
+        I("رمل", None, "deep-2", sub="رَمْلٍ مُتَحَرِّكٍ|الثَّابِتِ", kind="rudawabit3"),
+    ], layout="rudawabit"),
+    "ru-dukhan": S("art", [
+        I("الأساطير", None, "face-0", sub="الْأَسَاطِيرُ|الْمَاءَ الْأَوَّلَ", kind="rudukhan0"),
+        I("طاليس", None, "face-1", sub="طَالِيسُ", kind="rudukhan1"),
+        I("دخانا", None, "face-2", sub="دُخَانًا|بُحَيْرَةَ مَاءٍ", kind="rudukhan2"),
+        I("الغاز", None, "deep-0", sub="الْغَازِ وَالْغُبَارِ|دُخَانًا", kind="rudukhan3"),
+    ], layout="rudukhan"),
+    "ru-amshaj": S("art", [
+        I("أرسطو", None, "face-0", sub="أَرِسْطُو|جَالِينُوسُ|قَزَمًا", kind="ruamshaj0"),
+        I("وعاء", None, "face-1", sub="مُجَرَّدُ وِعَاءٍ", kind="ruamshaj1"),
+        I("أمشاج", None, "face-2", sub="نُطْفَةٍ أَمْشَاجٍ|مَاءِ الرَّجُلِ|وَمَاءِ الْمَرْأَةِ", kind="ruamshaj2"),
+        I("ابن حجر", None, "deep-1", sub="ابْنُ حَجَرٍ|الْقُرْطُبِيُّ", kind="ruamshaj3"),
+    ], layout="ruamshaj"),
+    "ru-alaqa": S("art", [
+        I("مراحل", None, "face-0", sub="مَرَاحِلِ خَلْقٍ|خَلْقًا مِنْ بَعْدِ خَلْقٍ", kind="rualaqa0"),
+        I("علقة", None, "face-1", sub="عَلَقَةً|جِدَارِ الرَّحِمِ", kind="rualaqa1"),
+        I("مضغة", None, "face-2", sub="مُضْغَةً|آثَارَ الْأَسْنَانِ", kind="rualaqa2"),
+        I("قزم", None, "deep-0", sub="مَرْحَلَةً بَعْدَ مَرْحَلَةٍ|قَزَمٌ", kind="rualaqa3"),
+    ], layout="rualaqa"),
 }
