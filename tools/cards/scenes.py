@@ -7261,4 +7261,41 @@ SCENES = {
         I("كل من قيل", None, "face-2", sub="مُلْحِدٌ|مُنْكِرًا لِلْخَالِقِ", kind="aylugha2"),
         I("الشهرستاني", None, "deep-1", sub="الشَّهْرَسْتَانِيُّ|صَاحِبَ مَقَالَةٍ", kind="aylugha3"),
     ], layout="aylugha"),
+    # ── wave 179: عيادة الملحدين 9 ──
+    "ay-falasifa": S("art", [
+        I("خلط", None, "face-0", sub="فَلَاسِفَةَ الْإِسْلَامِ|خَلْطٌ", kind="ayfalasifa0"),
+        I("ابن رشد", None, "face-1", sub="ابْنُ رُشْدٍ|الْحِكْمَةُ|الشَّرِيعَةِ", kind="ayfalasifa1"),
+        I("ابن سينا", None, "face-2", sub="ابْنُ سِينَا|الْمَعَادَ الْجِسْمَانِيَّ|إِنْكَارِ الْخَالِقِ", kind="ayfalasifa2"),
+        I("طبيب", None, "deep-2", sub="طَبِيبٌ|دَوَاءٍ", kind="ayfalasifa3"),
+    ], layout="ayfalasifa"),
+    "ay-hayy": S("art", [
+        I("ابن طفيل", None, "face-0", sub="ابْنُ طُفَيْلٍ|حَيُّ بْنُ يَقْظَانَ", kind="ayhayy0"),
+        I("جزيرة", None, "face-1", sub="جَزِيرَةٍ نَائِيَةٍ|وُجُودِ اللَّهِ", kind="ayhayy1"),
+        I("ملحد", None, "face-2", sub="مُلْحِدٌ", kind="ayhayy2"),
+        I("أثر قدم", None, "deep-2", sub="أَثَرَ قَدَمٍ|أَحَدًا مَرَّ", kind="ayhayy3"),
+    ], layout="ayhayy"),
+    "ay-hajm": S("art", [
+        I("ضخم", None, "face-0", sub="الْكَوْنُ ضَخْمٌ|كُرَةِ الْأَرْضِ", kind="ayhajm0"),
+        I("فرض", None, "face-1", sub="ضَخَامَةِ الْحَجْمِ|بِلَا دَلِيلٍ", kind="ayhajm1"),
+        I("الجبال", None, "face-2", sub="الْأَخْلَاقِ|الْجِبَالُ|الْأَمَانَةِ", kind="ayhajm2"),
+        I("قصر", None, "deep-2", sub="قَصْرٌ عَظِيمٌ|طِفْلٌ صَغِيرٌ", kind="ayhajm3"),
+    ], layout="ayhajm"),
+    "ay-hadiqa": S("art", [
+        I("أقفاص", None, "face-0", sub="حَدَائِقُ حَيَوَانٍ|أَقْفَاصٍ", kind="ayhadiqa0"),
+        I("سلسلة", None, "face-1", sub="الْإِنْسَانِ الْقِرْدِ|الدَّارْوِينِيَّةِ الِاجْتِمَاعِيَّةِ", kind="ayhadiqa1"),
+        I("أوتا", None, "face-2", sub="أُوتَا بِينْجَا|الْكُونْغُو", kind="ayhadiqa2"),
+        I("أتقاهم", None, "deep-2", sub="أَصْلٍ وَاحِدٍ|أَتْقَاهُمْ", kind="ayhadiqa3"),
+    ], layout="ayhadiqa"),
+    "ay-bijovich": S("art", [
+        I("مأساة", None, "face-0", sub="بِدُونِ إِلَهٍ|مَأْسَاةِ|بِيغُوفِيتْشَ", kind="aybijovich0"),
+        I("موسى", None, "face-1", sub="مُوسَى|عِيسَى|مُحَمَّدٍ|عَصْرٍ جَدِيدٍ", kind="aybijovich1"),
+        I("رواية", None, "face-2", sub="رِوَايَةٌ|الْخَيْرِ وَالشَّرِّ|التَّكْلِيفِ", kind="aybijovich2"),
+        I("القطار", None, "deep-2", sub="الْقِطَارَ|صِرَاعِ", kind="aybijovich3"),
+    ], layout="aybijovich"),
+    "ay-ilmdin": S("art", [
+        I("أهم الأسئلة", None, "face-0", sub="خَارِجَ قُدُرَاتِ الْعِلْمِ|وَالْمَعْنَى وَالْغَايَةِ", kind="ayilmdin0"),
+        I("جواب", None, "face-1", sub="فَالدِّينُ|وَالْعِلْمُ", kind="ayilmdin1"),
+        I("قوانين", None, "face-2", sub="قَوَانِينَ ثَابِتَةٍ|قِصَّةِ الْعِلْمِ", kind="ayilmdin2"),
+        I("الساعة", None, "deep-2", sub="كَيْفَ تَعْمَلُ|لِمَاذَا صُنِعَتْ", kind="ayilmdin3"),
+    ], layout="ayilmdin"),
 }
