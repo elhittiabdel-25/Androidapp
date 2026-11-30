@@ -268,7 +268,7 @@ internal fun DrawScope.htsarScene(a: ArtCtx) {
             revelation153(Offset(w * 0.75f, h * 0.44f), f * seg(p, 0.05f, 0.2f), a.t)
             qIcon("book", Offset(w * 0.75f, h * 0.66f), w * 0.1f, Qn.Gold, f * seg(p, 0.2f, 0.3f), a.t)
             tagAt(a.tag("htsar2", 0, 0), Offset(w * 0.75f, h * 0.84f), f * seg(p, 0.2f, 0.35f), ink = ArtInk.Gold)
-            for (k in 0 until 3) figure(Offset(w * (0.15f + 0.12f * k), h * 0.84f), h * 0.14f, Qn.Person, f * seg(p, 0.45f, 0.55f), face = 1f)
+            qIcon("scroll", Offset(w * 0.3f, h * 0.8f), w * 0.1f, Qn.Parch, f * seg(p, 0.45f, 0.55f), a.t)
             speech153(Offset(w * 0.6f, h * 0.6f), w * 0.04f, V153.Wave, f * seg(p, 0.5f, 0.6f), a.t, -1f)
             tagAt(a.tag("htsar2", 0, 1), Offset(w * 0.3f, h * 0.5f), f * seg(p, 0.55f, 0.7f), ink = ArtInk.Jade)
         },
@@ -278,8 +278,7 @@ internal fun DrawScope.htsarScene(a: ArtCtx) {
             angel98(Offset(w * 0.48f, h * 0.5f), w * 0.05f, f * seg(p, 0.1f, 0.25f))
             tagAt(a.tag("htsar3", 0, 0), Offset(w * 0.5f, h * 0.16f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Gold)
             tagAt(a.tag("htsar3", 0, 1), Offset(w * 0.48f, h * 0.66f), f * seg(p, 0.25f, 0.4f))
-            for (k in 0 until 4) figure(Offset(w * (0.12f + 0.07f * k), h * 0.84f), h * 0.13f, Qn.Person, f * seg(p, 0.45f, 0.55f), face = 1f)
-            tagAt(a.tag("htsar3", 0, 2), Offset(w * 0.22f, h * 0.5f), f * seg(p, 0.55f, 0.7f), ink = ArtInk.Jade)
+            plain97(Offset(w * 0.22f, h * 0.52f), w * 0.07f, a, "htsar3", 2, f * seg(p, 0.45f, 0.6f))
         },
     )
 }
