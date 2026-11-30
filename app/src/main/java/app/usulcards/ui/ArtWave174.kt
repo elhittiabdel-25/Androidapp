@@ -20,12 +20,14 @@ internal fun DrawScope.ayrububiyyaScene(a: ArtCtx) {
     film98(a, "ayrububiyya", List(4) { Shot(Offset(w * 0.5f, h * 0.55f), 1f) },
         { night131(a) },
         { p, f ->
-            veil131(f)
-            figure(Offset(w * 0.5f, h * 0.88f), h * 0.18f, Qn.Person, f)
-            qIcon("check", Offset(w * 0.3f, h * 0.5f), w * 0.08f, Qn.Jade, f * seg(p, 0.15f, 0.25f), a.t)
-            qIcon("cross", Offset(w * 0.7f, h * 0.5f), w * 0.08f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
-            tagAt(a.tag("ayrububiyya0", 0, 0), Offset(w * 0.3f, h * 0.34f), f * seg(p, 0.15f, 0.3f), ink = ArtInk.Jade)
-            tagAt(a.tag("ayrububiyya0", 0, 1), Offset(w * 0.7f, h * 0.34f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)
+            rtl172 {
+                veil131(f)
+                figure(Offset(w * 0.5f, h * 0.88f), h * 0.18f, Qn.Person, f)
+                qIcon("check", Offset(w * 0.3f, h * 0.5f), w * 0.08f, Qn.Jade, f * seg(p, 0.15f, 0.25f), a.t)
+                qIcon("cross", Offset(w * 0.7f, h * 0.5f), w * 0.08f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
+                tagM172(a.tag("ayrububiyya0", 0, 0), Offset(w * 0.3f, h * 0.34f), f * seg(p, 0.15f, 0.3f), ink = ArtInk.Jade)
+                tagM172(a.tag("ayrububiyya0", 0, 1), Offset(w * 0.7f, h * 0.34f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)
+            }
         },
         { p, f ->
             veil131(f)
@@ -66,12 +68,14 @@ internal fun DrawScope.ayruhScene(a: ArtCtx) {
     film98(a, "ayruh", List(4) { Shot(Offset(w * 0.5f, h * 0.55f), 1f) },
         { night131(a) },
         { p, f ->
-            veil131(f)
-            revelation153(Offset(w * 0.3f, h * 0.66f), f, a.t)
-            qIcon("light", Offset(w * 0.3f, h * 0.66f), w * 0.1f, Qn.Gold, f * seg(p, 0.1f, 0.2f), a.t)
-            qIcon("flame", Offset(w * 0.72f, h * 0.7f), w * 0.1f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
-            tagAt(a.tag("ayruh0", 0, 0), Offset(w * 0.3f, h * 0.36f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Gold)
-            tagAt(a.tag("ayruh0", 0, 1), Offset(w * 0.72f, h * 0.48f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)
+            rtl172 {
+                veil131(f)
+                revelation153(Offset(w * 0.3f, h * 0.66f), f, a.t)
+                qIcon("light", Offset(w * 0.3f, h * 0.66f), w * 0.1f, Qn.Gold, f * seg(p, 0.1f, 0.2f), a.t)
+                qIcon("flame", Offset(w * 0.72f, h * 0.7f), w * 0.1f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
+                tagM172(a.tag("ayruh0", 0, 0), Offset(w * 0.3f, h * 0.36f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Gold)
+                tagM172(a.tag("ayruh0", 0, 1), Offset(w * 0.72f, h * 0.48f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)
+            }
         },
         { p, f ->
             veil131(f)
@@ -83,18 +87,22 @@ internal fun DrawScope.ayruhScene(a: ArtCtx) {
             tagAt(a.tag("ayruh1", 0, 1), Offset(w * 0.5f, h * 0.36f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Gold)
         },
         { p, f ->
-            veil131(f)
-            val live = seg(p, 0.4f, 0.65f)
-            figure(Offset(w * 0.5f, h * 0.88f), h * 0.2f, if (live > 0.5f) Qn.Person else Dim145, f, lean = 0.3f * (1f - live))
-            softGlow(Offset(w * 0.5f, h * 0.72f), w * 0.15f, Qn.GoldLight, f * live * 0.6f)
-            tagAt(a.tag("ayruh2", 0, 0), Offset(w * 0.25f, h * 0.4f), f * seg(p, 0.05f, 0.2f))
-            tagAt(a.tag("ayruh2", 0, 1), Offset(w * 0.72f, h * 0.4f), f * seg(p, 0.45f, 0.6f), ink = ArtInk.Gold)
+            rtl172 {
+                veil131(f)
+                val live = seg(p, 0.4f, 0.65f)
+                figure(Offset(w * 0.5f, h * 0.88f), h * 0.2f, if (live > 0.5f) Qn.Person else Dim145, f, lean = 0.3f * (1f - live))
+                softGlow(Offset(w * 0.5f, h * 0.72f), w * 0.15f, Qn.GoldLight, f * live * 0.6f)
+                tagM172(a.tag("ayruh2", 0, 0), Offset(w * 0.25f, h * 0.4f), f * seg(p, 0.05f, 0.2f))
+                tagM172(a.tag("ayruh2", 0, 1), Offset(w * 0.72f, h * 0.4f), f * seg(p, 0.45f, 0.6f), ink = ArtInk.Gold)
+            }
         },
         { p, f ->
-            veil131(f)
-            figure(Offset(w * 0.5f, h * 0.8f), h * 0.2f, Dim145, f, lean = 1.4f)
-            tagAt(a.tag("ayruh3", 0, 0), Offset(w * 0.3f, h * 0.4f), f * seg(p, 0.05f, 0.2f))
-            tagAt(a.tag("ayruh3", 0, 1), Offset(w * 0.68f, h * 0.4f), f * seg(p, 0.3f, 0.45f), ink = ArtInk.Ember)
+            rtl172 {
+                veil131(f)
+                figure(Offset(w * 0.5f, h * 0.8f), h * 0.2f, Dim145, f, lean = 1.4f)
+                tagM172(a.tag("ayruh3", 0, 0), Offset(w * 0.3f, h * 0.4f), f * seg(p, 0.05f, 0.2f))
+                tagM172(a.tag("ayruh3", 0, 1), Offset(w * 0.68f, h * 0.4f), f * seg(p, 0.3f, 0.45f), ink = ArtInk.Ember)
+            }
         },
     )
 }
@@ -151,19 +159,21 @@ internal fun DrawScope.aysidqScene(a: ArtCtx) {
     film98(a, "aysidq", List(4) { Shot(Offset(w * 0.5f, h * 0.55f), 1f) },
         { night131(a) },
         { p, f ->
-            veil131(f)
-            qIcon("scale", Offset(w * 0.5f, h * 0.6f), w * 0.3f, Qn.Gold, f, a.t)
-            softGlow(Offset(w * 0.38f, h * 0.66f), w * 0.06f, Qn.GoldLight, f * seg(p, 0.1f, 0.25f))
-            drawCircle(Color(0xFF2A2030), w * 0.04f, Offset(w * 0.62f, h * 0.66f), alpha = f * seg(p, 0.45f, 0.55f))
-            tagAt(a.tag("aysidq0", 0, 0), Offset(w * 0.3f, h * 0.36f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Gold)
-            tagAt(a.tag("aysidq0", 0, 1), Offset(w * 0.7f, h * 0.36f), f * seg(p, 0.4f, 0.55f), ink = ArtInk.Ember)
+            rtl172 {
+                veil131(f)
+                qIcon("scale", Offset(w * 0.5f, h * 0.6f), w * 0.3f, Qn.Gold, f, a.t)
+                softGlow(Offset(w * 0.38f, h * 0.66f), w * 0.06f, Qn.GoldLight, f * seg(p, 0.1f, 0.25f))
+                drawCircle(Color(0xFF2A2030), w * 0.04f, Offset(w * 0.62f, h * 0.66f), alpha = f * seg(p, 0.45f, 0.55f))
+                tagM172(a.tag("aysidq0", 0, 0), Offset(w * 0.3f, h * 0.36f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Gold)
+                tagM172(a.tag("aysidq0", 0, 1), Offset(w * 0.7f, h * 0.36f), f * seg(p, 0.4f, 0.55f), ink = ArtInk.Ember)
+            }
         },
         { p, f ->
             veil131(f)
             val light = Offset(w * 0.5f, h * 0.45f)
             sirajMunir(light, w * 0.012f, f, a.t, nameAt = light + Offset(0f, -h * 0.12f))
-            close97(Offset(w * 0.28f, h * 0.72f), w * 0.09f, a, "aysidq1", 0, 0, f * seg(p, 0.1f, 0.3f))
-            close97(Offset(w * 0.72f, h * 0.72f), w * 0.09f, a, "aysidq1", 1, 3, f * seg(p, 0.4f, 0.6f))
+            close97(Offset(w * 0.72f, h * 0.72f), w * 0.09f, a, "aysidq1", 0, 0, f * seg(p, 0.1f, 0.3f))
+            close97(Offset(w * 0.28f, h * 0.72f), w * 0.09f, a, "aysidq1", 1, 3, f * seg(p, 0.4f, 0.6f))
         },
         { p, f ->
             veil131(f)
@@ -173,12 +183,14 @@ internal fun DrawScope.aysidqScene(a: ArtCtx) {
             tagAt(a.tag("aysidq2", 0, 0), Offset(w * 0.5f, h * 0.64f), f * seg(p, 0.2f, 0.35f), ink = ArtInk.Gold)
         },
         { p, f ->
-            veil131(f)
-            qIcon("hourglass", Offset(w * 0.3f, h * 0.6f), w * 0.14f, Qn.Parch, f, a.t)
-            qIcon("check", Offset(w * 0.3f, h * 0.8f), w * 0.05f, Qn.Jade, f * seg(p, 0.2f, 0.3f), a.t)
-            qIcon("cross", Offset(w * 0.7f, h * 0.6f), w * 0.1f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
-            tagAt(a.tag("aysidq3", 0, 0), Offset(w * 0.3f, h * 0.36f), f * seg(p, 0.05f, 0.2f))
-            tagAt(a.tag("aysidq3", 0, 1), Offset(w * 0.7f, h * 0.36f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)
+            rtl172 {
+                veil131(f)
+                qIcon("hourglass", Offset(w * 0.3f, h * 0.6f), w * 0.14f, Qn.Parch, f, a.t)
+                qIcon("check", Offset(w * 0.3f, h * 0.8f), w * 0.05f, Qn.Jade, f * seg(p, 0.2f, 0.3f), a.t)
+                qIcon("cross", Offset(w * 0.7f, h * 0.6f), w * 0.1f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
+                tagM172(a.tag("aysidq3", 0, 0), Offset(w * 0.3f, h * 0.36f), f * seg(p, 0.05f, 0.2f))
+                tagM172(a.tag("aysidq3", 0, 1), Offset(w * 0.7f, h * 0.36f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)
+            }
         },
     )
 }
@@ -190,38 +202,46 @@ internal fun DrawScope.aykullScene(a: ArtCtx) {
     film98(a, "aykull", List(4) { Shot(Offset(w * 0.5f, h * 0.55f), 1f) },
         { night131(a) },
         { p, f ->
-            veil131(f)
-            for (k in 0 until 5) {
-                val c = Offset(w * (0.15f + 0.175f * k), h * 0.62f)
-                val dim = if (k == 4) seg(p, 0.45f, 0.6f) else 0f
-                drawCircle(Qn.GoldLight, w * 0.02f, c, alpha = f * (1f - dim * 0.8f))
-                softGlow(c, w * 0.05f, Qn.GoldLight, f * (1f - dim) * 0.5f)
+            rtl172 {
+                veil131(f)
+                for (k in 0 until 5) {
+                    val c = Offset(w * (0.15f + 0.175f * k), h * 0.62f)
+                    val dim = if (k == 4) seg(p, 0.45f, 0.6f) else 0f
+                    drawCircle(Qn.GoldLight, w * 0.02f, c, alpha = f * (1f - dim * 0.8f))
+                    softGlow(c, w * 0.05f, Qn.GoldLight, f * (1f - dim) * 0.5f)
+                }
+                tagM172(a.tag("aykull0", 0, 0), Offset(w * 0.4f, h * 0.36f), f * seg(p, 0.05f, 0.2f))
+                tagM172(a.tag("aykull0", 0, 1), Offset(w * 0.85f, h * 0.84f), f * seg(p, 0.45f, 0.6f), ink = ArtInk.Ember)
             }
-            tagAt(a.tag("aykull0", 0, 0), Offset(w * 0.4f, h * 0.36f), f * seg(p, 0.05f, 0.2f))
-            tagAt(a.tag("aykull0", 0, 1), Offset(w * 0.85f, h * 0.84f), f * seg(p, 0.45f, 0.6f), ink = ArtInk.Ember)
         },
         { p, f ->
-            veil131(f)
-            drawLine(Qn.Parch, Offset(w * 0.1f, h * 0.7f), Offset(w * 0.9f, h * 0.7f), w * 0.01f, alpha = f * 0.6f)
-            for (k in 0 until 3) drawCircle(Qn.GoldLight, w * (0.02f + 0.008f * k), Offset(w * (0.2f + 0.3f * k), h * 0.7f), alpha = f * seg(p, 0.15f + 0.2f * k, 0.25f + 0.2f * k))
-            tagAt(a.tag("aykull1", 0, 0), Offset(w * 0.35f, h * 0.44f), f * seg(p, 0.05f, 0.2f))
-            tagAt(a.tag("aykull1", 0, 1), Offset(w * 0.75f, h * 0.44f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Gold)
+            rtl172 {
+                veil131(f)
+                drawLine(Qn.Parch, Offset(w * 0.1f, h * 0.7f), Offset(w * 0.9f, h * 0.7f), w * 0.01f, alpha = f * 0.6f)
+                for (k in 0 until 3) drawCircle(Qn.GoldLight, w * (0.02f + 0.008f * k), Offset(w * (0.2f + 0.3f * k), h * 0.7f), alpha = f * seg(p, 0.15f + 0.2f * k, 0.25f + 0.2f * k))
+                tagM172(a.tag("aykull1", 0, 0), Offset(w * 0.35f, h * 0.44f), f * seg(p, 0.05f, 0.2f))
+                tagM172(a.tag("aykull1", 0, 1), Offset(w * 0.75f, h * 0.44f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Gold)
+            }
         },
         { p, f ->
-            veil131(f)
-            qIcon("scale", Offset(w * 0.25f, h * 0.64f), w * 0.18f, Qn.Parch, f * seg(p, 0.05f, 0.2f), a.t)
-            qIcon("heart", Offset(w * 0.75f, h * 0.64f), w * 0.14f, Qn.Rose, f * seg(p, 0.35f, 0.5f), a.t)
-            softGlow(Offset(w * 0.5f, h * 0.64f), w * 0.3f, Qn.GoldLight, f * seg(p, 0.65f, 0.8f) * 0.4f)
-            tagAt(a.tag("aykull2", 0, 0), Offset(w * 0.25f, h * 0.38f), f * seg(p, 0.05f, 0.2f))
-            tagAt(a.tag("aykull2", 0, 1), Offset(w * 0.75f, h * 0.38f), f * seg(p, 0.35f, 0.5f), ink = ArtInk.Gold)
+            rtl172 {
+                veil131(f)
+                qIcon("scale", Offset(w * 0.25f, h * 0.64f), w * 0.18f, Qn.Parch, f * seg(p, 0.05f, 0.2f), a.t)
+                qIcon("heart", Offset(w * 0.75f, h * 0.64f), w * 0.14f, Qn.Rose, f * seg(p, 0.35f, 0.5f), a.t)
+                softGlow(Offset(w * 0.5f, h * 0.64f), w * 0.3f, Qn.GoldLight, f * seg(p, 0.65f, 0.8f) * 0.4f)
+                tagM172(a.tag("aykull2", 0, 0), Offset(w * 0.25f, h * 0.38f), f * seg(p, 0.05f, 0.2f))
+                tagM172(a.tag("aykull2", 0, 1), Offset(w * 0.75f, h * 0.38f), f * seg(p, 0.35f, 0.5f), ink = ArtInk.Gold)
+            }
         },
         { p, f ->
-            veil131(f)
-            for (k in 0 until 2) qIcon("book", Offset(w * (0.6f + 0.18f * k), h * 0.7f), w * 0.08f, Qn.Parch, f * seg(p, 0.1f, 0.2f), a.t)
-            qIcon("lawbook", Offset(w * 0.28f, h * 0.66f), w * 0.16f, Qn.Gold, f * seg(p, 0.05f, 0.15f), a.t)
-            qIcon("cross", Offset(w * 0.28f, h * 0.66f), w * 0.1f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
-            tagAt(a.tag("aykull3", 0, 0), Offset(w * 0.28f, h * 0.38f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Gold)
-            tagAt(a.tag("aykull3", 0, 1), Offset(w * 0.6f, h * 0.88f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)
+            rtl172 {
+                veil131(f)
+                for (k in 0 until 2) qIcon("book", Offset(w * (0.6f + 0.18f * k), h * 0.7f), w * 0.08f, Qn.Parch, f * seg(p, 0.1f, 0.2f), a.t)
+                qIcon("lawbook", Offset(w * 0.28f, h * 0.66f), w * 0.16f, Qn.Gold, f * seg(p, 0.05f, 0.15f), a.t)
+                qIcon("cross", Offset(w * 0.28f, h * 0.66f), w * 0.1f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
+                tagM172(a.tag("aykull3", 0, 0), Offset(w * 0.28f, h * 0.38f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Gold)
+                tagM172(a.tag("aykull3", 0, 1), Offset(w * 0.6f, h * 0.88f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)
+            }
         },
     )
 }
@@ -244,10 +264,10 @@ internal fun DrawScope.aymubahalaScene(a: ArtCtx) {
             veil131(f)
             val light = Offset(w * 0.5f, h * 0.36f)
             sirajMunir(light, w * 0.012f, f, a.t, nameAt = light + Offset(0f, -h * 0.12f))
-            close97(Offset(w * 0.2f, h * 0.68f), w * 0.08f, a, "aymubahala1", 0, 3, f * seg(p, 0.05f, 0.25f))
-            plain97(Offset(w * 0.4f, h * 0.76f), w * 0.08f, a, "aymubahala1", 1, f * seg(p, 0.25f, 0.45f))
-            plain97(Offset(w * 0.6f, h * 0.76f), w * 0.07f, a, "aymubahala1", 2, f * seg(p, 0.45f, 0.65f))
-            plain97(Offset(w * 0.8f, h * 0.68f), w * 0.07f, a, "aymubahala1", 3, f * seg(p, 0.6f, 0.8f))
+            close97(Offset(w * 0.8f, h * 0.68f), w * 0.08f, a, "aymubahala1", 0, 3, f * seg(p, 0.05f, 0.25f))
+            plain97(Offset(w * 0.6f, h * 0.76f), w * 0.08f, a, "aymubahala1", 1, f * seg(p, 0.25f, 0.45f))
+            plain97(Offset(w * 0.4f, h * 0.76f), w * 0.07f, a, "aymubahala1", 2, f * seg(p, 0.45f, 0.65f))
+            plain97(Offset(w * 0.2f, h * 0.68f), w * 0.07f, a, "aymubahala1", 3, f * seg(p, 0.6f, 0.8f))
         },
         { p, f ->
             veil131(f)
@@ -258,12 +278,14 @@ internal fun DrawScope.aymubahalaScene(a: ArtCtx) {
             tagAt(a.tag("aymubahala2", 0, 1), Offset(w * 0.3f, h * 0.58f), f * seg(p, 0.6f, 0.75f), ink = ArtInk.Gold)
         },
         { p, f ->
-            veil131(f)
-            qIcon("lawbook", Offset(w * 0.5f, h * 0.44f), w * 0.14f, Qn.Parch, f, a.t)
-            figure(Offset(w * 0.35f, h * 0.88f), h * 0.16f, Dim145, f, lean = -0.15f)
-            qIcon("sack", Offset(mix(w * 0.4f, w * 0.6f, seg(p, 0.4f, 0.7f)), h * 0.8f), w * 0.06f, Qn.Gold, f * seg(p, 0.35f, 0.45f), a.t)
-            tagAt(a.tag("aymubahala3", 0, 0), Offset(w * 0.5f, h * 0.24f), f * seg(p, 0.05f, 0.2f))
-            tagAt(a.tag("aymubahala3", 0, 1), Offset(w * 0.72f, h * 0.66f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Gold)
+            rtl172 {
+                veil131(f)
+                qIcon("lawbook", Offset(w * 0.5f, h * 0.44f), w * 0.14f, Qn.Parch, f, a.t)
+                figure(Offset(w * 0.35f, h * 0.88f), h * 0.16f, Dim145, f, lean = -0.15f)
+                qIcon("sack", Offset(mix(w * 0.4f, w * 0.6f, seg(p, 0.4f, 0.7f)), h * 0.8f), w * 0.06f, Qn.Gold, f * seg(p, 0.35f, 0.45f), a.t)
+                tagM172(a.tag("aymubahala3", 0, 0), Offset(w * 0.5f, h * 0.24f), f * seg(p, 0.05f, 0.2f))
+                tagM172(a.tag("aymubahala3", 0, 1), Offset(w * 0.72f, h * 0.66f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Gold)
+            }
         },
     )
 }

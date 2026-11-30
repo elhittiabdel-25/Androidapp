@@ -4,6 +4,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.graphics.drawscope.Stroke
 
 /*
@@ -22,6 +24,13 @@ private fun DrawScope.screen172(c: Offset, s: Float, alpha: Float) {
     drawRect(Color(0xFF223040), Offset(c.x - s * 0.44f, c.y - s * 0.3f), Size(s * 0.88f, s * 0.5f), alpha = alpha)
     drawRect(Color(0xFF5A6478), Offset(c.x - s * 0.1f, c.y + s * 0.25f), Size(s * 0.2f, s * 0.12f), alpha = alpha)
 }
+
+/** Draws a beat mirrored so that its first item sits on the right (rows read right to left); tags stay readable. */
+internal fun DrawScope.rtl172(block: DrawScope.() -> Unit) =
+    withTransform({ scale(-1f, 1f, Offset(size.width / 2f, size.height / 2f)) }) { block() }
+
+internal fun DrawScope.tagM172(tl: TextLayoutResult?, c: Offset, alpha: Float, ink: Color = Color.Unspecified) =
+    withTransform({ scale(-1f, 1f, c) }) { tagAt(tl, c, alpha, ink = ink) }
 
 // ═════════════ ay-insaniyya ═════════════
 internal fun DrawScope.ayinsaniyyaScene(a: ArtCtx) {
@@ -50,12 +59,14 @@ internal fun DrawScope.ayinsaniyyaScene(a: ArtCtx) {
             tagAt(a.tag("ayinsaniyya1", 0, 1), Offset(w * 0.4f, h * 0.3f), f * seg(p, 0.35f, 0.5f))
         },
         { p, f ->
-            veil131(f)
-            qIcon("scale", Offset(w * 0.5f, h * 0.62f), w * 0.3f, Qn.Gold, f, a.t)
-            qIcon("child", Offset(w * 0.38f, h * 0.66f), w * 0.07f, Qn.Parch, f * seg(p, 0.2f, 0.3f), a.t)
-            tagAt(a.tag("ayinsaniyya2", 0, 0), Offset(w * 0.3f, h * 0.36f), f * seg(p, 0.2f, 0.35f), ink = ArtInk.Ember)
-            tagAt(a.tag("ayinsaniyya2", 0, 1), Offset(w * 0.65f, h * 0.2f), f * seg(p, 0.05f, 0.2f))
-            qIcon("cross", Offset(w * 0.5f, h * 0.46f), w * 0.08f, Qn.Rose, f * seg(p, 0.6f, 0.7f), a.t)
+            rtl172 {
+                veil131(f)
+                qIcon("scale", Offset(w * 0.5f, h * 0.62f), w * 0.3f, Qn.Gold, f, a.t)
+                qIcon("child", Offset(w * 0.38f, h * 0.66f), w * 0.07f, Qn.Parch, f * seg(p, 0.2f, 0.3f), a.t)
+                tagM172(a.tag("ayinsaniyya2", 0, 0), Offset(w * 0.3f, h * 0.36f), f * seg(p, 0.2f, 0.35f), ink = ArtInk.Ember)
+                tagM172(a.tag("ayinsaniyya2", 0, 1), Offset(w * 0.65f, h * 0.2f), f * seg(p, 0.05f, 0.2f))
+                qIcon("cross", Offset(w * 0.5f, h * 0.46f), w * 0.08f, Qn.Rose, f * seg(p, 0.6f, 0.7f), a.t)
+            }
         },
         { p, f ->
             veil131(f)
@@ -75,13 +86,15 @@ internal fun DrawScope.ayamaScene(a: ArtCtx) {
     film98(a, "ayama", List(4) { Shot(Offset(w * 0.5f, h * 0.55f), 1f) },
         { night131(a) },
         { p, f ->
-            veil131(f)
-            val see = seg(p, 0.45f, 0.65f)
-            qIcon("eye", Offset(w * 0.5f, h * 0.56f), w * 0.22f, if (see > 0.5f) Qn.Gold else Dim145, f, a.t)
-            qIcon("cross", Offset(w * 0.5f, h * 0.56f), w * 0.1f, Qn.Rose, f * (1f - see) * seg(p, 0.1f, 0.2f), a.t)
-            softGlow(Offset(w * 0.5f, h * 0.56f), w * 0.2f, Qn.GoldLight, f * see * 0.6f)
-            tagAt(a.tag("ayama0", 0, 0), Offset(w * 0.3f, h * 0.26f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Ember)
-            tagAt(a.tag("ayama0", 0, 1), Offset(w * 0.7f, h * 0.26f), f * seg(p, 0.45f, 0.6f), ink = ArtInk.Gold)
+            rtl172 {
+                veil131(f)
+                val see = seg(p, 0.45f, 0.65f)
+                qIcon("eye", Offset(w * 0.5f, h * 0.56f), w * 0.22f, if (see > 0.5f) Qn.Gold else Dim145, f, a.t)
+                qIcon("cross", Offset(w * 0.5f, h * 0.56f), w * 0.1f, Qn.Rose, f * (1f - see) * seg(p, 0.1f, 0.2f), a.t)
+                softGlow(Offset(w * 0.5f, h * 0.56f), w * 0.2f, Qn.GoldLight, f * see * 0.6f)
+                tagM172(a.tag("ayama0", 0, 0), Offset(w * 0.3f, h * 0.26f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Ember)
+                tagM172(a.tag("ayama0", 0, 1), Offset(w * 0.7f, h * 0.26f), f * seg(p, 0.45f, 0.6f), ink = ArtInk.Gold)
+            }
         },
         { p, f ->
             veil131(f)
@@ -95,12 +108,14 @@ internal fun DrawScope.ayamaScene(a: ArtCtx) {
             tagAt(a.tag("ayama1", 0, 1), Offset(w * 0.3f, h * 0.2f), f * seg(p, 0.35f, 0.5f))
         },
         { p, f ->
-            veil131(f)
-            figure(Offset(w * 0.3f, h * 0.86f), h * 0.18f, Qn.Person, f)
-            qIcon("lock", Offset(w * 0.3f, h * 0.5f), w * 0.1f, Qn.Jade, f * seg(p, 0.1f, 0.25f), a.t)
-            qIcon("flame", Offset(w * 0.72f, h * 0.72f), w * 0.12f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
-            tagAt(a.tag("ayama2", 0, 0), Offset(w * 0.3f, h * 0.3f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Jade)
-            tagAt(a.tag("ayama2", 0, 1), Offset(w * 0.72f, h * 0.5f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)
+            rtl172 {
+                veil131(f)
+                figure(Offset(w * 0.3f, h * 0.86f), h * 0.18f, Qn.Person, f)
+                qIcon("lock", Offset(w * 0.3f, h * 0.5f), w * 0.1f, Qn.Jade, f * seg(p, 0.1f, 0.25f), a.t)
+                qIcon("flame", Offset(w * 0.72f, h * 0.72f), w * 0.12f, Qn.Rose, f * seg(p, 0.5f, 0.6f), a.t)
+                tagM172(a.tag("ayama2", 0, 0), Offset(w * 0.3f, h * 0.3f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Jade)
+                tagM172(a.tag("ayama2", 0, 1), Offset(w * 0.72f, h * 0.5f), f * seg(p, 0.5f, 0.65f), ink = ArtInk.Ember)
+            }
         },
         { p, f ->
             veil131(f)
@@ -146,14 +161,16 @@ internal fun DrawScope.ayfannScene(a: ArtCtx) {
             tagAt(a.tag("ayfann2", 0, 0), Offset(w * 0.5f, h * 0.4f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Gold)
         },
         { p, f ->
-            veil131(f)
-            val unroll = seg(p, 0.5f, 0.75f)
-            for (k in 0 until 4) drawOval(Color(0xFF8A3E3E), Offset(w * (0.36f + 0.03f * k), h * (0.7f - 0.03f * k)), Size(w * 0.14f, h * 0.06f), alpha = f * (1f - unroll))
-            drawRect(Color(0xFF8A3E3E), Offset(w * 0.2f, h * 0.76f), Size(w * 0.5f * unroll, h * 0.05f), alpha = f)
-            for (k in 0 until 3) figure(Offset(w * (0.12f + 0.08f * k), h * 0.86f), h * 0.14f, Dim145, f * (1f - unroll * 0.6f))
-            figure(Offset(w * 0.82f, h * 0.86f), h * 0.15f, Qn.Person, f * seg(p, 0.4f, 0.5f), lean = 0.3f)
-            tagAt(a.tag("ayfann3", 0, 0), Offset(w * 0.45f, h * 0.5f), f * seg(p, 0.05f, 0.2f))
-            tagAt(a.tag("ayfann3", 0, 1), Offset(w * 0.78f, h * 0.36f), f * seg(p, 0.45f, 0.6f), ink = ArtInk.Jade)
+            rtl172 {
+                veil131(f)
+                val unroll = seg(p, 0.5f, 0.75f)
+                for (k in 0 until 4) drawOval(Color(0xFF8A3E3E), Offset(w * (0.36f + 0.03f * k), h * (0.7f - 0.03f * k)), Size(w * 0.14f, h * 0.06f), alpha = f * (1f - unroll))
+                drawRect(Color(0xFF8A3E3E), Offset(w * 0.2f, h * 0.76f), Size(w * 0.5f * unroll, h * 0.05f), alpha = f)
+                for (k in 0 until 3) figure(Offset(w * (0.12f + 0.08f * k), h * 0.86f), h * 0.14f, Dim145, f * (1f - unroll * 0.6f))
+                figure(Offset(w * 0.82f, h * 0.86f), h * 0.15f, Qn.Person, f * seg(p, 0.4f, 0.5f), lean = 0.3f)
+                tagM172(a.tag("ayfann3", 0, 0), Offset(w * 0.45f, h * 0.5f), f * seg(p, 0.05f, 0.2f))
+                tagM172(a.tag("ayfann3", 0, 1), Offset(w * 0.78f, h * 0.36f), f * seg(p, 0.45f, 0.6f), ink = ArtInk.Jade)
+            }
         },
     )
 }
@@ -176,24 +193,28 @@ internal fun DrawScope.aywaiScene(a: ArtCtx) {
             tagAt(a.tag("aywai0", 0, 0), Offset(w * 0.5f, h * 0.24f), f * seg(p, 0.1f, 0.25f), ink = ArtInk.Jade)
         },
         { p, f ->
-            veil131(f)
-            val c = Offset(w * 0.45f, h * 0.6f)
-            val wrap = seg(p, 0.45f, 0.75f)
-            val food = Offset(mix(w * 0.8f, w * 0.6f, seg(p, 0.2f, 0.45f)), h * 0.6f + kotlin.math.sin(a.t * 3f) * h * 0.02f)
-            drawCircle(Color(0xFF6FA68A), w * 0.1f, c, alpha = f * 0.5f)
-            drawCircle(Qn.Jade, w * 0.03f, c, alpha = f)
-            drawCircle(Qn.Gold, w * 0.025f, food, alpha = f * seg(p, 0.15f, 0.25f))
-            for (s in listOf(-1f, 1f)) drawArc(Color(0xFF6FA68A), if (s < 0) 200f else 100f, 60f, false, Offset(food.x - w * 0.06f, food.y - w * 0.06f), Size(w * 0.12f, w * 0.12f), alpha = f * wrap, style = Stroke(w * 0.02f))
-            tagAt(a.tag("aywai1", 0, 0), Offset(w * 0.4f, h * 0.36f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Jade)
-            tagAt(a.tag("aywai1", 0, 1), Offset(w * 0.72f, h * 0.8f), f * seg(p, 0.35f, 0.5f), ink = ArtInk.Gold)
+            rtl172 {
+                veil131(f)
+                val c = Offset(w * 0.45f, h * 0.6f)
+                val wrap = seg(p, 0.45f, 0.75f)
+                val food = Offset(mix(w * 0.8f, w * 0.6f, seg(p, 0.2f, 0.45f)), h * 0.6f + kotlin.math.sin(a.t * 3f) * h * 0.02f)
+                drawCircle(Color(0xFF6FA68A), w * 0.1f, c, alpha = f * 0.5f)
+                drawCircle(Qn.Jade, w * 0.03f, c, alpha = f)
+                drawCircle(Qn.Gold, w * 0.025f, food, alpha = f * seg(p, 0.15f, 0.25f))
+                for (s in listOf(-1f, 1f)) drawArc(Color(0xFF6FA68A), if (s < 0) 200f else 100f, 60f, false, Offset(food.x - w * 0.06f, food.y - w * 0.06f), Size(w * 0.12f, w * 0.12f), alpha = f * wrap, style = Stroke(w * 0.02f))
+                tagM172(a.tag("aywai1", 0, 0), Offset(w * 0.4f, h * 0.36f), f * seg(p, 0.05f, 0.2f), ink = ArtInk.Jade)
+                tagM172(a.tag("aywai1", 0, 1), Offset(w * 0.72f, h * 0.8f), f * seg(p, 0.35f, 0.5f), ink = ArtInk.Gold)
+            }
         },
         { p, f ->
-            veil131(f)
-            screen172(Offset(w * 0.3f, h * 0.6f), w * 0.3f, f)
-            cell(Offset(w * 0.75f, h * 0.6f), w * 0.07f, f * seg(p, 0.4f, 0.5f))
-            softGlow(Offset(w * 0.75f, h * 0.6f), w * 0.1f, Qn.GoldLight, f * seg(p, 0.5f, 0.65f) * 0.5f)
-            tagAt(a.tag("aywai2", 0, 0), Offset(w * 0.3f, h * 0.34f), f * seg(p, 0.05f, 0.2f))
-            tagAt(a.tag("aywai2", 0, 1), Offset(w * 0.75f, h * 0.36f), f * seg(p, 0.45f, 0.6f), ink = ArtInk.Jade)
+            rtl172 {
+                veil131(f)
+                screen172(Offset(w * 0.3f, h * 0.6f), w * 0.3f, f)
+                cell(Offset(w * 0.75f, h * 0.6f), w * 0.07f, f * seg(p, 0.4f, 0.5f))
+                softGlow(Offset(w * 0.75f, h * 0.6f), w * 0.1f, Qn.GoldLight, f * seg(p, 0.5f, 0.65f) * 0.5f)
+                tagM172(a.tag("aywai2", 0, 0), Offset(w * 0.3f, h * 0.34f), f * seg(p, 0.05f, 0.2f))
+                tagM172(a.tag("aywai2", 0, 1), Offset(w * 0.75f, h * 0.36f), f * seg(p, 0.45f, 0.6f), ink = ArtInk.Jade)
+            }
         },
         { p, f ->
             veil131(f)
@@ -271,11 +292,13 @@ internal fun DrawScope.aylawScene(a: ArtCtx) {
             tagAt(a.tag("aylaw0", 0, 1), Offset(w * 0.5f, h * 0.92f), f * seg(p, 0.4f, 0.55f))
         },
         { p, f ->
-            veil131(f)
-            qIcon("scale", Offset(w * 0.5f, h * 0.62f), w * 0.26f, Dim145, f, a.t)
-            qIcon("cross", Offset(w * 0.5f, h * 0.48f), w * 0.08f, Qn.Rose, f * seg(p, 0.55f, 0.65f), a.t)
-            tagAt(a.tag("aylaw1", 0, 0), Offset(w * 0.3f, h * 0.3f), f * seg(p, 0.2f, 0.35f))
-            tagAt(a.tag("aylaw1", 0, 1), Offset(w * 0.7f, h * 0.3f), f * seg(p, 0.4f, 0.55f))
+            rtl172 {
+                veil131(f)
+                qIcon("scale", Offset(w * 0.5f, h * 0.62f), w * 0.26f, Dim145, f, a.t)
+                qIcon("cross", Offset(w * 0.5f, h * 0.48f), w * 0.08f, Qn.Rose, f * seg(p, 0.55f, 0.65f), a.t)
+                tagM172(a.tag("aylaw1", 0, 0), Offset(w * 0.3f, h * 0.3f), f * seg(p, 0.2f, 0.35f))
+                tagM172(a.tag("aylaw1", 0, 1), Offset(w * 0.7f, h * 0.3f), f * seg(p, 0.4f, 0.55f))
+            }
         },
         { p, f ->
             veil131(f)
