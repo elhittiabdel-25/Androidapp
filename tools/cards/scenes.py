@@ -7218,4 +7218,47 @@ SCENES = {
         I("خطأ", None, "face-2", sub="كِتَابُ هِدَايَةٍ|خَطَأٌ عِلْمِيٌّ", kind="ayarastu2"),
         I("المياه الجوفية", None, "deep-0", sub="فَجْوَةٍ|يَنَابِيعَ", kind="ayarastu3"),
     ], layout="ayarastu"),
+    # ── wave 178: عيادة الملحدين 8 ──
+    "ay-shahid": S("art", [
+        I("منزل", None, "face-0", sub="لَيْسَ مِنْ صُنْعِ مُحَمَّدٍ|مُنَزَّلٌ مِنْ عِنْدِ اللَّهِ", kind="ayshahid0"),
+        I("مصلحة", None, "face-1", sub="الزَّعَامَةَ|بِضَاعَتَهُ لِغَيْرِهِ", kind="ayshahid1"),
+        I("بالعجز", None, "face-2", sub="بِالْعَجْزِ|مَشِيئَةُ اللَّهِ", kind="ayshahid2"),
+        I("مخترع", None, "deep-2", sub="مُخْتَرِعٌ|أُعْطِيتُهَا", kind="ayshahid3"),
+    ], layout="ayshahid"),
+    "ay-istithna": S("art", [
+        I("تقعيد", None, "face-0", sub="تَقْعِيدُ الِاسْتِثْنَاءَاتِ|قَاعِدَةً", kind="ayistithna0"),
+        I("مريضا", None, "face-1", sub="مَرِيضًا|أُلُوفَ الْأَصِحَّاءِ", kind="ayistithna1"),
+        I("للمتشابه", None, "face-2", sub="لِلْمُتَشَابِهِ|لِلْمُحْكَمِ", kind="ayistithna2"),
+        I("طائرة", None, "deep-2", sub="طَائِرَةً وَاحِدَةً|آلَافَ الرِّحْلَاتِ", kind="ayistithna3"),
+    ], layout="ayistithna"),
+    "ay-ibtila": S("art", [
+        I("نصرانية", None, "face-0", sub="مُشْكِلَةٌ نَصْرَانِيَّةٌ", kind="ayibtila0"),
+        I("محبة", None, "face-1", sub="مَحَبَّةٌ فَقَطْ|أَيْنَ الْمَحَبَّةُ", kind="ayibtila1"),
+        I("ابتلاء", None, "face-2", sub="ابْتِلَاءٌ|الرَّحْمَةِ|الْقُوَّةِ", kind="ayibtila2"),
+        I("امتحان", None, "deep-2", sub="قَاعَةُ امْتِحَانٍ|حَفْلَةً", kind="ayibtila3"),
+    ], layout="ayibtila"),
+    "ay-zalam": S("art", [
+        I("دوكنز", None, "face-0", sub="دُوكِنْزُ|بِلَا شَرٍّ وَلَا خَيْرٍ", kind="ayzalam0"),
+        I("ميزان", None, "face-1", sub="مِيزَانٌ|بِأَنَّهُ شَرٌّ", kind="ayzalam1"),
+        I("مستقيم", None, "face-2", sub="غَيْرُ مُسْتَقِيمٍ|الْخَطِّ الْمُسْتَقِيمِ", kind="ayzalam2"),
+        I("لحن", None, "deep-2", sub="نَشَازٌ|لَحْنٌ صَحِيحٌ", kind="ayzalam3"),
+    ], layout="ayzalam"),
+    "ay-khadir": S("art", [
+        I("الخضر", None, "face-0", sub="لِمُوسَى|الْخَضِرِ|مُنْكَرَةٌ", kind="aykhadir0"),
+        I("للتدبر", None, "face-1", sub="لِلتَّدَبُّرِ|بِقُصُورِ عِلْمِ الْإِنْسَانِ", kind="aykhadir1"),
+        I("غد", None, "face-2", sub="الْحِكْمَةِ الْإِلَهِيَّةِ|مَا فِي غَدٍ", kind="aykhadir2"),
+        I("السفينة", None, "deep-2", sub="خَرْقُ السَّفِينَةِ|مَلِكٍ", kind="aykhadir3"),
+    ], layout="aykhadir"),
+    "ay-falsafa": S("art", [
+        I("فيلسوف", None, "face-0", sub="فَيْلَسُوفٍ قَدِيمٍ|الْوَثَنِيَّةَ", kind="ayfalsafa0"),
+        I("أفلاطون", None, "face-1", sub="كْسِينُوفَانُ|وَأَفْلَاطُونُ|هُومِيرُوسَ", kind="ayfalsafa1"),
+        I("أثينا", None, "face-2", sub="أَنَكْسَاغُورَاسَ|سُقْرَاطَ", kind="ayfalsafa2"),
+        I("التنزيه", None, "deep-0", sub="التَّنْزِيهِ|حَجَرُ عَثْرَةٍ", kind="ayfalsafa3"),
+    ], layout="ayfalsafa"),
+    "ay-lugha": S("art", [
+        I("اللغة", None, "face-0", sub="فِي اللُّغَةِ|فِي الِاصْطِلَاحِ", kind="aylugha0"),
+        I("يميل", None, "face-1", sub="يَمِيلُ عَنْ شَرْعِ اللَّهِ|إِنْكَارُ الصَّانِعِ", kind="aylugha1"),
+        I("كل من قيل", None, "face-2", sub="مُلْحِدٌ|مُنْكِرًا لِلْخَالِقِ", kind="aylugha2"),
+        I("الشهرستاني", None, "deep-1", sub="الشَّهْرَسْتَانِيُّ|صَاحِبَ مَقَالَةٍ", kind="aylugha3"),
+    ], layout="aylugha"),
 }
