@@ -1186,6 +1186,12 @@ ART_KINDS = {
     "rutawatur": {"rutawatur0", "rutawatur1", "rutawatur2", "rutawatur3"},
     "rutaeed": {"rutaeed0", "rutaeed1", "rutaeed2", "rutaeed3"},
     "rutathniya": {"rutathniya0", "rutathniya1", "rutathniya2", "rutathniya3"},
+    "rukadhib": {"rukadhib0", "rukadhib1", "rukadhib2", "rukadhib3"},
+    "ruabulahab": {"ruabulahab0", "ruabulahab1", "ruabulahab2", "ruabulahab3"},
+    "rutamanni": {"rutamanni0", "rutamanni1", "rutamanni2", "rutamanni3"},
+    "rufath": {"rufath0", "rufath1", "rufath2", "rufath3"},
+    "rubinyamin": {"rubinyamin0", "rubinyamin1", "rubinyamin2", "rubinyamin3"},
+    "rusunna": {"rusunna0", "rusunna1", "rusunna2", "rusunna3"},
 }
 TARGET = {"title": "title", "face": "face", "deep": "deeper", "had": "hadith"}
 

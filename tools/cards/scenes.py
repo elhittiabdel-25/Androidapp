@@ -7378,4 +7378,41 @@ SCENES = {
         I("المسيح", None, "face-2", sub="الْمَسِيحُ|مُحَمَّدٍ", kind="rutathniya2"),
         I("جد", None, "deep-2", sub="أَبْنَاءِ عَمِّكُمْ|أَبْنَائِهِ", kind="rutathniya3"),
     ], layout="rutathniya"),
+    # ── wave 182: رسول الأميين 3 ──
+    "ru-kadhib": S("art", [
+        I("كذبة", None, "face-0", sub="أَنْبِيَاءُ كَذَبَةٌ|يَهْلِكُ", kind="rukadhib0"),
+        I("الحاقة", None, "face-1", sub="سُورَةِ الْحَاقَّةِ|لَأَهْلَكَهُ اللَّهُ", kind="rukadhib1"),
+        I("تمت", None, "face-2", sub="تَمَّتِ الرِّسَالَةُ|أَكْمَلْتُ لَكُمْ دِينَكُمْ", kind="rukadhib2"),
+        I("مسيلمة", None, "deep-2", sub="مُسَيْلِمَةُ|كَمَلَ وَانْتَشَرَ", kind="rukadhib3"),
+    ], layout="rukadhib"),
+    "ru-abulahab": S("art", [
+        I("أبا لهب", None, "face-0", sub="أَبَا لَهَبٍ|عَشْرِ سِنِينَ", kind="ruabulahab0"),
+        I("أسلمت", None, "face-1", sub="أَسْلَمْتُ|النُّبُوءَةَ", kind="ruabulahab1"),
+        I("الوليد", None, "face-2", sub="الْوَلِيدَ بْنَ الْمُغِيرَةِ|خَالِدًا", kind="ruabulahab2"),
+        I("بنين", None, "deep-1", sub="بَنِينَ كَثِيرِينَ|كَلَّا", kind="ruabulahab3"),
+    ], layout="ruabulahab"),
+    "ru-tamanni": S("art", [
+        I("تحدى", None, "face-0", sub="الْيَهُودَ|فَاطْلُبُوا الْمَوْتَ", kind="rutamanni0"),
+        I("لن يتمنوه", None, "face-1", sub="لَنْ يَتَمَنَّوْهُ أَبَدًا", kind="rutamanni1"),
+        I("كلمة", None, "face-2", sub="كَلِمَةً وَاحِدَةً|لِفَضْحِهِ", kind="rutamanni2"),
+        I("ابن عباس", None, "deep-0", sub="ابْنُ عَبَّاسٍ|لَمَاتُوا", kind="rutamanni3"),
+    ], layout="rutamanni"),
+    "ru-fath": S("art", [
+        I("بيت المقدس", None, "face-0", sub="بَيْتِ الْمَقْدِسِ|بَعْدَ وَفَاتِهِ", kind="rufath0"),
+        I("هرقل", None, "face-1", sub="الْقُسْطَنْطِينِيَّةِ|رُومِيَّةَ|مَدِينَةُ هِرَقْلَ|مُحَمَّدٍ الْفَاتِحِ", kind="rufath1"),
+        I("مصر", None, "face-2", sub="مِصْرَ|اسْتَوْصُوا بِأَهْلِهَا خَيْرًا|عَمْرِو بْنِ الْعَاصِ", kind="rufath2"),
+        I("ترتيب", None, "deep-2", sub="تَرْتِيبَ مُدُنٍ", kind="rufath3"),
+    ], layout="rufath"),
+    "ru-binyamin": S("art", [
+        I("السنكسار", None, "face-0", sub="السِّنْكِسَارِ|مُضْطَهَدَةً|الرُّومَانِ", kind="rubinyamin0"),
+        I("هاربا", None, "face-1", sub="الْبَابَا بِنْيَامِينُ|ثَلَاثَ عَشْرَةَ سَنَةً", kind="rubinyamin1"),
+        I("الأمان", None, "face-2", sub="عَمْرُو بْنُ الْعَاصِ|بِالْأَمَانِ|كَنَائِسَهُ", kind="rubinyamin2"),
+        I("وصية", None, "deep-0", sub="اسْتَوْصُوا بِأَهْلِهَا خَيْرًا", kind="rubinyamin3"),
+    ], layout="rubinyamin"),
+    "ru-sunna": S("art", [
+        I("ملحد", None, "face-0", sub="أَحَادِيثَ إِسْلَامِيَّةٍ", kind="rusunna0"),
+        I("رمسيس", None, "face-1", sub="رَمْسِيسَ الثَّانِي|أَوْثَقُ", kind="rusunna1"),
+        I("منهج", None, "face-2", sub="مَنْهَجٌ عِلْمِيٌّ|أَحْفَظُ النَّاسِ", kind="rusunna2"),
+        I("ثقة", None, "deep-2", sub="ثِقَةٌ عَنْ ثِقَةٍ|نَقْشٍ عَلَى حَجَرٍ", kind="rusunna3"),
+    ], layout="rusunna"),
 }
