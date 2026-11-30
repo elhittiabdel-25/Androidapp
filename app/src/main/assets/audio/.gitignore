@@ -1,0 +1,2 @@
+# voicing leaves .wav takes next to the .ogg clips; the app plays only the .ogg
+*.wav
