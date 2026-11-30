@@ -6886,4 +6886,17 @@ SCENES = {
         I("بحمد الله", None, "face-2", sub="بِحَمْدِ اللَّهِ|عَلَى عَدْلِهِ", kind="htnar2"),
         I("في دقيقة", None, "deep-2", sub="فِي دَقِيقَةٍ|بِسِنِينَ|عِظَمِ الْجُرْمِ", kind="htnar3"),
     ], layout="htnar"),
+    # ── v2.0: refuting atheists' doubts part 6 (wave 170) ──
+    "ht-takhalluf": S("art", [
+        I("تخلف المسلمين", None, "face-0", sub="تَخَلُّفِ الْمُسْلِمِينَ|الثَّرَاءِ الْمَادِّيِّ", kind="httakhalluf0"),
+        I("لغة العلوم", None, "face-1", sub="حَضَارَةً|لُغَةَ الْعُلُومِ|سَبْعَمِائَةِ سَنَةٍ", kind="httakhalluf1"),
+        I("بذنوبنا", None, "face-2", sub="تَأَخَّرْنَا|بِذُنُوبِنَا وَتَقْصِيرِنَا|لَا بِدِينِنَا", kind="httakhalluf2"),
+        I("طالب كان الأول", None, "deep-2", sub="طَالِبٌ كَانَ الْأَوَّلَ|تَرَكَ الْمُذَاكَرَةَ", kind="httakhalluf3"),
+    ], layout="httakhalluf"),
+    "ht-athar": S("art", [
+        I("داود وسليمان", None, "face-0", sub="الْأَدِلَّةُ الْأَثَرِيَّةُ|دَاوُدَ وَسُلَيْمَانَ", kind="htathar0"),
+        I("تماثيل", None, "face-1", sub="تَمَاثِيلَ وَلَا مَعَابِدَ|الْأَوْثَانِ", kind="htathar1"),
+        I("الانتصارات", None, "face-2", sub="الْمِصْرِيُّونَ الْقُدَمَاءُ|الِانْتِصَارَاتِ", kind="htathar2"),
+        I("تل دان", None, "deep-0", sub="نَقْشُ تَلِّ دَانٍ|بَيْتَ دَاوُدَ", kind="htathar3"),
+    ], layout="htathar"),
 }

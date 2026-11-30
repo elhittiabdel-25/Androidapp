@@ -1106,6 +1106,8 @@ ART_KINDS = {
     "htdua": {"htdua0", "htdua1", "htdua2", "htdua3"},
     "htjanna": {"htjanna0", "htjanna1", "htjanna2", "htjanna3"},
     "htnar": {"htnar0", "htnar1", "htnar2", "htnar3"},
+    "httakhalluf": {"httakhalluf0", "httakhalluf1", "httakhalluf2", "httakhalluf3"},
+    "htathar": {"htathar0", "htathar1", "htathar2", "htathar3"},
 }
 TARGET = {"title": "title", "face": "face", "deep": "deeper", "had": "hadith"}
 
