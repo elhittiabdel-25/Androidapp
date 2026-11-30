@@ -7120,4 +7120,53 @@ SCENES = {
         I("أصل الديانات", None, "face-2", sub="أَصْلُ الدِّيَانَاتِ|وَتَصْحِيحٌ", kind="aymilla2"),
         I("نسخ", None, "deep-2", sub="نُسَخٌ كَثِيرَةٌ|نُسْخَةٌ مَحْفُوظَةٌ", kind="aymilla3"),
     ], layout="aymilla"),
+    # ── wave 176: عيادة الملحدين 6 ──
+    "ay-ghutha": S("art", [
+        I("تداعى", None, "face-0", sub="الْأُمَمُ|كُلِّ أُفُقٍ|قَصْعَتِهَا", kind="ayghutha0"),
+        I("كثير", None, "face-1", sub="كَثِيرٌ|غُثَاءِ السَّيْلِ", kind="ayghutha1"),
+        I("المهابة", None, "face-2", sub="الْمَهَابَةَ|الْوَهْنَ|حُبَّ الْحَيَاةِ", kind="ayghutha2"),
+        I("زبد", None, "deep-2", sub="زَبَدُ السَّيْلِ|الرِّيحَ", kind="ayghutha3"),
+    ], layout="ayghutha"),
+    "ay-tatawul": S("art", [
+        I("جبريل", None, "face-0", sub="أَمَارَاتِ السَّاعَةِ", kind="aytatawul0"),
+        I("الحفاة", None, "face-1", sub="الْحُفَاةَ الْعُرَاةَ|رِعَاءَ الشَّاءِ|يَتَطَاوَلُونَ فِي الْبُنْيَانِ", kind="aytatawul1"),
+        I("أطول الأبراج", None, "face-2", sub="جَزِيرَةِ الْعَرَبِ|أَطْوَلُ الْأَبْرَاجِ", kind="aytatawul2"),
+        I("الخيام", None, "deep-2", sub="الْخِيَامَ|بُرْجٌ", kind="aytatawul3"),
+    ], layout="aytatawul"),
+    "ay-bahr": S("art", [
+        I("أم حرام", None, "face-0", sub="أُمَّ حَرَامٍ بِنْتَ مِلْحَانَ|الْبَحْرَ", kind="aybahr0"),
+        I("منهم", None, "face-1", sub="مِنْهُمْ", kind="aybahr1"),
+        I("صحراء", None, "face-2", sub="صَحْرَاءَ|الْبَحْرَ", kind="aybahr2"),
+        I("قبرص", None, "deep-0", sub="قُبْرُصَ|عُثْمَانَ", kind="aybahr3"),
+    ], layout="aybahr"),
+    "ay-hira": S("art", [
+        I("حراء", None, "face-0", sub="أَبُو بَكْرٍ|عُمَرُ|عُثْمَانُ|عَلِيٌّ|طَلْحَةُ|الزُّبَيْرُ", kind="ayhira0"),
+        I("اهدأ", None, "face-1", sub="اهْدَأْ|نَبِيٌّ|صِدِّيقٌ|شَهِيدٌ", kind="ayhira1"),
+        I("فشهد", None, "face-2", sub="بِالنُّبُوَّةِ|بِالصِّدِّيقِيَّةِ|بِالشَّهَادَةِ", kind="ayhira2"),
+        I("مرض علي", None, "deep-1", sub="الصَّادِقَ الْمَصْدُوقَ|ضَرْبَةً", kind="ayhira3"),
+    ], layout="ayhira"),
+    "ay-fatima": S("art", [
+        I("مرحبا", None, "face-0", sub="فَاطِمَةُ|فَبَكَتْ|فَضَحِكَتْ", kind="ayfatima0"),
+        I("عارضه", None, "face-1", sub="جِبْرِيلَ|مَرَّتَيْنِ|أَجَلِي", kind="ayfatima1"),
+        I("أول أهل بيتي", None, "face-2", sub="أَوَّلُ أَهْلِ بَيْتِي", kind="ayfatima2"),
+        I("زينب", None, "deep-1", sub="أَطْوَلُهُنَّ يَدًا|زَيْنَبَ", kind="ayfatima3"),
+    ], layout="ayfatima"),
+    "ay-najashi": S("art", [
+        I("النجاشي", None, "face-0", sub="النَّجَاشِيِّ|الْحَبَشَةِ|الْيَوْمِ الَّذِي مَاتَ فِيهِ", kind="aynajashi0"),
+        I("الركبان", None, "face-1", sub="الرُّكْبَانُ|شَهْرٍ", kind="aynajashi1"),
+        I("كبر أربعا", None, "face-2", sub="الْمُصَلَّى|وَكَبَّرَ أَرْبَعًا", kind="aynajashi2"),
+        I("صحراء وبحر", None, "deep-1", sub="صَحْرَاءُ وَبَحْرٌ|فِي يَوْمٍ", kind="aynajashi3"),
+    ], layout="aynajashi"),
+    "ay-masari": S("art", [
+        I("بدر", None, "face-0", sub="بَدْرٍ|مَوَاضِعَ مَقْتَلِ", kind="aymasari0"),
+        I("هاهنا", None, "face-1", sub="مَصْرَعُ فُلَانٍ|هَاهُنَا", kind="aymasari1"),
+        I("ماط", None, "face-2", sub="أَنَسٌ|فَمَا مَاطَ", kind="aymasari2"),
+        I("أقل", None, "deep-1", sub="أَقَلُّ عَدَدًا", kind="aymasari3"),
+    ], layout="aymasari"),
+    "ay-sayyid": S("art", [
+        I("ابني", None, "face-0", sub="الْحَسَنُ|سَيِّدٌ|فِئَتَيْنِ", kind="aysayyid0"),
+        I("عام الجماعة", None, "face-1", sub="الْحَسَنِ بْنِ عَلِيٍّ|عَامَ الْجَمَاعَةِ", kind="aysayyid1"),
+        I("طفل", None, "face-2", sub="طِفْلٍ صَغِيرٍ|وَحْيًا يُوحَى", kind="aysayyid2"),
+        I("كسرى", None, "deep-1", sub="كِسْرَى|قَيْصَرُ|كُنُوزُهُمَا", kind="aysayyid3"),
+    ], layout="aysayyid"),
 }
