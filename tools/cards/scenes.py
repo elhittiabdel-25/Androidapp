@@ -7415,4 +7415,47 @@ SCENES = {
         I("منهج", None, "face-2", sub="مَنْهَجٌ عِلْمِيٌّ|أَحْفَظُ النَّاسِ", kind="rusunna2"),
         I("ثقة", None, "deep-2", sub="ثِقَةٌ عَنْ ثِقَةٍ|نَقْشٍ عَلَى حَجَرٍ", kind="rusunna3"),
     ], layout="rusunna"),
+    # ── wave 183: رسول الأميين 4 ──
+    "ru-utba": S("art", [
+        I("عتبة", None, "face-0", sub="عُتْبَةُ بْنُ رَبِيعَةَ|سَيِّدُ قُرَيْشٍ", kind="ruutba0"),
+        I("فصلت", None, "face-1", sub="سُورَةِ فُصِّلَتْ|بِغَيْرِ الْوَجْهِ", kind="ruutba1"),
+        I("ما سمعت", None, "face-2", sub="مَا سَمِعْتُ مِثْلَهُ قَطُّ|بِالشِّعْرِ|بِالسِّحْرِ", kind="ruutba2"),
+        I("عاد وثمود", None, "deep-0", sub="صَاعِقَةٍ|عَادٍ وَثَمُودَ", kind="ruutba3"),
+    ], layout="ruutba"),
+    "ru-tufayl": S("art", [
+        I("الطفيل", None, "face-0", sub="الطُّفَيْلُ بْنُ عَمْرٍو الدَّوْسِيُّ|شَاعِرًا", kind="rutufayl0"),
+        I("القطن", None, "face-1", sub="بِالْقُطْنِ|لَبِيبٌ شَاعِرٌ", kind="rutufayl1"),
+        I("أزال", None, "face-2", sub="أَزَالَ الْقُطْنَ|فَأَسْلَمَ", kind="rutufayl2"),
+        I("أبو بكر", None, "deep-0", sub="أَبُو بَكْرٍ|نِسَاءُ الْمُشْرِكِينَ", kind="rutufayl3"),
+    ], layout="rutufayl"),
+    "ru-monalisa": S("art", [
+        I("يحاكي", None, "face-0", sub="مُلْحِدٌ مُعَاصِرٌ|يُحَاكِي", kind="rumonalisa0"),
+        I("دافنشي", None, "face-1", sub="لَوْحَةَ|دَافِنْشِي", kind="rumonalisa1"),
+        I("نسق", None, "face-2", sub="نَسَقٍ جَدِيدٍ|تَقْلِيدٍ مُضْحِكٍ", kind="rumonalisa2"),
+        I("مسيلمة", None, "deep-0", sub="شِعْرٌ وَنَثْرٌ وَقُرْآنٌ|مُسَيْلِمَةَ", kind="rumonalisa3"),
+    ], layout="rumonalisa"),
+    "ru-tartib": S("art", [
+        I("ثلاثة وعشرين", None, "face-0", sub="ثَلَاثَةٍ وَعِشْرِينَ عَامًا|مُنَاسَبَةٍ", kind="rutartib0"),
+        I("كتبة", None, "face-1", sub="كَتَبَةِ الْوَحْيِ|سُورَةِ كَذَا", kind="rutartib1"),
+        I("وحدة", None, "face-2", sub="وَحْدَةٌ مُسْتَقِلَّةٌ", kind="rutartib2"),
+        I("بناء", None, "deep-0", sub="بِنَاءً مُتَكَامِلًا|أُعِيدَ جَمْعُهُ", kind="rutartib3"),
+    ], layout="rutartib"),
+    "ru-sira": S("art", [
+        I("أكمل", None, "face-0", sub="أَكْمَلُ|وَأَوْثَقُ|وَأَعْظَمُ", kind="rusira0"),
+        I("سعل", None, "face-1", sub="عِشْرِينَ عَامًا|سَعَلَ سَعْلَةً", kind="rusira1"),
+        I("الثقة", None, "face-2", sub="الثِّقَةِ عَنِ الثِّقَةِ|الْحَرْفِ", kind="rusira2"),
+        I("مايكل", None, "deep-0", sub="مَايْكِلْ هَارْتْ|الْأَكْثَرِ تَأْثِيرًا", kind="rusira3"),
+    ], layout="rusira"),
+    "ru-jahiliyya": S("art", [
+        I("يئدون", None, "face-0", sub="يَقْتُلُونَ أَوْلَادَهُمْ|الْبَنَاتِ", kind="rujahiliyya0"),
+        I("الخمر", None, "face-1", sub="الْخَمْرُ وَالْمَيْسِرُ وَالرِّبَا|الْحُرُوبُ", kind="rujahiliyya1"),
+        I("الحجر", None, "face-2", sub="أَبُو رَجَاءٍ الْعُطَارِدِيُّ|نَعْبُدُ الْحَجَرَ|أَحْسَنَ مِنْهُ", kind="rujahiliyya2"),
+        I("صعصعة", None, "deep-0", sub="صَعْصَعَةُ بْنُ نَاجِيَةَ|ثَلَاثَمِائَةِ مَوْءُودَةٍ", kind="rujahiliyya3"),
+    ], layout="rujahiliyya"),
+    "ru-tadabbur": S("art", [
+        I("كل يوم", None, "face-0", sub="تَدَبُّرُ|كُلَّ يَوْمٍ|نِصْفَ حِزْبٍ", kind="rutadabbur0"),
+        I("تفسير", None, "face-1", sub="بِتَأَمُّلٍ|تَفْسِيرِ السَّعْدِيِّ|تُعِيدُ", kind="rutadabbur1"),
+        I("اليقين", None, "face-2", sub="الْيَقِينِ|الْأَفْكَارِ الْمُنْحَرِفَةِ", kind="rutadabbur2"),
+        I("أطلال", None, "deep-0", sub="الِابْتِلَاءِ|التَّسْلِيمِ|أَطْلَالٌ", kind="rutadabbur3"),
+    ], layout="rutadabbur"),
 }
