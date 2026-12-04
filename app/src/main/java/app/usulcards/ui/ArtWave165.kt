@@ -19,11 +19,48 @@ private val Steel165 = Color(0xFFB8C0CC)
 
 private fun DrawScope.plane165(c: Offset, s: Float, alpha: Float, tilt: Float = 0f) {
     if (alpha <= 0.01f) return
-    val col = Color(0xFFF4F1EA)
-    val d = Offset(0f, s * tilt)
-    drawLine(col, c, c + Offset(s, 0f) + d, s * 0.16f, StrokeCap.Round, alpha = alpha)
-    drawLine(col, c + Offset(s * 0.45f, 0f), c + Offset(s * 0.65f, s * 0.35f), s * 0.1f, StrokeCap.Round, alpha = alpha)
-    drawLine(col, c + Offset(s * 0.45f, 0f), c + Offset(s * 0.65f, -s * 0.35f), s * 0.1f, StrokeCap.Round, alpha = alpha)
+    // A side view of an airliner flying left (nose at c), so it reads as a plane at once (owner feedback 2026-12-05).
+    val body = Color(0xFFF4F1EA)
+    val shade = Color(0xFFC9C4BA)
+    val blue = Color(0xFF4A6A9A)
+    val lift = s * tilt
+    // far wing, behind the body
+    drawPath(androidx.compose.ui.graphics.Path().apply {
+        moveTo(c.x + s * 0.42f, c.y + lift * 0.42f - s * 0.02f); lineTo(c.x + s * 0.62f, c.y + lift * 0.6f - s * 0.2f)
+        lineTo(c.x + s * 0.7f, c.y + lift * 0.6f - s * 0.2f); lineTo(c.x + s * 0.6f, c.y + lift * 0.5f - s * 0.02f); close()
+    }, shade, alpha = alpha)
+    // fuselage with a rounded nose and a tapered tail
+    drawPath(androidx.compose.ui.graphics.Path().apply {
+        moveTo(c.x, c.y)
+        quadraticTo(c.x + s * 0.02f, c.y - s * 0.08f, c.x + s * 0.14f, c.y + lift * 0.14f - s * 0.08f)
+        lineTo(c.x + s * 0.86f, c.y + lift * 0.86f - s * 0.08f)
+        lineTo(c.x + s, c.y + lift - s * 0.14f)
+        lineTo(c.x + s * 0.97f, c.y + lift - s * 0.02f)
+        lineTo(c.x + s * 0.14f, c.y + lift * 0.14f + s * 0.07f)
+        quadraticTo(c.x + s * 0.02f, c.y + s * 0.06f, c.x, c.y)
+        close()
+    }, body, alpha = alpha)
+    // tail fin and stabiliser
+    drawPath(androidx.compose.ui.graphics.Path().apply {
+        moveTo(c.x + s * 0.8f, c.y + lift * 0.8f - s * 0.08f); lineTo(c.x + s * 0.93f, c.y + lift * 0.93f - s * 0.3f)
+        lineTo(c.x + s * 1.0f, c.y + lift - s * 0.3f); lineTo(c.x + s * 0.97f, c.y + lift - s * 0.1f); close()
+    }, blue, alpha = alpha)
+    drawLine(shade, Offset(c.x + s * 0.84f, c.y + lift * 0.84f - s * 0.02f), Offset(c.x + s * 0.98f, c.y + lift * 0.98f + s * 0.03f), s * 0.035f, StrokeCap.Round, alpha = alpha)
+    // cockpit and a row of windows
+    drawLine(blue, Offset(c.x + s * 0.05f, c.y - s * 0.035f), Offset(c.x + s * 0.1f, c.y + lift * 0.1f - s * 0.05f), s * 0.03f, StrokeCap.Round, alpha = alpha)
+    for (k in 0 until 11) {
+        val x = s * (0.2f + 0.055f * k)
+        drawCircle(blue, s * 0.013f, Offset(c.x + x, c.y + lift * x / s - s * 0.025f), alpha = alpha * 0.85f)
+    }
+    // a stripe along the body
+    drawLine(blue, Offset(c.x + s * 0.12f, c.y + lift * 0.12f + s * 0.025f), Offset(c.x + s * 0.88f, c.y + lift * 0.88f + s * 0.005f), s * 0.012f, alpha = alpha * 0.7f)
+    // near wing with its engine, in front of the body
+    drawPath(androidx.compose.ui.graphics.Path().apply {
+        moveTo(c.x + s * 0.36f, c.y + lift * 0.36f + s * 0.02f); lineTo(c.x + s * 0.56f, c.y + lift * 0.56f + s * 0.24f)
+        lineTo(c.x + s * 0.66f, c.y + lift * 0.66f + s * 0.24f); lineTo(c.x + s * 0.58f, c.y + lift * 0.58f + s * 0.02f); close()
+    }, shade, alpha = alpha)
+    drawRoundRect(body, Offset(c.x + s * 0.42f, c.y + lift * 0.45f + s * 0.09f), Size(s * 0.13f, s * 0.06f),
+        androidx.compose.ui.geometry.CornerRadius(s * 0.03f), alpha = alpha)
 }
 
 /** A clock with turning hands, centred on [c]. */
@@ -196,7 +233,7 @@ internal fun DrawScope.htmarifaScene(a: ArtCtx) {
             plane165(Offset(w * 0.4f, h * 0.36f + shake), w * 0.3f, f, 0.1f)
             cloud38(Offset(w * 0.75f, h * 0.24f), w * 0.07f, Color(0xFF6C7788), f)
             tagAt(a.tag("htmarifa3", 0, 0), Offset(w * 0.55f, h * 0.18f), f * seg(p, 0.05f, 0.2f))
-            dua153(Offset(w * 0.55f, h * 0.66f), w * 0.12f, Qn.Person, f * seg(p, 0.4f, 0.5f), a.t)
+            dua153(Offset(w * 0.55f, h * 0.64f), w * 0.2f, Qn.Person, f * seg(p, 0.4f, 0.5f), a.t)
             tagAt(a.tag("htmarifa3", 0, 1), Offset(w * 0.55f, h * 0.88f), f * seg(p, 0.45f, 0.6f), ink = ArtInk.Gold)
         },
     )

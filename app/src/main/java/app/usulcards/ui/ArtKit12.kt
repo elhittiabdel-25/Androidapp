@@ -8,6 +8,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.withTransform
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
@@ -221,15 +223,51 @@ internal fun DrawScope.daySky12(top: Color, low: Color, horizon: Float, ground: 
 /** Two hands raised in supplication, palms up, around [c]; [s] is their height. */
 internal fun DrawScope.hands12(c: Offset, s: Float, color: Color, alpha: Float) {
     if (alpha <= 0.01f) return
+    // Two open hands raised in du'a (owner feedback 2026-12-05: the old two blobs read as nothing). Palms face the
+    // viewer, slightly cupped and tilted apart; four fingers fanned a little, the thumb on the outer side, a wrist,
+    // then a sleeve cuff in a darker shade so the hands read as hands on any background.
+    val sleeve = lerpColor(color, Color(0xFF1A1A22), 0.55f)
+    val crease = lerpColor(color, Color(0xFF3A2A22), 0.45f)
     for (side in listOf(-1f, 1f)) {
-        val base = c + Offset(side * s * 0.2f, s * 0.45f)
-        drawPath(Path().apply {
-            moveTo(base.x - s * 0.08f, base.y)
-            quadraticTo(base.x - side * s * 0.02f - s * 0.1f, base.y - s * 0.5f, base.x + side * s * 0.02f, base.y - s * 0.78f)
-            quadraticTo(base.x + side * s * 0.16f, base.y - s * 0.8f, base.x + side * s * 0.14f, base.y - s * 0.55f)
-            quadraticTo(base.x + side * s * 0.12f, base.y - s * 0.2f, base.x + s * 0.08f, base.y)
-            close()
-        }, color, alpha = alpha)
+        val hx = c.x + side * s * 0.19f
+        withTransform({ rotate(side * 9f, Offset(hx, c.y + s * 0.32f)) }) {
+            // sleeve cuff and wrist
+            drawPath(Path().apply {
+                moveTo(hx - s * 0.13f, c.y + s * 0.5f); lineTo(hx - s * 0.1f, c.y + s * 0.3f)
+                lineTo(hx + s * 0.1f, c.y + s * 0.3f); lineTo(hx + s * 0.13f, c.y + s * 0.5f); close()
+            }, sleeve, alpha = alpha)
+            drawRect(color, Offset(hx - s * 0.075f, c.y + s * 0.2f), Size(s * 0.15f, s * 0.12f), alpha = alpha)
+            // fingers, outer (index) to inner (little)
+            val dx = floatArrayOf(0.088f, 0.03f, -0.03f, -0.088f)
+            val len = floatArrayOf(0.27f, 0.31f, 0.285f, 0.22f)
+            for (k in 0 until 4) {
+                val bx = hx + side * s * dx[k]
+                val tip = Offset(bx + side * s * dx[k] * 0.45f, c.y - s * 0.02f - s * len[k])
+                drawLine(color, Offset(bx, c.y + s * 0.02f), tip, s * 0.062f, StrokeCap.Round, alpha = alpha)
+            }
+            // palm (slightly cupped: wider at the top)
+            drawPath(Path().apply {
+                moveTo(hx - s * 0.12f, c.y - s * 0.03f)
+                lineTo(hx + s * 0.12f, c.y - s * 0.03f)
+                quadraticTo(hx + s * 0.11f, c.y + s * 0.16f, hx + s * 0.075f, c.y + s * 0.24f)
+                lineTo(hx - s * 0.075f, c.y + s * 0.24f)
+                quadraticTo(hx - s * 0.11f, c.y + s * 0.16f, hx - s * 0.12f, c.y - s * 0.03f)
+                close()
+            }, color, alpha = alpha)
+            // thumb, on the outer side, angled out and up
+            drawLine(color, Offset(hx + side * s * 0.1f, c.y + s * 0.17f), Offset(hx + side * s * 0.21f, c.y + s * 0.0f),
+                s * 0.068f, StrokeCap.Round, alpha = alpha)
+            // palm creases and the gaps between the fingers, so the shape reads at a glance
+            drawArc(crease, 200f, 110f, false, Offset(hx - s * 0.09f, c.y + s * 0.02f), Size(s * 0.18f, s * 0.14f),
+                alpha = alpha * 0.45f, style = Stroke(s * 0.014f, cap = StrokeCap.Round))
+            drawLine(crease, Offset(hx + side * s * 0.05f, c.y + s * 0.2f), Offset(hx + side * s * 0.09f, c.y + s * 0.1f),
+                s * 0.012f, StrokeCap.Round, alpha = alpha * 0.4f)
+            for (k in 0 until 3) {
+                val gx = hx + side * s * (0.059f - 0.059f * k)
+                drawLine(crease, Offset(gx, c.y - s * 0.03f), Offset(gx + side * s * (0.059f - 0.059f * k) * 0.3f, c.y - s * 0.1f),
+                    s * 0.01f, StrokeCap.Round, alpha = alpha * 0.35f)
+            }
+        }
     }
 }
 
