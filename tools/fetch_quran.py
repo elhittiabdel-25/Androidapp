@@ -9,9 +9,10 @@ credits both on its About screen. https://alquran.cloud/terms-and-conditions
 import json, os, re, subprocess, sys, time, urllib.request
 
 ASSETS = sys.argv[1] if len(sys.argv) > 1 else "app/src/main/assets"
-RECITER = "ar.alafasy"          # Mishary Rashid Alafasy
-# Alafasy is published at 128 and 64 kbps only (48, 40 and 32 answer 403, checked 2026-10-28); the terms
-# allow redistribution "at the bitrates we publish", so 64 kbps is the smallest the app may ship as is.
+RECITER = os.environ.get("QURAN_RECITER") or "ar.husary"   # Mahmoud Khalil al-Husary, murattal (owner's choice 2026-12-04;
+# Mishary Alafasy, "ar.alafasy", until then). The build workflow keys its verse cache on QURAN_RECITER, so a change
+# of reciter downloads every verse again instead of mixing two voices. The CDN publishes 128 kbps (and 64 kbps for
+# most reciters); without Opus the smaller published file is tried first.
 # QURAN_OPUS_KBPS > 0 (set in the build workflow) re-encodes the 128 kbps files to Opus at that rate, mono,
 # as NNNNNN.ogg: only once AlQuran.cloud has allowed it in writing (32 kbps chosen by ear: 67 MB -> ~41 MB).
 OPUS = int(os.environ.get("QURAN_OPUS_KBPS", "0") or 0)

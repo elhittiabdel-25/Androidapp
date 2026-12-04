@@ -7,7 +7,7 @@ LISTING = {
 لماذا Re-Iman؟
 • 475 بطاقة من 41 كتابًا، فكرة واحدة في كل بطاقة، بنص مشكول كاملًا.
 • الأدلة من القرآن والسنة، مع اسم الكتاب ورقم الصفحة لكل بطاقة.
-• استمع: كل جملة تُقرأ بصوت واضح وتُظلَّل أثناء القراءة، والآيات تُسمع بتلاوة الشيخ مشاري العفاسي.
+• استمع: كل جملة تُقرأ بصوت واضح وتُظلَّل أثناء القراءة، والآيات تُسمع بتلاوة الشيخ محمود خليل الحصري.
 • مشهد مرسوم في كل بطاقة يتحرك مع الصوت لتثبيت الفكرة.
 • «تعمّق» لمن أراد التفصيل: شرح أوسع وأدلة وأحاديث.
 • اختبر نفسك في آخر كل بطاقة، وتعود إليك البطاقات التي لم تحفظها.
@@ -71,7 +71,7 @@ LISTING = {
 Why Re-Iman?
 • 475 cards from 41 books, one idea per card, with full diacritics (tashkeel).
 • Evidence from the Quran and Sunnah, and the book and page for every card.
-• Listen: each sentence is read aloud and highlighted as it plays; verses play the recitation of Sheikh Mishary Alafasy.
+• Listen: each sentence is read aloud and highlighted as it plays; verses play the recitation of Sheikh Mahmoud Khalil al-Husary.
 • A drawn scene on every card moves with the voice to make the idea stick.
 • "Go deeper" for more explanation, verses and hadith.
 • A quick self-test at the end of each card; cards you don't know yet come back later.
@@ -94,7 +94,7 @@ More chapters of fiqh and books on tafsir and seerah will be added in coming upd
 Pourquoi Re-Iman ?
 • 475 fiches tirées de 41 livres, une idée par fiche, entièrement vocalisée (tashkîl).
 • Les preuves du Coran et de la Sunna, avec le livre et la page pour chaque fiche.
-• Écoute : chaque phrase est lue à voix haute et surlignée ; les versets sont récités par le cheikh Mishary Alafasy.
+• Écoute : chaque phrase est lue à voix haute et surlignée ; les versets sont récités par le cheikh Mahmoud Khalil al-Husary.
 • Une scène dessinée sur chaque fiche s'anime avec la voix pour fixer l'idée.
 • « Approfondir » pour plus d'explications, de versets et de hadiths.
 • Un petit test à la fin de chaque fiche ; les fiches non maîtrisées reviennent plus tard.

@@ -111,7 +111,7 @@ fun AboutScreen(repo: ContentRepo, onClose: () -> Unit) {
         Section("القرآن الكريم") {
             Body("نص الآيات بالرسم العثماني من مشروع «تنزيل» (Tanzil.net)، عبر AlQuran.cloud، كما هو دون أي تغيير.")
             LinkText("tanzil.net") { openLink(ctx, "https://tanzil.net") }
-            Body("التلاوة بصوت الشيخ مشاري راشد العفاسي، عبر AlQuran.cloud (Islamic Network).")
+            Body("التلاوة بصوت الشيخ محمود خليل الحصري، عبر AlQuran.cloud (Islamic Network).")
             LinkText("alquran.cloud") { openLink(ctx, "https://alquran.cloud") }
             Body("الآيات تُسمع دائمًا بتلاوة حقيقية، لا بصوت آلي.")
         }

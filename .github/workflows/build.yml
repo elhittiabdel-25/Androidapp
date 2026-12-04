@@ -15,6 +15,10 @@ on:
       - ".github/workflows/speech-check.yml"
       - ".github/workflows/card-film.yml"
   workflow_dispatch:
+    inputs:
+      play:
+        description: "Send the .aab to Google Play (no = a test build for the Releases page only)"
+        default: "yes"
 
 permissions:
   contents: write
@@ -28,6 +32,8 @@ env:
   # 0: Quran recitations ship as published (MP3, 64 kbps, 67 MB). 32: re-encoded to Opus 32 kbps (~41 MB),
   # chosen by ear on 2026-10-28; switch only once AlQuran.cloud has allowed re-encoding in writing.
   QURAN_OPUS_KBPS: "32"
+  # The reciter of the verses (AlQuran.cloud edition). Part of the cache key: a new reciter refetches every verse.
+  QURAN_RECITER: "ar.husary"
 
 jobs:
   build:
@@ -52,8 +58,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: app/src/main/assets/quran
-          key: quran-loud16-${{ env.QURAN_OPUS_KBPS }}-${{ hashFiles('app/src/main/assets/content/cards.json') }}
-          restore-keys: quran-loud16-${{ env.QURAN_OPUS_KBPS }}-
+          key: quran-${{ env.QURAN_RECITER }}-loud16-${{ env.QURAN_OPUS_KBPS }}-${{ hashFiles('app/src/main/assets/content/cards.json') }}
+          restore-keys: quran-${{ env.QURAN_RECITER }}-loud16-${{ env.QURAN_OPUS_KBPS }}-
 
       - name: Fetch verse recitations and Uthmani text
         run: |
@@ -137,7 +143,7 @@ jobs:
           if [ -n "$PLAY_JSON" ] && [ -n "$UPLOAD_KEYSTORE_PATH" ]; then echo "ready=yes" >> "$GITHUB_OUTPUT"; else echo "ready=no" >> "$GITHUB_OUTPUT"; fi
 
       - name: Send to Google Play (production)
-        if: steps.play.outputs.ready == 'yes'
+        if: steps.play.outputs.ready == 'yes' && inputs.play != 'no'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}

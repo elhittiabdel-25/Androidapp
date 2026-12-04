@@ -7,7 +7,7 @@ An offline Android app of knowledge cards built from books in the
   sources with page numbers, related cards, and a self-test that flips.
 - Ideas found in several books are merged into one card that cites all of them.
 - Audio: every sentence is read aloud with an Arabic voice and highlighted while it plays;
-  Quran verses play a real recitation (Mishary Alafasy, via AlQuran.cloud), never a synthetic voice.
+  Quran verses play a real recitation (Mahmoud Khalil al-Husary, via AlQuran.cloud), never a synthetic voice.
 - A light animation on every card, timed to the voice; cards grouped in categories and paths.
 - Listening goes on with the screen locked (media session with lock-screen controls); continuous
   listening moves from card to card. A setting opens every card's «تعمّق» layer by default.
