@@ -170,10 +170,7 @@ internal fun DrawScope.qIcon(name: String, c: Offset, s: Float, color: Color, al
             drawCircle(color, s * 0.11f, p + Offset(0f, -s * 0.16f), alpha = alpha)
             drawArc(color, 180f, 180f, true, Offset(p.x - s * 0.16f, p.y - s * 0.02f), Size(s * 0.32f, s * 0.36f), alpha = alpha)
         }
-        "tree" -> {
-            drawLine(Qn.Soil, c + Offset(0f, s * 0.48f), c + Offset(0f, 0f), sw * 1.4f, StrokeCap.Round, alpha = alpha)
-            drawCircle(Qn.Leaf, s * 0.3f, c + Offset(0f, -s * 0.12f), alpha = alpha)
-        }
+        "tree" -> tree86(c, s, alpha)
         "house" -> house86(c, s, color, alpha)
         "kaaba" -> kaaba29(c + Offset(0f, s * 0.4f), s * 0.8f, alpha)
         "light" -> {
@@ -186,7 +183,12 @@ internal fun DrawScope.qIcon(name: String, c: Offset, s: Float, color: Color, al
         }
         "chain" -> chain72(c + Offset(-s * 0.45f, 0f), c + Offset(s * 0.45f, 0f), s * 0.22f, color, alpha)
         "cup" -> cup12(c + Offset(0f, s * 0.4f), s * 0.8f, color, alpha, Color(0xFFF8F4EA))
-        "mountain" -> drawPath(Path().apply { moveTo(c.x - s * 0.5f, c.y + s * 0.4f); lineTo(c.x - s * 0.1f, c.y - s * 0.4f); lineTo(c.x + s * 0.1f, c.y - s * 0.05f); lineTo(c.x + s * 0.22f, c.y - s * 0.22f); lineTo(c.x + s * 0.5f, c.y + s * 0.4f); close() }, color, alpha = alpha)
+        "mountain" -> {
+            drawPath(Path().apply { moveTo(c.x - s * 0.5f, c.y + s * 0.4f); lineTo(c.x - s * 0.1f, c.y - s * 0.4f); lineTo(c.x + s * 0.1f, c.y - s * 0.05f); lineTo(c.x + s * 0.22f, c.y - s * 0.22f); lineTo(c.x + s * 0.5f, c.y + s * 0.4f); close() }, color, alpha = alpha)
+            // the shaded face, the light ridge and a cap of snow (owner, 2026-12-05)
+            drawPath(Path().apply { moveTo(c.x - s * 0.1f, c.y - s * 0.4f); lineTo(c.x + s * 0.02f, c.y + s * 0.4f); lineTo(c.x + s * 0.5f, c.y + s * 0.4f); lineTo(c.x + s * 0.22f, c.y - s * 0.22f); lineTo(c.x + s * 0.1f, c.y - s * 0.05f); close() }, lerpColor(color, Color(0xFF15151C), 0.3f), alpha = alpha)
+            drawPath(Path().apply { moveTo(c.x - s * 0.1f, c.y - s * 0.4f); lineTo(c.x - s * 0.2f, c.y - s * 0.2f); lineTo(c.x - s * 0.12f, c.y - s * 0.24f); lineTo(c.x - s * 0.06f, c.y - s * 0.18f); lineTo(c.x - s * 0.02f, c.y - s * 0.26f); close() }, Color(0xFFF4F1EA), alpha = alpha * 0.9f)
+        }
         "pen" -> quill72(c + Offset(-s * 0.3f, s * 0.35f), s * 0.9f, color, alpha)
         "crown" -> {
             drawPath(Path().apply {
@@ -194,6 +196,10 @@ internal fun DrawScope.qIcon(name: String, c: Offset, s: Float, color: Color, al
                 lineTo(c.x, c.y - s * 0.32f); lineTo(c.x + s * 0.2f, c.y + s * 0.02f); lineTo(c.x + s * 0.42f, c.y - s * 0.2f); lineTo(c.x + s * 0.4f, c.y + s * 0.25f); close()
             }, Qn.Gold, alpha = alpha)
             drawRect(Qn.Gold, Offset(c.x - s * 0.4f, c.y + s * 0.28f), Size(s * 0.8f, s * 0.1f), alpha = alpha)
+            // a darker band, three gems and pearls on the points (owner, 2026-12-05)
+            drawRect(lerpColor(Qn.Gold, Color(0xFF15151C), 0.3f), Offset(c.x - s * 0.4f, c.y + s * 0.18f), Size(s * 0.8f, s * 0.07f), alpha = alpha)
+            for ((k, gem) in listOf(Color(0xFFB0302A), Color(0xFF2E6A8A), Color(0xFFB0302A)).withIndex()) drawCircle(gem, s * 0.045f, Offset(c.x + (k - 1) * s * 0.24f, c.y + s * 0.215f), alpha = alpha)
+            for (px in listOf(-0.42f, 0f, 0.42f)) drawCircle(Color(0xFFF8F4EA), s * 0.04f, Offset(c.x + px * s, c.y + (if (px == 0f) -0.34f else -0.22f) * s), alpha = alpha)
         }
         "point" -> {   // a hand pointing: a fist and one finger
             drawCircle(color, s * 0.2f, c + Offset(s * 0.12f, s * 0.05f), alpha = alpha)
@@ -338,4 +344,25 @@ internal fun DrawScope.house86(c: Offset, s: Float, color: Color, alpha: Float) 
     drawPath(sideWall, edge, alpha = alpha * 0.6f, style = st)
     drawPath(roofFront, edge, alpha = alpha * 0.6f, style = st)
     drawPath(roofSide, edge, alpha = alpha * 0.6f, style = st)
+}
+
+
+/** A tree: a tapering trunk with two branches and a canopy of overlapping clusters, lit from the left (2026-12-05). */
+internal fun DrawScope.tree86(c: Offset, s: Float, alpha: Float) {
+    if (alpha <= 0.01f) return
+    val bark = Qn.Soil
+    val base = c + Offset(0f, s * 0.48f)
+    drawPath(Path().apply {
+        moveTo(base.x - s * 0.06f, base.y); lineTo(c.x - s * 0.025f, c.y - s * 0.05f)
+        lineTo(c.x + s * 0.025f, c.y - s * 0.05f); lineTo(base.x + s * 0.06f, base.y); close()
+    }, bark, alpha = alpha)
+    drawLine(bark, c + Offset(0f, s * 0.12f), c + Offset(-s * 0.16f, -s * 0.06f), s * 0.035f, StrokeCap.Round, alpha = alpha)
+    drawLine(bark, c + Offset(0f, s * 0.06f), c + Offset(s * 0.15f, -s * 0.1f), s * 0.03f, StrokeCap.Round, alpha = alpha)
+    val dark = lerpColor(Qn.Leaf, Color(0xFF15151C), 0.35f)
+    val light = lerpColor(Qn.Leaf, Color.White, 0.2f)
+    val blobs = listOf(Offset(-0.18f, -0.08f) to 0.17f, Offset(0.18f, -0.1f) to 0.17f, Offset(0f, -0.26f) to 0.2f,
+        Offset(-0.1f, -0.36f) to 0.13f, Offset(0.12f, -0.34f) to 0.13f, Offset(0f, -0.06f) to 0.15f)
+    for ((o, r) in blobs) drawCircle(dark, s * r, c + Offset(o.x * s + s * 0.02f, o.y * s + s * 0.03f), alpha = alpha)
+    for ((o, r) in blobs) drawCircle(Qn.Leaf, s * r * 0.92f, c + Offset(o.x * s, o.y * s), alpha = alpha)
+    for ((o, r) in blobs.take(4)) drawCircle(light, s * r * 0.45f, c + Offset(o.x * s - s * r * 0.3f, o.y * s - s * r * 0.3f), alpha = alpha * 0.6f)
 }
