@@ -19,6 +19,9 @@ on:
       play:
         description: "Send the .aab to Google Play (no = a test build for the Releases page only)"
         default: "yes"
+      opus_kbps:
+        description: "Opus bitrate of the verse recitations for this build (empty = the default below)"
+        default: ""
 
 permissions:
   contents: write
@@ -31,7 +34,7 @@ concurrency:
 env:
   # 0: Quran recitations ship as published (MP3, 64 kbps, 67 MB). 32: re-encoded to Opus 32 kbps (~41 MB),
   # chosen by ear on 2026-10-28; switch only once AlQuran.cloud has allowed re-encoding in writing.
-  QURAN_OPUS_KBPS: "32"
+  QURAN_OPUS_KBPS: ${{ inputs.opus_kbps || '32' }}
   # The reciter of the verses (AlQuran.cloud edition). Part of the cache key: a new reciter refetches every verse.
   QURAN_RECITER: "ar.husary"
 
