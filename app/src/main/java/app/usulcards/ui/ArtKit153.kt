@@ -245,7 +245,7 @@ internal fun DrawScope.woman153(foot: Offset, tall: Float, color: Color, alpha: 
     val ht = tall * (1f - 0.38f * sit)
     val top = Offset(foot.x - sin(lean) * ht * 0.8f, foot.y - ht)
     val half = tall * (0.2f + 0.08f * sit)
-    drawPath(Path().apply {
+    val body = Path().apply {
         moveTo(top.x, top.y)
         cubicTo(top.x + tall * 0.12f, top.y, top.x + tall * 0.13f, top.y + tall * 0.12f, top.x + tall * 0.1f, top.y + tall * 0.2f)
         quadraticTo(foot.x + half * 0.9f, foot.y - ht * 0.4f, foot.x + half, foot.y)
@@ -253,5 +253,22 @@ internal fun DrawScope.woman153(foot: Offset, tall: Float, color: Color, alpha: 
         quadraticTo(foot.x - half * 0.9f, foot.y - ht * 0.4f, top.x - tall * 0.1f, top.y + tall * 0.2f)
         cubicTo(top.x - tall * 0.13f, top.y + tall * 0.12f, top.x - tall * 0.12f, top.y, top.x, top.y)
         close()
-    }, color, alpha = alpha)
+    }
+    drawPath(body, color, alpha = alpha)
+    // depth (owner, 2026-12-05): a darker edge, the khimar falling over the shoulders as its own layer, and folds
+    val edge = lerpColor(color, Color(0xFF15151C), 0.45f)
+    val shade = lerpColor(color, Color(0xFF15151C), 0.2f)
+    drawPath(body, edge, alpha = alpha * 0.55f, style = Stroke(tall * 0.012f))
+    val kh = top.y + ht * 0.42f
+    val kx = top.x + (foot.x - top.x) * 0.42f
+    drawPath(Path().apply {
+        moveTo(top.x - tall * 0.1f, top.y + tall * 0.2f)
+        quadraticTo(kx - tall * 0.2f, kh - tall * 0.04f, kx - tall * 0.15f, kh)
+        quadraticTo(kx, kh + tall * 0.05f, kx + tall * 0.15f, kh)
+        quadraticTo(kx + tall * 0.2f, kh - tall * 0.04f, top.x + tall * 0.1f, top.y + tall * 0.2f)
+    }, edge, alpha = alpha * 0.5f, style = Stroke(tall * 0.012f))
+    drawArc(edge, 200f, 140f, false, Offset(top.x - tall * 0.075f, top.y + tall * 0.06f), Size(tall * 0.15f, tall * 0.13f),
+        alpha = alpha * 0.4f, style = Stroke(tall * 0.01f))
+    for (k in listOf(-1f, 1f)) drawLine(shade, Offset(kx + k * tall * 0.05f, kh + tall * 0.04f), Offset(foot.x + k * half * 0.45f, foot.y - tall * 0.01f),
+        tall * 0.012f, alpha = alpha * 0.6f)
 }

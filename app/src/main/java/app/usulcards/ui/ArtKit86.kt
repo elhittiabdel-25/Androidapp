@@ -174,11 +174,7 @@ internal fun DrawScope.qIcon(name: String, c: Offset, s: Float, color: Color, al
             drawLine(Qn.Soil, c + Offset(0f, s * 0.48f), c + Offset(0f, 0f), sw * 1.4f, StrokeCap.Round, alpha = alpha)
             drawCircle(Qn.Leaf, s * 0.3f, c + Offset(0f, -s * 0.12f), alpha = alpha)
         }
-        "house" -> {
-            drawRect(color, Offset(c.x - s * 0.32f, c.y - s * 0.05f), Size(s * 0.64f, s * 0.48f), alpha = alpha)
-            drawPath(Path().apply { moveTo(c.x - s * 0.42f, c.y - s * 0.05f); lineTo(c.x, c.y - s * 0.42f); lineTo(c.x + s * 0.42f, c.y - s * 0.05f); close() }, color, alpha = alpha)
-            drawRect(Qn.Back, Offset(c.x - s * 0.08f, c.y + s * 0.15f), Size(s * 0.16f, s * 0.28f), alpha = alpha)
-        }
+        "house" -> house86(c, s, color, alpha)
         "kaaba" -> kaaba29(c + Offset(0f, s * 0.4f), s * 0.8f, alpha)
         "light" -> {
             softGlow(c, s * 0.8f, Qn.GoldLight, 0.7f * alpha)
@@ -301,4 +297,45 @@ internal fun DrawScope.qSmoke(from: Offset, to: Offset, p: Float, t: Float, alph
         drawCircle(Qn.Smoke, rr * 1.5f, c, alpha = alpha * 0.25f)
         drawCircle(Color(0xFF17121C), rr, c, alpha = alpha * 0.75f)
     }
+}
+
+
+/**
+ * A house in three-quarter view (owner, 2026-12-05: the flat box read as nothing): a front wall and a darker side
+ * wall, a roof with eaves, an arched door, a lit window, brick lines and an outline. Same footprint as before.
+ */
+internal fun DrawScope.house86(c: Offset, s: Float, color: Color, alpha: Float) {
+    if (alpha <= 0.01f) return
+    val edge = lerpColor(color, Color(0xFF15151C), 0.5f)
+    val side = lerpColor(color, Color(0xFF15151C), 0.28f)
+    val roof = lerpColor(color, Color(0xFF7A3A2A), 0.55f)
+    val l = c.x - s * 0.36f; val r = c.x + s * 0.2f; val d = s * 0.16f
+    val top = c.y - s * 0.05f; val bot = c.y + s * 0.43f
+    // side wall (to the right, receding)
+    val sideWall = Path().apply { moveTo(r, top); lineTo(r + d, top - d * 0.45f); lineTo(r + d, bot - d * 0.45f); lineTo(r, bot); close() }
+    drawPath(sideWall, side, alpha = alpha)
+    // front wall
+    drawRect(color, Offset(l, top), Size(r - l, bot - top), alpha = alpha)
+    for (k in 1..3) drawLine(side, Offset(l, top + (bot - top) * k / 4f), Offset(r, top + (bot - top) * k / 4f), s * 0.008f, alpha = alpha * 0.35f)
+    // roof: a gable over the front, its slope over the side
+    val apex = Offset((l + r) / 2f, top - s * 0.3f)
+    val roofFront = Path().apply { moveTo(l - s * 0.05f, top + s * 0.01f); lineTo(apex.x, apex.y); lineTo(r + s * 0.05f, top + s * 0.01f); close() }
+    val roofSide = Path().apply { moveTo(apex.x, apex.y); lineTo(apex.x + d, apex.y - d * 0.45f); lineTo(r + d + s * 0.04f, top - d * 0.45f); lineTo(r + s * 0.05f, top + s * 0.01f); close() }
+    drawPath(roofSide, lerpColor(roof, Color(0xFF15151C), 0.25f), alpha = alpha)
+    drawPath(roofFront, roof, alpha = alpha)
+    // arched door and a lit window
+    val dw = s * 0.15f; val dx = c.x - s * 0.08f - dw / 2f
+    drawPath(archPath26(dx + dw / 2f, bot - s * 0.26f, bot, dw / 2f), lerpColor(color, Color(0xFF2A1A12), 0.7f), alpha = alpha)
+    drawCircle(Qn.GoldLight, s * 0.012f, Offset(dx + dw * 0.78f, bot - s * 0.12f), alpha = alpha)
+    val wc = Offset(r - s * 0.11f, top + s * 0.13f)
+    softGlow(wc, s * 0.12f, Qn.GoldLight, alpha * 0.35f)
+    drawRect(Color(0xFFF3D98A), Offset(wc.x - s * 0.05f, wc.y - s * 0.05f), Size(s * 0.1f, s * 0.1f), alpha = alpha)
+    drawLine(edge, Offset(wc.x, wc.y - s * 0.05f), Offset(wc.x, wc.y + s * 0.05f), s * 0.01f, alpha = alpha)
+    drawLine(edge, Offset(wc.x - s * 0.05f, wc.y), Offset(wc.x + s * 0.05f, wc.y), s * 0.01f, alpha = alpha)
+    // outline
+    val st = Stroke(s * 0.012f)
+    drawRect(edge, Offset(l, top), Size(r - l, bot - top), alpha = alpha * 0.6f, style = st)
+    drawPath(sideWall, edge, alpha = alpha * 0.6f, style = st)
+    drawPath(roofFront, edge, alpha = alpha * 0.6f, style = st)
+    drawPath(roofSide, edge, alpha = alpha * 0.6f, style = st)
 }

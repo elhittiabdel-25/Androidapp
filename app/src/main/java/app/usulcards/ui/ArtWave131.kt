@@ -2,6 +2,8 @@ package app.usulcards.ui
 
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import kotlin.math.sin
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -22,8 +24,34 @@ internal val Dim131 = Color(0xFF8A8296)
 internal val Sack131 = Color(0xFFC9A46A)
 
 internal fun DrawScope.night131(a: ArtCtx) {
-    nightSky(a.t, Qn.Night, Qn.NightLow, size.height * 0.8f, 0.7f)
-    dunes97(size.height * 0.8f, Color(0xFF4A3A2A), Color(0xFF3A2E24))
+    val w = size.width
+    val h = size.height
+    nightSky(a.t, Qn.Night, Qn.NightLow, h * 0.8f, 0.7f)
+    // depth (owner, 2026-12-05): a warm glow on the horizon and two ranges of far hills before the dunes
+    drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color(0x33C9A46A)), startY = h * 0.6f, endY = h * 0.8f),
+        topLeft = Offset(0f, h * 0.6f), size = Size(w, h * 0.2f))
+    for ((k, col) in listOf(Color(0xFF2A2440), Color(0xFF332A3A)).withIndex()) {
+        val base = h * (0.78f + 0.015f * k)
+        val path = Path().apply {
+            moveTo(0f, base)
+            var x = 0f
+            var i = 0
+            while (x <= w) {
+                val peak = base - h * (0.05f + 0.03f * sin(i * 1.7f + k * 2.3f).let { it * it }) - h * 0.02f * k
+                quadraticBezierTo(x + w * 0.09f, peak, x + w * 0.18f, base - h * 0.01f)
+                x += w * 0.18f
+                i++
+            }
+            lineTo(w, h); lineTo(0f, h); close()
+        }
+        drawPath(path, col, alpha = 0.85f)
+    }
+    dunes97(h * 0.8f, Color(0xFF4A3A2A), Color(0xFF3A2E24))
+    for (k in 0 until 14) {
+        val x = w * ((k * 0.137f + 0.05f) % 1f)
+        val y = h * (0.84f + 0.11f * ((k * 0.61f) % 1f))
+        drawCircle(Color(0xFF5A4834), w * 0.004f, Offset(x, y), alpha = 0.6f)
+    }
 }
 
 internal fun DrawScope.veil131(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.55f * alpha)
