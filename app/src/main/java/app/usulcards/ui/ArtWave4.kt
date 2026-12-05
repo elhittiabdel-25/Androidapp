@@ -165,19 +165,56 @@ internal fun DrawScope.figure(foot: Offset, tall: Float, color: Color, alpha: Fl
 }
 
 private fun DrawScope.figureL(foot: Offset, tall: Float, color: Color, alpha: Float, walk: Float, lean: Float, arms: Float, stride: Float, armsAlpha: Float) {
+    // A robed figure (thobe to the shin, a cap, sleeves and hands, feet), still faceless; drawn as filled shapes with a
+    // darker edge so it reads as a person and not a stick (owner, 2026-12-05). Joints are where they always were, so
+    // every scene's poses (walk, lean, arms) keep their meaning.
     val sw = max(1.7f * density, tall * 0.065f)
+    val edge = lerpColor(color, Color(0xFF15151C), 0.45f)
+    val shade = lerpColor(color, Color(0xFF15151C), 0.22f)
     val hip = foot - Offset(0f, tall * 0.45f)
     val up = Offset(-sin(lean), -cos(lean))
+    val side = Offset(cos(lean), -sin(lean))          // to the figure's left on screen when lean = 0 is +x
     val shoulder = hip + up * (tall * 0.31f)
     val head = shoulder + up * (tall * 0.15f)
     val swing = sin(walk) * tall * 0.14f * stride
     val stance = tall * 0.075f
-    // legs: apart when standing, swinging when walking
-    drawLine(color, hip, foot + Offset(-stance + swing, 0f), sw, cap = StrokeCap.Round, alpha = alpha)
-    drawLine(color, hip, foot + Offset(stance - swing, 0f), sw, cap = StrokeCap.Round, alpha = alpha)
-    // body and head (a plain disc: no face)
-    drawLine(color, hip, shoulder, sw, cap = StrokeCap.Round, alpha = alpha)
+    // legs below the hem, and feet
+    val hemY = foot.y - tall * 0.13f
+    val hemC = Offset(hip.x + (foot.x - hip.x) * 0.72f + swing * 0.2f, hemY)
+    val f1 = foot + Offset(-stance + swing, 0f)
+    val f2 = foot + Offset(stance - swing, 0f)
+    for (fp in listOf(f2, f1)) {
+        drawLine(shade, Offset(hemC.x + (fp.x - hemC.x) * 0.3f, hemY - tall * 0.02f), fp - Offset(0f, tall * 0.02f), sw * 0.85f, cap = StrokeCap.Round, alpha = alpha)
+        drawOval(edge, Offset(fp.x - tall * 0.05f, fp.y - tall * 0.03f), Size(tall * 0.075f, tall * 0.035f), alpha = alpha)
+    }
+    // the robe: shoulders to a flared hem
+    val sh = tall * 0.105f
+    val robe = Path().apply {
+        val sl = shoulder - side * sh + up * (-tall * 0.015f)
+        val sr = shoulder + side * sh + up * (-tall * 0.015f)
+        val wl = hip - side * (tall * 0.095f)
+        val wr = hip + side * (tall * 0.095f)
+        val hl = Offset(hemC.x - tall * 0.145f, hemY)
+        val hr = Offset(hemC.x + tall * 0.145f, hemY)
+        moveTo(sl.x, sl.y)
+        quadraticTo(shoulder.x + up.x * tall * 0.05f, shoulder.y + up.y * tall * 0.05f, sr.x, sr.y)
+        quadraticTo(wr.x + side.x * tall * 0.02f, wr.y, wr.x, wr.y)
+        lineTo(hr.x, hr.y)
+        quadraticTo(hemC.x, hemY + tall * 0.025f, hl.x, hl.y)
+        lineTo(wl.x, wl.y)
+        quadraticTo(wl.x - side.x * tall * 0.02f, wl.y, sl.x, sl.y)
+        close()
+    }
+    drawPath(robe, color, alpha = alpha)
+    drawPath(robe, edge, alpha = alpha * 0.55f, style = Stroke(tall * 0.012f, join = StrokeJoin.Round))
+    // a fold down the front and a sash at the waist, so the robe has some depth
+    drawLine(shade, shoulder + up * (-tall * 0.06f), Offset(hemC.x, hemY - tall * 0.02f), tall * 0.012f, cap = StrokeCap.Round, alpha = alpha * 0.6f)
+    drawLine(shade, hip - side * (tall * 0.09f), hip + side * (tall * 0.09f), tall * 0.02f, cap = StrokeCap.Round, alpha = alpha * 0.7f)
+    // neck, head (a plain disc: no face) and a cap
+    drawLine(color, shoulder, shoulder + up * (tall * 0.06f), sw * 0.8f, cap = StrokeCap.Round, alpha = alpha)
     drawCircle(color, radius = tall * 0.1f, center = head, alpha = alpha)
+    drawCircle(edge, radius = tall * 0.1f, center = head, alpha = alpha * 0.5f, style = Stroke(tall * 0.01f))
+    drawArc(shade, 180f + lean * 57.3f, 180f, true, Offset(head.x - tall * 0.1f, head.y - tall * 0.1f), Size(tall * 0.2f, tall * 0.2f), alpha = alpha * 0.9f)
     // arms
     val reach = tall * 0.28f
     val hand1: Offset
@@ -198,8 +235,14 @@ private fun DrawScope.figureL(foot: Offset, tall: Float, color: Color, alpha: Fl
     }
     // [armsAlpha] 0 leaves the arms out, for a scene that draws its own (else the figure has four: users, 2026-11-10)
     if (armsAlpha <= 0.01f) return
-    drawLine(color, shoulder, hand1, sw * 0.9f, cap = StrokeCap.Round, alpha = alpha * armsAlpha)
-    drawLine(color, shoulder, hand2, sw * 0.9f, cap = StrokeCap.Round, alpha = alpha * armsAlpha)
+    val aa = alpha * armsAlpha
+    for ((k, hand) in listOf(hand2, hand1).withIndex()) {
+        val from = shoulder + side * (if (k == 0) sh * 0.8f else -sh * 0.8f)
+        // a wide sleeve, then the hand
+        drawLine(edge, from, hand, sw * 1.45f, cap = StrokeCap.Round, alpha = aa * 0.6f)
+        drawLine(color, from, hand, sw * 1.2f, cap = StrokeCap.Round, alpha = aa)
+        drawCircle(lerpColor(color, Color(0xFFE8C9A8), 0.35f), tall * 0.035f, hand, alpha = aa)
+    }
 }
 
 /** A glowing dot (a badge of light), dimmed by [lit] (0..1). */
