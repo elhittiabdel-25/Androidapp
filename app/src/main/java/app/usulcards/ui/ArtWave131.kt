@@ -28,9 +28,9 @@ internal fun DrawScope.night131(a: ArtCtx) {
     val h = size.height
     nightSky(a.t, Qn.Night, Qn.NightLow, h * 0.8f, 0.7f)
     // depth (owner, 2026-12-05): a warm glow on the horizon and two ranges of far hills before the dunes
-    drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color(0x33C9A46A)), startY = h * 0.6f, endY = h * 0.8f),
+    drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color(0x55D9A86A)), startY = h * 0.6f, endY = h * 0.8f),
         topLeft = Offset(0f, h * 0.6f), size = Size(w, h * 0.2f))
-    for ((k, col) in listOf(Color(0xFF2A2440), Color(0xFF332A3A)).withIndex()) {
+    for ((k, col) in listOf(Color(0xFF3E3A66), Color(0xFF4A3E5A)).withIndex()) {
         val base = h * (0.78f + 0.015f * k)
         val path = Path().apply {
             moveTo(0f, base)
