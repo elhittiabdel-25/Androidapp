@@ -32,9 +32,11 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # 0: Quran recitations ship as published (MP3, 64 kbps, 67 MB). 32: re-encoded to Opus 32 kbps (~41 MB),
-  # chosen by ear on 2026-10-28; switch only once AlQuran.cloud has allowed re-encoding in writing.
-  QURAN_OPUS_KBPS: ${{ inputs.opus_kbps || '32' }}
+  # 0: Quran recitations ship as published (MP3). Otherwise re-encoded to Opus at that rate: 32 kbps for Alafasy
+  # (2026-10-28), 24 kbps for Husary (chosen by ear 2026-12-05). Re-encoding still awaits AlQuran.cloud's written OK.
+  QURAN_OPUS_KBPS: ${{ inputs.opus_kbps || '24' }}
+  # Pace of the recitation (pitch kept): Husary at x1.25, chosen by ear 2026-12-05. Part of the cache key.
+  QURAN_TEMPO: "1.25"
   # The reciter of the verses (AlQuran.cloud edition). Part of the cache key: a new reciter refetches every verse.
   QURAN_RECITER: "ar.husary"
 
@@ -61,8 +63,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: app/src/main/assets/quran
-          key: quran-${{ env.QURAN_RECITER }}-loud16-${{ env.QURAN_OPUS_KBPS }}-${{ hashFiles('app/src/main/assets/content/cards.json') }}
-          restore-keys: quran-${{ env.QURAN_RECITER }}-loud16-${{ env.QURAN_OPUS_KBPS }}-
+          key: quran-${{ env.QURAN_RECITER }}-t${{ env.QURAN_TEMPO }}-loud16-${{ env.QURAN_OPUS_KBPS }}-${{ hashFiles('app/src/main/assets/content/cards.json') }}
+          restore-keys: quran-${{ env.QURAN_RECITER }}-t${{ env.QURAN_TEMPO }}-loud16-${{ env.QURAN_OPUS_KBPS }}-
 
       - name: Fetch verse recitations and Uthmani text
         run: |

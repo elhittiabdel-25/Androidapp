@@ -20,6 +20,10 @@ EXT = "ogg" if OPUS else "mp3"
 # Each verse is brought to -16 LUFS; the card voice is lifted to the same level on playback (AudioPlayer
 # VOICE_GAIN_MB), so a recitation never starts louder than the reading before it (owner feedback 2026-11-17).
 LOUD = "loudnorm=I=-16:TP=-1.5:LRA=11"
+# QURAN_TEMPO speeds the recitation up with the pitch kept (ffmpeg atempo), before the loudness step. Husary at x1.25,
+# chosen by ear on 2026-12-05 (his murattal is slow: 9.4 hours of verses at x1). Only used with Opus.
+TEMPO = float(os.environ.get("QURAN_TEMPO", "1") or 1)
+AF = (f"atempo={TEMPO}," if abs(TEMPO - 1) > 0.001 else "") + LOUD
 cards = json.load(open(f"{ASSETS}/content/cards.json", encoding="utf-8"))["cards"]
 ayat = set()
 for c in cards:
@@ -74,7 +78,7 @@ for s, a in sorted(ayat):
                 rate[url.split("/audio/")[1].split("/")[0] if "/audio/" in url else "?"] += 1
                 break
         if OPUS and os.path.exists(mp3):
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af", LOUD, "-c:a", "libopus", "-b:a", f"{OPUS}k",
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-af", AF, "-c:a", "libopus", "-b:a", f"{OPUS}k",
                             "-ac", "1", "-ar", "48000", out], check=True)
             os.remove(mp3)
     ok_audio += os.path.exists(out)
@@ -86,5 +90,5 @@ for f in os.listdir(f"{ASSETS}/quran"):     # a verse no longer cited (or in the
         os.remove(f"{ASSETS}/quran/{f}")
 size = sum(os.path.getsize(f"{ASSETS}/quran/{f}") for f in os.listdir(f"{ASSETS}/quran") if f.endswith("." + EXT))
 got = ", ".join(f"{n} at {k} kbps" for k, n in sorted(rate.items())) or "none new"
-got += f"; shipped as Opus {OPUS} kbps" if OPUS else "; shipped as published (MP3)"
+got += f"; shipped as Opus {OPUS} kbps" + (f", x{TEMPO:g}" if abs(TEMPO - 1) > 0.001 else "") if OPUS else "; shipped as published (MP3)"
 print(f"verses cited: {len(ayat)} | recitations: {ok_audio} ({size / 1048576:.1f} MB; downloaded now: {got}) | uthmani texts: {len(uthmani)}")
