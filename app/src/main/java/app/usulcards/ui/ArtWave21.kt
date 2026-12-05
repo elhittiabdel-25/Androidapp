@@ -113,6 +113,20 @@ internal fun DrawScope.openBook21(c: Offset, w: Float, page: Color, rule: Color,
     if (alpha <= 0.01f) return
     if (glow > 0f) softGlow(c, w * 0.9f, ArtInk.Gold, 0.5f * glow * alpha)
     val h = w * 0.36f
+    // depth (owner, 2026-12-05): a leather cover under the pages, a stack of page edges, and a shadow in the gutter
+    val cover = Color(0xFF6A3A22)
+    for (side in listOf(-1f, 1f)) {
+        val cv = Path().apply {
+            moveTo(c.x, c.y + h * 0.12f)
+            lineTo(c.x + side * w * 0.54f, c.y - h * 0.02f)
+            lineTo(c.x + side * w * 0.54f, c.y + h * 0.84f)
+            lineTo(c.x, c.y + h * 0.98f)
+            close()
+        }
+        drawPath(cv, cover, alpha = alpha)
+        for (k in 1..3) drawLine(lerpColor(page, Color.Black, 0.18f), Offset(c.x + side * w * 0.06f, c.y + h * (0.8f + 0.04f * k)),
+            Offset(c.x + side * w * 0.51f, c.y + h * (0.7f + 0.035f * k)), w * 0.006f, alpha = alpha * 0.7f)
+    }
     for (side in listOf(-1f, 1f)) {
         val p = Path().apply {
             moveTo(c.x, c.y)
@@ -128,6 +142,8 @@ internal fun DrawScope.openBook21(c: Offset, w: Float, page: Color, rule: Color,
             drawLine(rule, Offset(c.x + side * w * 0.08f, y), Offset(c.x + side * w * 0.42f, y - h * 0.04f), w * 0.009f, StrokeCap.Round, alpha = 0.55f * alpha)
         }
     }
+    drawLine(Color.Black, c + Offset(0f, h * 0.02f), c + Offset(0f, h * 0.78f), w * 0.04f, StrokeCap.Round, alpha = 0.18f * alpha)
+    drawLine(ArtInk.Brass, c, c + Offset(0f, h * 0.8f), w * 0.008f, alpha = 0.7f * alpha)
 }
 
 /** A padlock, body centred at [c], [s] its body width; [open] lifts the shackle (0..1). */

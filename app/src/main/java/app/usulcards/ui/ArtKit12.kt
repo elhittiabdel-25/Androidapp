@@ -1,5 +1,6 @@
 package app.usulcards.ui
 
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -300,8 +301,13 @@ internal fun DrawScope.cup12(foot: Offset, s: Float, color: Color, alpha: Float,
 internal fun DrawScope.balance12(foot: Offset, s: Float, tilt: Float, color: Color, alpha: Float, left: Color = color, right: Color = color) {
     if (alpha <= 0.01f) return
     val top = foot + Offset(0f, -s)
-    drawLine(color, foot, top, s * 0.04f, StrokeCap.Round, alpha = alpha)
-    drawLine(color, foot + Offset(-s * 0.18f, 0f), foot + Offset(s * 0.18f, 0f), s * 0.05f, StrokeCap.Round, alpha = alpha)
+    // a stepped base, a thicker column with a shaded side, a finial (owner, 2026-12-05)
+    val dark = lerpColor(color, Color(0xFF15151C), 0.35f)
+    drawRoundRect(dark, Offset(foot.x - s * 0.22f, foot.y - s * 0.03f), Size(s * 0.44f, s * 0.06f), CornerRadius(s * 0.02f), alpha = alpha)
+    drawRoundRect(color, Offset(foot.x - s * 0.14f, foot.y - s * 0.08f), Size(s * 0.28f, s * 0.06f), CornerRadius(s * 0.02f), alpha = alpha)
+    drawLine(color, foot, top, s * 0.06f, StrokeCap.Round, alpha = alpha)
+    drawLine(dark, foot + Offset(s * 0.015f, 0f), top + Offset(s * 0.015f, 0f), s * 0.02f, alpha = alpha * 0.7f)
+    drawCircle(color, s * 0.06f, top + Offset(0f, -s * 0.08f), alpha = alpha)
     val a = 0.32f * tilt
     val arm = Offset(cos(a), sin(a)) * (s * 0.55f)
     val l = top - arm
@@ -311,7 +317,10 @@ internal fun DrawScope.balance12(foot: Offset, s: Float, tilt: Float, color: Col
         val p = end + Offset(0f, s * 0.38f)
         drawLine(color, end, p + Offset(-s * 0.14f, 0f), s * 0.012f, alpha = alpha)
         drawLine(color, end, p + Offset(s * 0.14f, 0f), s * 0.012f, alpha = alpha)
+        drawLine(color, end, p, s * 0.008f, alpha = alpha * 0.8f)
         drawArc(pan, 0f, 180f, true, Offset(p.x - s * 0.16f, p.y - s * 0.07f), Size(s * 0.32f, s * 0.14f), alpha = alpha)
+        drawOval(lerpColor(pan, Color.White, 0.25f), Offset(p.x - s * 0.16f, p.y - s * 0.025f), Size(s * 0.32f, s * 0.05f), alpha = alpha)
+        drawArc(dark, 0f, 180f, false, Offset(p.x - s * 0.16f, p.y - s * 0.07f), Size(s * 0.32f, s * 0.14f), alpha = alpha * 0.6f, style = Stroke(s * 0.012f))
     }
     drawCircle(color, s * 0.04f, top, alpha = alpha)
 }
@@ -347,14 +356,26 @@ internal fun DrawScope.heart12(c: Offset, s: Float, color: Color, alpha: Float, 
         cubicTo(c.x + s * 0.5f, c.y - s * 0.42f, c.x + s * 0.55f, c.y + s * 0.05f, c.x, c.y + s * 0.42f)
         close()
     }
-    if (fill) drawPath(p, color, alpha = alpha) else drawPath(p, color, alpha = alpha, style = Stroke(max(1.6f * density, s * 0.06f)))
+    if (fill) {
+        // a darker rim and a soft highlight, so a filled heart has some body (owner, 2026-12-05)
+        drawPath(p, color, alpha = alpha)
+        drawPath(p, lerpColor(color, Color(0xFF15151C), 0.4f), alpha = alpha * 0.6f, style = Stroke(s * 0.03f))
+        drawOval(Color.White, Offset(c.x - s * 0.33f, c.y - s * 0.3f), Size(s * 0.16f, s * 0.1f), alpha = alpha * 0.3f)
+    } else drawPath(p, color, alpha = alpha, style = Stroke(max(1.6f * density, s * 0.06f)))
 }
 
 /** A coin (a dinar or dirham), seen face on. */
 internal fun DrawScope.coin12(c: Offset, r: Float, alpha: Float, color: Color = Color(0xFFE8C25A)) {
     if (alpha <= 0.01f) return
+    // the coin's edge under it, the face, a milled rim of dots, an inner ring and a shine (owner, 2026-12-05)
+    drawCircle(Color(0xFF8A6220), r, c + Offset(r * 0.06f, r * 0.12f), alpha = alpha)
     drawCircle(color, r, c, alpha = alpha)
-    drawCircle(Color(0xFF9A7224), r * 0.78f, c, alpha = alpha * 0.8f, style = Stroke(r * 0.1f))
+    for (k in 0 until 16) {
+        val an = k * 0.3927f
+        drawCircle(Color(0xFF9A7224), r * 0.05f, c + Offset(kotlin.math.cos(an), kotlin.math.sin(an)) * (r * 0.88f), alpha = alpha * 0.8f)
+    }
+    drawCircle(Color(0xFF9A7224), r * 0.66f, c, alpha = alpha * 0.8f, style = Stroke(r * 0.08f))
+    drawCircle(Color(0xFFB8902E), r * 0.3f, c, alpha = alpha * 0.6f)
     drawCircle(Color.White, r * 0.22f, c + Offset(-r * 0.35f, -r * 0.35f), alpha = alpha * 0.35f)
 }
 
