@@ -19,13 +19,17 @@ jobs:
             [ -z "$q" ] && continue
             n=$((n+1))
             enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")
-            for page in 1 2 3; do
+            for page in 0; do [ "$page" = 0 ] && continue
               curl -sSL --retry 2 -A "$UA" -o "sources/search/q$n-p$page.html" -w "q$n p$page %{http_code} %{url_effective}\n" "https://islamcontent.com/ar/search?q=$enc&page=$page" || true
             done
             echo "q$n $q" >> sources/search/queries.txt
           done < sources/search.txt
-          ls -la sources/search | head -40
-          head -c 3000 sources/search/q1-p1.html
+          rm -f sources/search/q*-p*.html
+          for u in "https://islamcontent.com/ar" "https://islamcontent.com/ar/content/8195" "https://islamcontent.com/api/contents?search=%D8%A7%D9%84%D8%A8%D8%AF%D8%B9" "https://islamcontent.com/ar/contents?search=%D8%A7%D9%84%D8%A8%D8%AF%D8%B9"; do
+            f="sources/search/probe-$(echo "$u" | md5sum | cut -c1-6).html"
+            curl -sSL -A "$UA" -o "$f" -w "$u -> %{http_code} %{url_effective} %{size_download}\n" "$u" || true
+          done
+          ls -la sources/search
       - name: Commit
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
