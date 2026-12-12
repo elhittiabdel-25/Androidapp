@@ -1,0 +1,32 @@
+name: library-search
+on:
+  push:
+    branches: [sources]
+    paths: ["sources/search.txt", ".github/workflows/library-search.yml"]
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search the library
+        run: |
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          mkdir -p sources/search
+          n=0
+          while read -r q; do
+            [ -z "$q" ] && continue
+            n=$((n+1))
+            enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")
+            for page in 1 2 3; do
+              curl -sSL --retry 2 -A "$UA" -o "sources/search/q$n-p$page.html" -w "q$n p$page %{http_code} %{url_effective}\n" "https://islamcontent.com/ar/search?q=$enc&page=$page" || true
+            done
+            echo "q$n $q" >> sources/search/queries.txt
+          done < sources/search.txt
+          ls -la sources/search | head -40
+          head -c 3000 sources/search/q1-p1.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add sources/search && git commit -m "Library search results [skip ci]" && git push || true
