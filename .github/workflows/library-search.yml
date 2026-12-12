@@ -24,11 +24,17 @@ jobs:
             done
             echo "q$n $q" >> sources/search/queries.txt
           done < sources/search.txt
-          rm -f sources/search/q*-p*.html
-          for u in "https://risala.prh.gov.sa/ar/main-content" "https://risala.prh.gov.sa/ar/main-content?search=%D8%A7%D9%84%D8%A8%D8%AF%D8%B9" "https://risala.prh.gov.sa/ar/main-content?q=%D8%A7%D9%84%D8%A8%D8%AF%D8%B9" "https://risala.prh.gov.sa/ar/main-content?keyword=%D8%A7%D9%84%D8%A8%D8%AF%D8%B9" "https://risala.prh.gov.sa/ar/main-content?title=%D8%A7%D9%84%D8%A8%D8%AF%D8%B9"; do
-            f="sources/search/probe-$(echo "$u" | md5sum | cut -c1-6).html"
-            curl -sSL -A "$UA" -o "$f" -w "$u -> %{http_code} %{url_effective} %{size_download}\n" "$u" || true
-          done
+          rm -f sources/search/*.html
+          n=0
+          while read -r q; do
+            [ -z "$q" ] && continue
+            n=$((n+1))
+            enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")
+            for page in 1 2 3 4; do
+              curl -sSL --retry 2 -A "$UA" -o "sources/search/s$n-p$page.html" -w "s$n p$page %{http_code} %{size_download}\n" "https://risala.prh.gov.sa/ar/search?search=$enc&page=$page" || true
+              sleep 1
+            done
+          done < sources/search.txt
           ls -la sources/search
       - name: Commit
         run: |
