@@ -25,7 +25,7 @@ jobs:
             echo "q$n $q" >> sources/search/queries.txt
           done < sources/search.txt
           rm -f sources/search/q*-p*.html
-          for u in "https://islamcontent.com/ar" "https://islamcontent.com/ar/content/8195" "https://islamcontent.com/api/contents?search=%D8%A7%D9%84%D8%A8%D8%AF%D8%B9" "https://islamcontent.com/ar/contents?search=%D8%A7%D9%84%D8%A8%D8%AF%D8%B9"; do
+          for u in "https://risala.prh.gov.sa/ar" "https://risala.prh.gov.sa/ar/content/8195" "https://risala.prh.gov.sa/ar/search?q=%D8%A7%D9%84%D8%A8%D8%AF%D8%B9" "https://risala.prh.gov.sa/ar/content/235" "https://islamcontent.com/storage/contents/235/ar_tahzirminalbid.pdf"; do
             f="sources/search/probe-$(echo "$u" | md5sum | cut -c1-6).html"
             curl -sSL -A "$UA" -o "$f" -w "$u -> %{http_code} %{url_effective} %{size_download}\n" "$u" || true
           done
