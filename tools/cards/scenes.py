@@ -7637,4 +7637,41 @@ SCENES = {
         I("كذب", None, "face-2", sub="كَذِبٌ وَافْتِرَاءٌ|لَمْ يَأْذَنْ بِهِ اللَّهُ", kind="bdwasiyya2"),
         I("فلا ترسلها", None, "deep-3", sub="فَلَا تُرْسِلْهَا|لَا يُؤْخَذُ هَكَذَا", kind="bdwasiyya3"),
     ], layout="bdwasiyya"),
+    # ── أعلام الصحابة 1 ──
+    "sh-abubakr-ghar": S("art", [
+        I("أبو بكر", None, "face-0", sub="أَبُو بَكْرٍ الصِّدِّيقُ|الْهِجْرَةِ", kind="shabubakrghar0"),
+        I("الغار", None, "face-1", sub="الْغَارِ|اللَّهُ ثَالِثُهُمَا", kind="shabubakrghar1"),
+        I("خليلا", None, "face-2", sub="خَلِيلًا|أُخُوَّةُ الْإِسْلَامِ", kind="shabubakrghar2"),
+        I("باب", None, "deep-1", sub="إِلَّا بَابَ أَبِي بَكْرٍ", kind="shabubakrghar3"),
+    ], layout="shabubakrghar"),
+    "sh-abubakr-sabiq": S("art", [
+        I("صائما", None, "face-0", sub="صَائِمًا|جِنَازَةً|مِسْكِينًا|مَرِيضًا", kind="shabubakrsabiq0"),
+        I("أنا", None, "face-1", sub="أَنَا|دَخَلَ الْجَنَّةَ", kind="shabubakrsabiq1"),
+        I("ماله", None, "face-2", sub="بِكُلِّ مَالِهِ|عُمَرُ|لَا أُسَابِقُكَ", kind="shabubakrsabiq2"),
+        I("عائشة", None, "deep-0", sub="عَائِشَةُ|أَبُوهَا", kind="shabubakrsabiq3"),
+    ], layout="shabubakrsabiq"),
+    "sh-umar-fajj": S("art", [
+        I("عمر", None, "face-0", sub="عُمَرُ بْنُ الْخَطَّابِ|أَعَزَّ اللَّهُ بِهِ الْإِسْلَامَ", kind="shumarfajj0"),
+        I("فجا", None, "face-1", sub="فَجًّا|غَيْرَ فَجِّكَ", kind="shumarfajj1"),
+        I("محدثون", None, "face-2", sub="مُحَدَّثُونَ|فَإِنَّهُ عُمَرُ", kind="shumarfajj2"),
+        I("قصرا", None, "deep-0", sub="قَصْرًا لِعُمَرَ|أَغَارُ", kind="shumarfajj3"),
+    ], layout="shumarfajj"),
+    "sh-umar-ilm": S("art", [
+        I("لبنا", None, "face-0", sub="لَبَنًا|الْعِلْمَ", kind="shumarilm0"),
+        I("قمص", None, "face-1", sub="قُمُصٌ|الدِّينَ", kind="shumarilm1"),
+        I("وافقت", None, "face-2", sub="وَافَقْتُ رَبِّي|مَقَامِ إِبْرَاهِيمَ|الْحِجَابِ", kind="shumarilm2"),
+        I("لبن", None, "deep-2", sub="لَبَنٌ لِلْعِلْمِ|قَمِيصٌ لِلدِّينِ|وَثَلَاثٌ", kind="shumarilm3"),
+    ], layout="shumarilm"),
+    "sh-uthman": S("art", [
+        I("عثمان", None, "face-0", sub="عُثْمَانُ بْنُ عَفَّانَ|بِالْجَنَّةِ|بَلْوَى", kind="shuthman0"),
+        I("ثيابه", None, "face-1", sub="سَوَّى ثِيَابَهُ|تَسْتَحْيِي مِنْهُ الْمَلَائِكَةُ", kind="shuthman1"),
+        I("العسرة", None, "face-2", sub="جَيْشَ الْعُسْرَةِ|بِئْرَ رُومَةَ", kind="shuthman2"),
+        I("أحدا", None, "deep-0", sub="أَبُو بَكْرٍ|وَعُمَرُ|وَعُثْمَانُ|وَشَهِيدَانِ", kind="shuthman3"),
+    ], layout="shuthman"),
+    "sh-ali": S("art", [
+        I("علي", None, "face-0", sub="عَلِيُّ بْنُ أَبِي طَالِبٍ|فَاطِمَةَ", kind="shali0"),
+        I("الراية", None, "face-1", sub="الرَّايَةَ|يُحِبُّ اللَّهَ وَرَسُولَهُ", kind="shali1"),
+        I("هارون", None, "face-2", sub="تَبُوكَ|هَارُونَ مِنْ مُوسَى", kind="shali2"),
+        I("مؤمن", None, "deep-0", sub="مُؤْمِنٌ|مُنَافِقٌ", kind="shali3"),
+    ], layout="shali"),
 }

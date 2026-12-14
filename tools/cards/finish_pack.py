@@ -1228,6 +1228,12 @@ ART_KINDS = {
     "bdshaban": {"bdshaban0", "bdshaban1", "bdshaban2", "bdshaban3"},
     "bdraghaib": {"bdraghaib0", "bdraghaib1", "bdraghaib2", "bdraghaib3"},
     "bdwasiyya": {"bdwasiyya0", "bdwasiyya1", "bdwasiyya2", "bdwasiyya3"},
+    "shabubakrghar": {"shabubakrghar0", "shabubakrghar1", "shabubakrghar2", "shabubakrghar3"},
+    "shabubakrsabiq": {"shabubakrsabiq0", "shabubakrsabiq1", "shabubakrsabiq2", "shabubakrsabiq3"},
+    "shumarfajj": {"shumarfajj0", "shumarfajj1", "shumarfajj2", "shumarfajj3"},
+    "shumarilm": {"shumarilm0", "shumarilm1", "shumarilm2", "shumarilm3"},
+    "shuthman": {"shuthman0", "shuthman1", "shuthman2", "shuthman3"},
+    "shali": {"shali0", "shali1", "shali2", "shali3"},
 }
 TARGET = {"title": "title", "face": "face", "deep": "deeper", "had": "hadith"}
 
