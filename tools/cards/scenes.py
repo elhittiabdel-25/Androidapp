@@ -7563,4 +7563,41 @@ SCENES = {
         I("ربح العالم", None, "face-2", sub="رَبِحَ الْعَالَمَ|خَسِرَ دِينَهُ", kind="mrmiyar2"),
         I("حقوق", None, "deep-0", sub="حُقُوقٌ عَلَى الرَّجُلِ|حُقُوقٌ عَلَى الْمَرْأَةِ", kind="mrmiyar3"),
     ], layout="mrmiyar"),
+    # ── بدع منتشرة 1 ──
+    "bd-qiraa-qubur": S("art", [
+        I("عائشة", None, "face-0", sub="عَائِشَةُ|السَّلَامَ وَالدُّعَاءَ", kind="bdqiraaqubur0"),
+        I("لا أصل", None, "face-1", sub="لَا أَصْلَ لَهَا", kind="bdqiraaqubur1"),
+        I("بيوتكم", None, "face-2", sub="بُيُوتَكُمْ|سُورَةُ الْبَقَرَةِ", kind="bdqiraaqubur2"),
+        I("يسلم", None, "deep-3", sub="يُسَلِّمُ|فِي بَيْتِهِ", kind="bdqiraaqubur3"),
+    ], layout="bdqiraaqubur"),
+    "bd-maatim": S("art", [
+        I("الاجتماع", None, "face-0", sub="الِاجْتِمَاعِ لِلتَّعْزِيَةِ|صُنْعِ أَهْلِ الْمَيِّتِ الطَّعَامَ", kind="bdmaatim0"),
+        I("الشافعي", None, "face-1", sub="الشَّافِعِيُّ|يُجَدِّدُ الْحُزْنَ", kind="bdmaatim1"),
+        I("الجيران", None, "deep-1", sub="الْجِيرَانُ|طَعَامًا يُشْبِعُهُمْ", kind="bdmaatim2"),
+        I("لقوها", None, "deep-3", sub="حَيْثُ لَقُوهَا", kind="bdmaatim3"),
+    ], layout="bdmaatim"),
+    "bd-arbain": S("art", [
+        I("السابع", None, "face-0", sub="الْأَوَّلِ|السَّابِعِ|الْأَرْبَعِينَ|تَمَامِ السَّنَةِ", kind="bdarbain0"),
+        I("التذكار", None, "face-1", sub="التَّذْكَارِ", kind="bdarbain1"),
+        I("القاعدة", None, "deep-0", sub="زَمَانٍ|عَدَدٍ|بِدْعَةٌ", kind="bdarbain2"),
+        I("أسرة", None, "deep-2", sub="كُلَّ يَوْمٍ|لَيْلَةَ الْأَرْبَعِينَ", kind="bdarbain3"),
+    ], layout="bdarbain"),
+    "bd-intifa": S("art", [
+        I("دعاء", None, "face-0", sub="دُعَاءِ الْمُسْلِمِ|صَلَاةُ الْجِنَازَةِ", kind="bdintifa0"),
+        I("دينه", None, "face-1", sub="قَضَاءِ دَيْنِهِ|صَوْمَ النَّذْرِ", kind="bdintifa1"),
+        I("ولده", None, "face-2", sub="وَلَدُهُ الصَّالِحُ|صَدَقَاتٍ جَارِيَةٍ", kind="bdintifa2"),
+        I("بئرا", None, "deep-3", sub="يَقْضِي دَيْنَهُ|بِئْرًا|الدُّعَاءَ", kind="bdintifa3"),
+    ], layout="bdintifa"),
+    "bd-talqin": S("art", [
+        I("لا يصح", None, "face-0", sub="لَا يَصِحُّ", kind="bdtalqin0"),
+        I("يدعو", None, "face-1", sub="يَدْعُو لَهُ|يَسْتَغْفِرُ لَهُ", kind="bdtalqin1"),
+        I("استغفروا", None, "face-2", sub="اسْتَغْفِرُوا لِأَخِيكُمْ|سَلُوا لَهُ التَّثْبِيتَ", kind="bdtalqin2"),
+        I("قبل موته", None, "deep-0", sub="لَا إِلَهَ إِلَّا اللَّهُ|قَبْلَ مَوْتِهِ", kind="bdtalqin3"),
+    ], layout="bdtalqin"),
+    "bd-sadaqa": S("art", [
+        I("ابن باز", None, "face-0", sub="ابْنُ بَازٍ|لَا أَصْلَ لَهُ", kind="bdsadaqa0"),
+        I("تعجبا", None, "face-1", sub="تَعَجُّبًا|عَادَةً", kind="bdsadaqa1"),
+        I("ابن مسعود", None, "deep-0", sub="ابْنُ مَسْعُودٍ|حَسْبُكَ الْآنَ", kind="bdsadaqa2"),
+        I("قارئ", None, "deep-2", sub="عَادَةٌ لَا أَصْلَ لَهَا|مُتَعَجِّبًا", kind="bdsadaqa3"),
+    ], layout="bdsadaqa"),
 }
