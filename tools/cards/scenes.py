@@ -7600,4 +7600,41 @@ SCENES = {
         I("ابن مسعود", None, "deep-0", sub="ابْنُ مَسْعُودٍ|حَسْبُكَ الْآنَ", kind="bdsadaqa2"),
         I("قارئ", None, "deep-2", sub="عَادَةٌ لَا أَصْلَ لَهَا|مُتَعَجِّبًا", kind="bdsadaqa3"),
     ], layout="bdsadaqa"),
+    # ── بدع منتشرة 2 ──
+    "bd-mawlid": S("art", [
+        I("لا يجوز", None, "face-0", sub="لَا يَجُوزُ|الصَّحَابَةُ", kind="bdmawlid0"),
+        I("أعلم الناس", None, "face-1", sub="أَعْلَمُ النَّاسِ بِالسُّنَّةِ|أَكْمَلُ حُبًّا", kind="bdmawlid1"),
+        I("بكثرة", None, "deep-0", sub="بِكَثْرَةِ مَنْ يَفْعَلُهُ|بِالْأَدِلَّةِ الشَّرْعِيَّةِ", kind="bdmawlid2"),
+        I("يتخلف", None, "deep-3", sub="يَتَخَلَّفُ عَنْ صَلَاةِ الْجَمَاعَةِ|يَتَّبِعُ سُنَّتَهُ", kind="bdmawlid3"),
+    ], layout="bdmawlid"),
+    "bd-hudur": S("art", [
+        I("يحضر المولد", None, "face-0", sub="يَحْضُرُ الْمَوْلِدَ|أَعْظَمِ الْبَاطِلِ", kind="bdhudur0"),
+        I("لا يخرج", None, "face-1", sub="لَا يَخْرُجُ مِنْ قَبْرِهِ|أَعْلَى عِلِّيِّينَ", kind="bdhudur1"),
+        I("أول من", None, "face-2", sub="أَوَّلُ مَنْ يَنْشَقُّ عَنْهُ الْقَبْرُ|أَوَّلُ شَافِعٍ", kind="bdhudur2"),
+        I("المنام", None, "deep-2", sub="الْمَنَامِ|دِينٌ جَدِيدٌ", kind="bdhudur3"),
+    ], layout="bdhudur"),
+    "bd-isra": S("art", [
+        I("آيات الله", None, "face-0", sub="آيَاتِ اللَّهِ الْعَظِيمَةِ|الصَّلَوَاتُ الْخَمْسُ", kind="bdisra0"),
+        I("تعيينها", None, "face-1", sub="تَعْيِينُهَا|غَيْرُ ثَابِتٍ", kind="bdisra1"),
+        I("إنساء", None, "deep-1", sub="إِنْسَاءِ النَّاسِ لَهَا", kind="bdisra2"),
+        I("للقصائد", None, "deep-3", sub="لِلْقَصَائِدِ|صَلَوَاتِهِ الْخَمْسَ", kind="bdisra3"),
+    ], layout="bdisra"),
+    "bd-shaban": S("art", [
+        I("شعبان", None, "face-0", sub="النِّصْفِ مِنْ شَعْبَانَ|بِالصِّيَامِ", kind="bdshaban0"),
+        I("ضعيفة", None, "face-1", sub="ضَعِيفَةٌ|مَوْضُوعٌ", kind="bdshaban1"),
+        I("الجمعة", None, "deep-1", sub="لَيْلَةُ الْجُمُعَةِ|خَيْرُ يَوْمٍ", kind="bdshaban2"),
+        I("بمئة ركعة", None, "deep-3", sub="بِمِئَةِ رَكْعَةٍ|طُولَ الْعَامِ", kind="bdshaban3"),
+    ], layout="bdshaban"),
+    "bd-raghaib": S("art", [
+        I("اثنتا عشرة", None, "face-0", sub="اثْنَتَا عَشْرَةَ رَكْعَةً|أَوَّلِ جُمُعَةٍ مِنْ رَجَبٍ", kind="bdraghaib0"),
+        I("النووي", None, "face-1", sub="النَّوَوِيُّ|بِدْعَتَانِ مُنْكَرَتَانِ", kind="bdraghaib1"),
+        I("ليلة القدر", None, "deep-2", sub="لَيْلَةُ الْقَدْرِ|لَيَالِي رَمَضَانَ", kind="bdraghaib2"),
+        I("رسالة", None, "deep-3", sub="رِسَالَةٌ|لِلْعَشْرِ الْأَوَاخِرِ", kind="bdraghaib3"),
+    ], layout="bdraghaib"),
+    "bd-wasiyya": S("art", [
+        I("وصية", None, "face-0", sub="وَصِيَّةٌ|رَأَى النَّبِيَّ", kind="bdwasiyya0"),
+        I("قصر", None, "face-1", sub="قَصْرٌ فِي الْجَنَّةِ|حُرِمَ الشَّفَاعَةَ", kind="bdwasiyya1"),
+        I("كذب", None, "face-2", sub="كَذِبٌ وَافْتِرَاءٌ|لَمْ يَأْذَنْ بِهِ اللَّهُ", kind="bdwasiyya2"),
+        I("فلا ترسلها", None, "deep-3", sub="فَلَا تُرْسِلْهَا|لَا يُؤْخَذُ هَكَذَا", kind="bdwasiyya3"),
+    ], layout="bdwasiyya"),
 }
