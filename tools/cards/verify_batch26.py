@@ -47,9 +47,9 @@ NEW26 = b26.NEW26
 PAGE_CHECKS26 = getattr(b26, "PAGE_CHECKS26", [])
 
 exact = {}
-ocr = {"z1": v3.pages(os.path.join(ROOT, "ocr/16399.txt")), "th": v3.pages(os.path.join(ROOT, "ocr/106765.txt"))}
+ocr = {"z1": v3.pages(os.path.join(ROOT, "ocr/16399.txt")), "th": v3.pages(os.path.join(ROOT, "ocr/106765.txt")), "ad": v3.pages(os.path.join(ROOT, "text/adawi-pdf.txt"))}
 ocr_all = {k: "".join(v.values()) for k, v in ocr.items()}
-NEED = {"z1": 0.72, "th": 0.72}   # OCR of scanned prints: near misses checked by eye
+NEED = {"z1": 0.72, "th": 0.72, "ad": 0.72}   # OCR of scanned prints: near misses checked by eye
 
 problems, n_checks = [], 0
 ids = [c["id"] for c in OLD] + [c["id"] for c in NEW2] + [c["id"] for c in NEW3] + [c["id"] for c in NEW4] + \
