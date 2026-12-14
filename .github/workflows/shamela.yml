@@ -2,7 +2,7 @@ name: shamela
 on:
   push:
     branches: [sources]
-    paths: ["sources/shamela.txt", "tools/shamela_fetch.py", ".github/workflows/shamela.yml"]
+    paths: ["sources/shamela.txt", "sources/urls.txt", "tools/shamela_fetch.py", ".github/workflows/shamela.yml"]
 permissions:
   contents: write
 jobs:
@@ -10,9 +10,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch books from shamela.ws
-        run: python3 tools/shamela_fetch.py sources/shamela.txt sources/shamela
+      - name: Fetch files by URL (sources/urls.txt, lines "name url"), skipping ones already here
+        run: |
+          mkdir -p sources/raw2
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            [ -s "sources/raw2/$name" ] && continue
+            curl -fsSL --retry 3 -A "$UA" -o "sources/raw2/$name" "$url" && echo "ok $name $(stat -c %s sources/raw2/$name)" || echo "FAILED $name"
+          done < sources/urls.txt
+      - name: Fetch books from shamela.ws (skipping ones already here)
+        run: |
+          : > /tmp/todo.txt
+          while read -r name bid; do [ -n "$name" ] && [ ! -s "sources/shamela/$name.txt" ] && echo "$name $bid" >> /tmp/todo.txt; done < sources/shamela.txt
+          python3 tools/shamela_fetch.py /tmp/todo.txt sources/shamela
       - name: Commit
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add sources/shamela && git commit -m "Shamela books [skip ci]" && git pull --rebase && git push || true
+          git add sources/shamela sources/raw2 && git commit -m "Shamela books [skip ci]" && git pull --rebase && git push || true
