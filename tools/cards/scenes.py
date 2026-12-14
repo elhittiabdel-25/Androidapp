@@ -7674,4 +7674,47 @@ SCENES = {
         I("هارون", None, "face-2", sub="تَبُوكَ|هَارُونَ مِنْ مُوسَى", kind="shali2"),
         I("مؤمن", None, "deep-0", sub="مُؤْمِنٌ|مُنَافِقٌ", kind="shali3"),
     ], layout="shali"),
+    # ── أعلام الصحابة 2 ──
+    "sh-ashara": S("art", [
+        I("أبو بكر", None, "face-0", sub="أَبُو بَكْرٍ|وَعُمَرُ|وَعُثْمَانُ|وَعَلِيٌّ", kind="shashara0"),
+        I("وطلحة", None, "face-1", sub="وَطَلْحَةُ|وَالزُّبَيْرُ|عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ", kind="shashara1"),
+        I("وسعد", None, "face-2", sub="وَسَعْدُ بْنُ أَبِي وَقَّاصٍ|وَسَعِيدُ بْنُ زَيْدٍ|وَأَبُو عُبَيْدَةَ", kind="shashara2"),
+        I("اهدأ", None, "deep-1", sub="اهْدَأْ|نَبِيٌّ أَوْ صِدِّيقٌ أَوْ شَهِيدٌ", kind="shashara3"),
+    ], layout="shashara"),
+    "sh-talha": S("art", [
+        I("طلحة", None, "face-0", sub="طَلْحَةُ", kind="shtalha0"),
+        I("يوم أحد", None, "face-1", sub="يَوْمَ أُحُدٍ|طَلْحَةَ وَسَعْدٍ", kind="shtalha1"),
+        I("شلاء", None, "face-2", sub="شَلَّاءَ|وَقَى بِهَا", kind="shtalha2"),
+        I("أوجب", None, "deep-0", sub="أَوْجَبَ طَلْحَةُ|الْجَنَّةَ", kind="shtalha3"),
+    ], layout="shtalha"),
+    "sh-zubayr": S("art", [
+        I("الزبير", None, "face-0", sub="الزُّبَيْرُ بْنُ الْعَوَّامِ|صَفِيَّةَ", kind="shzubayr0"),
+        I("الأحزاب", None, "face-1", sub="الْأَحْزَابِ|أَنَا", kind="shzubayr1"),
+        I("حواريا", None, "face-2", sub="حَوَارِيًّا|حَوَارِيَّ الزُّبَيْرُ", kind="shzubayr2"),
+        I("ثلاث", None, "deep-2", sub="ثَلَاثُ مَرَّاتٍ|النَّاصِرَ الْخَالِصَ", kind="shzubayr3"),
+    ], layout="shzubayr"),
+    "sh-saad": S("art", [
+        I("سعد", None, "face-0", sub="سَعْدُ بْنُ أَبِي وَقَّاصٍ|آخِرُهُمْ مَوْتًا", kind="shsaad0"),
+        I("أول العرب", None, "face-1", sub="أَوَّلُ الْعَرَبِ|بِسَهْمٍ", kind="shsaad1"),
+        I("فداك", None, "face-2", sub="فِدَاكَ أَبِي وَأُمِّي", kind="shsaad2"),
+        I("استجب", None, "deep-0", sub="اللَّهُمَّ اسْتَجِبْ|مُسْتَجَابَ الدَّعْوَةِ", kind="shsaad3"),
+    ], layout="shsaad"),
+    "sh-awf": S("art", [
+        I("عبد الرحمن", None, "face-0", sub="عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ|رَاضٍ", kind="shawf0"),
+        I("تبوك", None, "face-1", sub="تَبُوكَ|خَلْفَهُ", kind="shawf1"),
+        I("حديقة", None, "face-2", sub="حَدِيقَةً|أَزْوَاجِ النَّبِيِّ", kind="shawf2"),
+        I("مثل أحد", None, "deep-0", sub="مِثْلَ أُحُدٍ ذَهَبًا|مُدَّ أَحَدِهِمْ", kind="shawf3"),
+    ], layout="shawf"),
+    "sh-ubayda": S("art", [
+        I("أبو عبيدة", None, "face-0", sub="أَبُو عُبَيْدَةَ", kind="shubayda0"),
+        I("أمينا", None, "face-1", sub="أَمِينًا|أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ", kind="shubayda1"),
+        I("نجران", None, "face-2", sub="نَجْرَانَ|حَقَّ أَمِينٍ", kind="shubayda2"),
+        I("مستخلفا", None, "deep-1", sub="أَبُو بَكْرٍ|ثُمَّ عُمَرُ|ثُمَّ أَبُو عُبَيْدَةَ", kind="shubayda3"),
+    ], layout="shubayda"),
+    "sh-saeed": S("art", [
+        I("سعيد", None, "face-0", sub="سَعِيدُ بْنُ زَيْدِ|وَزَوْجَتُهُ", kind="shsaeed0"),
+        I("شبرا", None, "face-1", sub="شِبْرًا|سَبْعِ أَرَضِينَ", kind="shsaeed1"),
+        I("كاذبة", None, "face-2", sub="كَاذِبَةً|ذَهَبَ بَصَرُهَا", kind="shsaeed2"),
+        I("العشرة", None, "deep-1", sub="حَدِيثَ الْعَشَرَةِ", kind="shsaeed3"),
+    ], layout="shsaeed"),
 }
