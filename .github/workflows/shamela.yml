@@ -1,0 +1,18 @@
+name: shamela
+on:
+  push:
+    branches: [sources]
+    paths: ["sources/shamela.txt", "tools/shamela_fetch.py", ".github/workflows/shamela.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch books from shamela.ws
+        run: python3 tools/shamela_fetch.py sources/shamela.txt sources/shamela
+      - name: Commit
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add sources/shamela && git commit -m "Shamela books [skip ci]" && git pull --rebase && git push || true
