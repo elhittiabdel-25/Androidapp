@@ -70,7 +70,6 @@ audio/bs-abu-hurayra/deep-2.ogg
 audio/bs-abu-hurayra/face-1.ogg
 audio/bs-adilla/deep-1.ogg
 audio/bs-adilla/deep-2.ogg
-audio/bs-adilla/deep-3.ogg
 audio/bs-adilla/face-1.ogg
 audio/bs-ahad/deep-0.ogg
 audio/bs-ahad/deep-1.ogg
@@ -347,7 +346,6 @@ audio/bs-sharr/deep-3.ogg
 audio/bs-sharr/face-0.ogg
 audio/bs-sharr/face-1.ogg
 audio/bs-sharr/had-0.ogg
-audio/bs-sharr/title.ogg
 audio/bs-shilon/face-0.ogg
 audio/bs-shilon/had-0.ogg
 audio/bs-sira/deep-2.ogg
@@ -404,7 +402,6 @@ audio/bs-utba/deep-2.ogg
 audio/bs-utba/title.ogg
 audio/bs-venter/deep-1.ogg
 audio/bs-venter/face-2.ogg
-audio/bs-venter/title.ogg
 audio/bs-waswas/deep-0.ogg
 audio/bs-waswas/deep-2.ogg
 audio/bs-waswas/deep-3.ogg
@@ -459,7 +456,6 @@ audio/dima-salah/title.ogg
 audio/dima-siyam/deep-0.ogg
 audio/dima-siyam/deep-2.ogg
 audio/dima-siyam/face-0.ogg
-audio/dima-siyam/title.ogg
 audio/dima-tawari/deep-0.ogg
 audio/dima-tawari/deep-1.ogg
 audio/dima-tawari/had-0.ogg
@@ -624,7 +620,6 @@ audio/hisn-khala/deep-1.ogg
 audio/hisn-khala/face-2.ogg
 audio/hisn-khala/had-1.ogg
 audio/hisn-layl/face-0.ogg
-audio/hisn-layl/title.ogg
 audio/hisn-libas/deep-2.ogg
 audio/hisn-libas/face-2.ogg
 audio/hisn-libas/had-0.ogg
