@@ -84,6 +84,13 @@ fun ModuleScreen(
     val scroll = rememberScrollState()
     val follow = remember { FollowState() }
     DisposableEffect(Unit) { onDispose { player.stop() } }
+    // the "what next?" survey, after a newly learned card (see Survey.kt)
+    var surveyOpen by remember { mutableStateOf(false) }
+    fun maybeAskSurvey() = scope.launch {
+        delay(1800)
+        if (!surveyOpen && !player.isPlaying && progress.surveyDue()) { progress.markSurveyShown(); surveyOpen = true }
+    }
+    if (surveyOpen) SurveySheet(onSent = { progress.markSurveyDone(); surveyOpen = false }, onDismiss = { surveyOpen = false })
     val card = deck.current
     val module = deck.filter ?: card.path
     val cat = repo.categoryOf(module)
@@ -192,6 +199,7 @@ fun ModuleScreen(
                             if (knew) {
                                 val first = progress.markLearned(card.id)
                                 if (first) {
+                                    maybeAskSurvey()
                                     confetti.burst(at, listOf(pal.ok, pal.gold, pal.accent))
                                     if (moduleCards.all { it.id in progress.learned }) {
                                         scope.launch { snackbar.showSnackbar("أتممت مسار «$module»") }
@@ -223,6 +231,7 @@ fun ModuleScreen(
                         onAnswer = { right, at ->
                             if (right) scope.launch { delay(1500); maybeAskReview(ctxReview, progress, player) }
                             if (right && progress.markLearned(card.id)) {
+                                maybeAskSurvey()
                                 confetti.burst(at, listOf(pal.ok, pal.gold, pal.accent))
                                 if (moduleCards.all { it.id in progress.learned }) {
                                     scope.launch { snackbar.showSnackbar("أتممت مسار «$module»") }

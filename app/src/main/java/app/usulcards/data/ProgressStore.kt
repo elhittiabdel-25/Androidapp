@@ -106,7 +106,26 @@ class ProgressStore(ctx: Context) {
         !prefs.getBoolean("reviewAsked", false) && prefs.getInt("useDays", 0) >= 2 && learned.size >= 5
 
     fun markReviewAsked() {
-        prefs.edit().putBoolean("reviewAsked", true).apply()
+        prefs.edit().putBoolean("reviewAsked", true).putString("reviewAskedOn", LocalDate.now().toString()).apply()
+    }
+
+    /** The "what next?" survey is due: from the 3rd day of use, not sent yet, shown at most twice, a week apart,
+     *  and never on the day the Play rating was asked. */
+    fun surveyDue(): Boolean {
+        if (prefs.getBoolean("surveyDone", false)) return false
+        if (prefs.getInt("surveyShown", 0) >= 2 || prefs.getInt("useDays", 0) < 3) return false
+        val today = LocalDate.now()
+        if (prefs.getString("reviewAskedOn", "") == today.toString()) return false
+        val last = prefs.getString("surveyLast", null) ?: return true
+        return !LocalDate.parse(last).plusDays(7).isAfter(today)
+    }
+
+    fun markSurveyShown() {
+        prefs.edit().putInt("surveyShown", prefs.getInt("surveyShown", 0) + 1).putString("surveyLast", LocalDate.now().toString()).apply()
+    }
+
+    fun markSurveyDone() {
+        prefs.edit().putBoolean("surveyDone", true).apply()
     }
 
     fun toggleSaved(id: String): Boolean {
