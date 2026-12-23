@@ -7,6 +7,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -40,7 +41,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -49,6 +52,8 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Velocity
@@ -153,19 +158,10 @@ fun ModuleScreen(
             ) {
                 // Progress through the module
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    RoundNav("→", enabled = deck.canGo(-1)) { ctl.navigate(-1) }
-                    Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                        deck.queue.forEachIndexed { i, id ->
-                            val color = when {
-                                id in progress.learned -> pal.ok
-                                i <= deck.index || id in deck.seen -> pal.accent
-                                else -> pal.line
-                            }
-                            Box(Modifier.weight(1f).height(5.dp).clip(RoundedCornerShape(3.dp)).background(color))
-                        }
-                    }
+                    RoundNav("→", "البطاقة السابقة", enabled = deck.canGo(-1)) { ctl.navigate(-1) }
+                    PathBar(deck, progress, Modifier.weight(1f))
                     Text("${deck.index + 1} / ${deck.queue.size}", color = pal.muted, fontSize = 13.sp, fontFamily = Fonts.ui)
-                    RoundNav("←", enabled = deck.canGo(1)) { ctl.navigate(1) }
+                    RoundNav("←", "البطاقة التالية", enabled = deck.canGo(1)) { ctl.navigate(1) }
                 }
 
                 ReadingOptions(progress, deck, player)
@@ -275,7 +271,45 @@ fun ModuleScreen(
                             },
                     )
                 }
+
+                // the last card of a path leads on to the next path of the same section or book
+                val nextPath = if (deck.canGo(1)) null else repo.pathAfter(module)
+                if (nextPath != null) {
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(pal.accentSoft)
+                            .clickable { ctl.stopListening(); deck.open(nextPath, progress.lastCardIn(nextPath)) }
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text("المسار التالي", color = pal.muted, fontSize = 12.sp, fontFamily = Fonts.ui)
+                            Text(nextPath, color = pal.accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = Fonts.ui)
+                        }
+                        Text("←", color = pal.accent, fontSize = 20.sp)
+                    }
+                }
             }
+        }
+    }
+}
+
+/** How far the reader is in the path: a dash a card, or one unbroken bar when the dashes would be too thin to see. */
+@Composable
+private fun PathBar(deck: DeckState, progress: ProgressStore, modifier: Modifier) {
+    val pal = LocalPalette.current
+    val n = deck.queue.size
+    Canvas(modifier.height(5.dp).clip(RoundedCornerShape(3.dp))) {
+        val gap = if (n <= 26) 3.dp.toPx() else 0f
+        val one = (size.width - gap * (n - 1)) / n.coerceAtLeast(1)
+        deck.queue.forEachIndexed { i, id ->
+            val color = when {
+                id in progress.learned -> pal.ok
+                i <= deck.index || id in deck.seen -> pal.accent
+                else -> pal.line
+            }
+            // the first card is on the right; without gaps each one overlaps the next a little, so no seam shows
+            val x = size.width - (i + 1) * one - i * gap
+            drawRoundRect(color, Offset(x, 0f), Size(one + if (gap == 0f && i > 0) 0.6f else 0f, size.height), CornerRadius(if (gap > 0f) size.height / 2 else 0f))
         }
     }
 }
@@ -292,7 +326,7 @@ private fun ModuleBar(module: String, category: String, done: Int, total: Int, c
         ) {
             // the screen is right-to-left: "back" points to the right
             Box(
-                Modifier.size(42.dp).clip(CircleShape).clickable(onClick = onBack),
+                Modifier.size(48.dp).clip(CircleShape).clickable(onClick = onBack).semantics { contentDescription = "رجوع" },
                 contentAlignment = Alignment.Center,
             ) {
                 Text("→", fontSize = 22.sp, color = pal.ink)
@@ -400,7 +434,7 @@ private fun ToggleRow(label: String, hint: String, checked: Boolean, onChange: (
 }
 
 @Composable
-private fun RoundNav(label: String, enabled: Boolean, onClick: () -> Unit) {
+private fun RoundNav(label: String, says: String, enabled: Boolean, onClick: () -> Unit) {
     val pal = LocalPalette.current
     Box(
         Modifier
@@ -409,7 +443,8 @@ private fun RoundNav(label: String, enabled: Boolean, onClick: () -> Unit) {
             .clip(CircleShape)
             .background(pal.surface)
             .border(1.dp, pal.line, CircleShape)
-            .clickable(enabled = enabled, onClick = onClick),
+            .clickable(enabled = enabled, onClick = onClick)
+            .semantics { contentDescription = says },
         contentAlignment = Alignment.Center,
     ) {
         Text(label, fontSize = 18.sp, color = pal.ink)

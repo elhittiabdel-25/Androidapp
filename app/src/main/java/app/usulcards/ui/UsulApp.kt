@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -78,6 +79,8 @@ fun UsulApp(
             var tab by rememberSaveable { mutableIntStateOf(0) }
             var inModule by remember { mutableStateOf(false) }
             var showAbout by remember { mutableStateOf(false) }
+            var searching by rememberSaveable { mutableStateOf(false) }
+            var query by rememberSaveable { mutableStateOf("") }
             var openCats by rememberSaveable { mutableStateOf("") }     // categories opened on the home screen
             var openBook by rememberSaveable { mutableStateOf("") }     // the book open in the books section
             val hasBooks = repo.shelf.isNotEmpty()
@@ -112,7 +115,8 @@ fun UsulApp(
                 player.stop()
                 inModule = false
             }
-            BackHandler(enabled = !inModule && !showAbout && hasBooks && tab == 1 && openBook.isNotEmpty()) {
+            BackHandler(enabled = searching && !inModule && !showAbout) { searching = false }
+            BackHandler(enabled = !searching && !inModule && !showAbout && hasBooks && tab == 1 && openBook.isNotEmpty()) {
                 openBook = ""
             }
             // opening the books section once ends its "new" glow and callout
@@ -129,6 +133,11 @@ fun UsulApp(
                                 player.stop()
                                 inModule = false
                             }
+                        }
+                    }
+                    searching -> Scaffold(containerColor = pal.bg) { inner ->
+                        Box(Modifier.padding(inner).consumeWindowInsets(inner)) {
+                            SearchScreen(repo, progress, query, { query = it }, onBack = { searching = false }) { id -> openCard(id) }
                         }
                     }
                     else -> Scaffold(
@@ -163,7 +172,7 @@ fun UsulApp(
                         Box(Modifier.padding(inner)) {
                             when {
                                 tab == 0 -> HomeScreen(
-                                    repo, progress, openCats, { openCats = it }, onAbout = { showAbout = true },
+                                    repo, progress, openCats, { openCats = it }, onAbout = { showAbout = true }, onSearch = { query = ""; searching = true },
                                     bottomRoom = if (hasBooks && !progress.booksSeen) 120.dp else 0.dp,
                                 ) { path -> openModule(path) }
                                 tab == 1 && hasBooks -> {
@@ -202,6 +211,7 @@ private fun HomeScreen(
     openCats: String,
     onOpenCats: (String) -> Unit,
     onAbout: () -> Unit,
+    onSearch: () -> Unit,
     bottomRoom: Dp = 0.dp,
     onOpen: (path: String) -> Unit,
 ) {
@@ -213,6 +223,7 @@ private fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item { Box(Modifier.padding(top = 12.dp)) { Header(progress) } }
+        item { SearchEntry(onSearch) }
         // a season of worship coming up (Ramadan, the ten days of Dhul-Hijjah): its paths, before it comes
         if (season != null) item { SeasonCard(season, repo, progress, onOpen) }
         item {

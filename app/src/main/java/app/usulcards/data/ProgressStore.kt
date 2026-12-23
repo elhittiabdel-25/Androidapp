@@ -193,6 +193,23 @@ class ProgressStore(ctx: Context) {
         }
     }
 
+    /** Moves «last card» marks kept under a module that no longer exists to the module its card is in now. */
+    fun moveOldModules(repo: ContentRepo) {
+        val old = prefs.all.keys.filter { it.startsWith("last:") && it.removePrefix("last:") !in repo.paths }
+        if (old.isEmpty()) return
+        val e = prefs.edit()
+        for (key in old) {
+            val id = prefs.getString(key, null)
+            val now = id?.let { repo.byId[it]?.path }
+            if (now != null) {
+                if (prefs.getString("last:$now", null) == null) e.putString("last:$now", id)
+                if (prefs.getString("lastModule", null) == key.removePrefix("last:")) e.putString("lastModule", now)
+            }
+            e.remove(key)
+        }
+        e.apply()
+    }
+
     companion object {
         const val PREFS = "progress"
         const val DAILY_GOAL = 5

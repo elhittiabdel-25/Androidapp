@@ -144,6 +144,12 @@ class ContentRepo(
     /** The book whose chapters include [path], if any. */
     fun bookOf(path: String): ShelfBook? = shelf.firstOrNull { path in it.paths }
 
+    /** The path after [path] in its own category or book, if there is one. */
+    fun pathAfter(path: String): String? {
+        val own = categoryOf(path)?.paths ?: bookOf(path)?.paths ?: return null
+        return own.dropWhile { it != path }.drop(1).firstOrNull { it in paths }
+    }
+
     /** What a card's path belongs to, for its label: the category's title or the book's. */
     fun sectionTitleOf(path: String): String? = categoryOf(path)?.title ?: bookOf(path)?.title
 

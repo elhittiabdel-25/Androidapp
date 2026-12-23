@@ -39,22 +39,30 @@ internal val TWINKLES: List<Twinkle> = run {
     List(60) { Twinkle(rnd(), rnd(), 0.5f + rnd() * 1.1f, rnd() * 6.3f) }
 }
 
-/** Night sky with twinkling stars down to [starsTo] of the height. */
+/**
+ * Night sky with twinkling stars down to the horizon at [starsTo]: a share of the height, or its place in pixels (most
+ * scenes pass their ground line; until 2026-12-23 that put every star below the picture). A faint light lies along it.
+ */
 internal fun DrawScope.nightSky(t: Float, top: Color, bottom: Color, starsTo: Float, starAlpha: Float = 1f) {
     val w = size.width
     val h = size.height
-    drawRect(Brush.verticalGradient(0f to top, 0.65f to lerp(top, bottom, 0.6f), 1f to bottom))
+    val down = if (starsTo > 2f) min(starsTo, h) else h * starsTo
+    drawRect(Brush.verticalGradient(0f to top, 0.6f to lerp(top, bottom, 0.65f), 1f to bottom, endY = down))
+    drawRect(
+        Brush.verticalGradient(listOf(Color.Transparent, lerp(bottom, Color(0xFFC79A8C), 0.55f).copy(alpha = 0.55f)), startY = down * 0.42f, endY = down),
+        topLeft = Offset(0f, down * 0.42f), size = Size(w, down * 0.58f),
+    )
     // depth: the band of the galaxy and the far stars
-    withTransform({ rotate(-17f, Offset(w * 0.5f, h * starsTo * 0.45f)) }) {
+    withTransform({ rotate(-17f, Offset(w * 0.5f, down * 0.45f)) }) {
         drawRect(
-            Brush.verticalGradient(0f to Color.Transparent, 0.5f to ArtInk.Ivory.copy(alpha = 0.06f * starAlpha), 1f to Color.Transparent, startY = h * starsTo * 0.3f, endY = h * starsTo * 0.6f),
-            topLeft = Offset(-w * 0.2f, h * starsTo * 0.3f), size = Size(w * 1.4f, h * starsTo * 0.3f),
+            Brush.verticalGradient(0f to Color.Transparent, 0.5f to ArtInk.Ivory.copy(alpha = 0.07f * starAlpha), 1f to Color.Transparent, startY = down * 0.3f, endY = down * 0.6f),
+            topLeft = Offset(-w * 0.2f, down * 0.3f), size = Size(w * 1.4f, down * 0.3f),
         )
     }
-    for (s in DEEP_STARS) drawCircle(ArtInk.Ivory.copy(alpha = (0.1f + 0.18f * (0.5f + 0.5f * sin(t * 0.7f + s.p))) * starAlpha), s.r * density, Offset(s.x * w, s.y * h * starsTo))
+    for (s in DEEP_STARS) drawCircle(ArtInk.Ivory.copy(alpha = (0.1f + 0.18f * (0.5f + 0.5f * sin(t * 0.7f + s.p))) * starAlpha), s.r * density, Offset(s.x * w, s.y * down * 0.94f))
     for (s in TWINKLES) {
         val a = (0.3f + 0.7f * (0.5f + 0.5f * sin(t * 1.5f + s.p))) * starAlpha
-        val c = Offset(s.x * w, s.y * h * starsTo)
+        val c = Offset(s.x * w, s.y * down * 0.9f)
         drawCircle(ArtInk.Ivory.copy(alpha = a.coerceIn(0f, 1f)), radius = s.r * density, center = c)
         if (s.r > 1.3f) glint(c, s.r * density * 4.5f * a, ArtInk.Ivory, 0.6f * a)
     }

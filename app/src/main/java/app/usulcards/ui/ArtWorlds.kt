@@ -41,7 +41,12 @@ internal fun DrawScope.framed(layout: String, i: Int): Shot? =
 internal fun DrawScope.world(a: ArtCtx, ground: Float = size.height * 0.8f) {
     val t = a.t
     val layout = if (a.size == 0) "" else a.kindAt(0).trimEnd { it.isDigit() }
-    when (FRAMES[layout]?.world ?: (layout.sumOf { it.code } % 9)) {
+    worldNo(FRAMES[layout]?.world ?: (layout.sumOf { it.code } % 9), t, ground)
+}
+
+/** Setting [n] itself, for scenes that choose their own. */
+internal fun DrawScope.worldNo(n: Int, t: Float, ground: Float) {
+    when (n) {
         0 -> starDunes(t, ground)
         1 -> duskRanges(t, ground)
         2 -> palmDawn(t, ground)
