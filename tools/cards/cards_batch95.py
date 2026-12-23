@@ -4,7 +4,7 @@
 
 AY = "8199"
 T = "العقيدة"
-P = "الرد على شبهات الملحدين"
+P = "عيادة الملحدين"
 
 NEW95 = [
  dict(id="ay-rububiyya", type="مفهوم", topic=T, path=P, order=63,

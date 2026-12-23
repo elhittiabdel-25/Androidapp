@@ -18,7 +18,7 @@ import kotlin.math.sin
  * companions are calligraphy roundels (the closest in their own colour, others plain); crowds are faceless figures.
  */
 
-/** One card as four shots: [shots] per beat, [world] drawn under every shot, then each beat's own drawing. */
+/** One card as four shots: [shots] per beat (or its line in ArtFrames.kt), [world] drawn under every shot, then each beat's own drawing. */
 internal fun DrawScope.film98(
     a: ArtCtx, lay: String, shots: List<Shot>,
     world: DrawScope.() -> Unit,
@@ -27,7 +27,7 @@ internal fun DrawScope.film98(
     val w = size.width
     val h = size.height
     val kinds = beats.indices.map { "$lay$it" }
-    followBeats(a, shotsFor(a, kinds.indices.associate { kinds[it] to shots[it] }), Shot(Offset(w * 0.5f, h * 0.5f), 1f), dim = 0.06f) {
+    followBeats(a, shotsFor(a, kinds.indices.associate { kinds[it] to (framed(lay, it) ?: shots[it]) }), Shot(Offset(w * 0.5f, h * 0.5f), 1f), dim = 0.06f) {
         world()
         beats.forEachIndexed { i, draw ->
             val f = fqIn(a, kinds[i], kinds.getOrNull(i + 1))

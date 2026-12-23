@@ -45,7 +45,7 @@ private fun DrawScope.home102(a: ArtCtx, ground: Float, night: Boolean) {
     }
 }
 
-private fun DrawScope.veil102(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.55f * alpha)
+private fun DrawScope.veil102(alpha: Float) = drawRect(Color(0xFF14102A), alpha = VEIL * alpha)
 
 /** Years as a row of beads with the last one lit: [n] beads, [lit] 0..1. */
 internal fun DrawScope.years102(c: Offset, n: Int, lit: Float, alpha: Float) {

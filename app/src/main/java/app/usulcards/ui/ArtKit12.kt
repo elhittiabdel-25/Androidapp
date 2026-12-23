@@ -2,6 +2,7 @@ package app.usulcards.ui
 
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -195,8 +196,13 @@ internal fun DrawScope.mosque12(foot: Offset, s: Float, body: Color, dome: Color
 internal fun DrawScope.crescent12(c: Offset, r: Float, color: Color, sky: Color, alpha: Float) {
     if (alpha <= 0.01f) return
     softGlow(c, r * 2.6f, color, 0.3f * alpha)
-    drawCircle(color, r, c, alpha = alpha)
-    drawCircle(sky, r * 0.86f, c + Offset(r * 0.42f, -r * 0.18f), alpha = alpha)
+    // the crescent itself (outer disc less an inner one), so any sky shows through it; [sky] is no longer drawn
+    val inner = c + Offset(r * 0.42f, -r * 0.18f)
+    drawPath(Path().apply {
+        arcTo(Rect(c, r), 35.9f, 241.8f, true)
+        arcTo(Rect(inner, r * 0.86f), 250.6f, -187.6f, false)
+        close()
+    }, color, alpha = alpha)
 }
 
 /** A full moon with a soft halo. */

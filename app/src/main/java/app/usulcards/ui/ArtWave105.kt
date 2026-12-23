@@ -25,7 +25,7 @@ private val Fig105 = Color(0xFFD8D0C4)
 private val Good105 = Color(0xFFC8E8D0)
 private val Bad105 = Color(0xFFB8786A)
 
-private fun DrawScope.veil105(alpha: Float, k: Float = 0.55f) = drawRect(Color(0xFF14102A), alpha = k * alpha)
+private fun DrawScope.veil105(alpha: Float, k: Float = 0.55f) = drawRect(Color(0xFF14102A), alpha = (k - 0.33f).coerceAtLeast(0f) * alpha)
 
 private fun DrawScope.town105(a: ArtCtx, ground: Float) {
     val w = size.width

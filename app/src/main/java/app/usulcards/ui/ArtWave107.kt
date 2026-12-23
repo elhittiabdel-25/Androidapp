@@ -27,10 +27,7 @@ private val Henna107 = Color(0xFFB4532A)
 private val Leather107 = Color(0xFF8A5A34)
 private val Cloth107 = Color(0xFFE2D6BC)
 
-private fun DrawScope.night107(a: ArtCtx, ground: Float) {
-    nightSky(a.t, S97.Night, S97.NightLow, ground, 0.7f)
-    dunes97(ground, Color(0xFF4A3A2A), Color(0xFF3A2E24))
-}
+private fun DrawScope.night107(a: ArtCtx, ground: Float) = world(a, ground)
 
 private fun DrawScope.day107(a: ArtCtx, ground: Float) {
     val w = size.width
@@ -39,7 +36,7 @@ private fun DrawScope.day107(a: ArtCtx, ground: Float) {
     palm12(Offset(w * 0.93f, ground), size.height * 0.2f, Color(0xFF6A4A30), Qn.Leaf, 0.7f, a.t)
 }
 
-private fun DrawScope.veil107(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.6f * alpha)
+private fun DrawScope.veil107(alpha: Float) = drawRect(Color(0xFF14102A), alpha = VEIL * alpha)
 
 private fun DrawScope.cross107(c: Offset, r: Float, alpha: Float) {
     if (alpha <= 0.01f) return

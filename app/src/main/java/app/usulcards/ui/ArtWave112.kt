@@ -28,7 +28,7 @@ private fun DrawScope.study112(a: ArtCtx) {
     }
 }
 
-private fun DrawScope.veil112(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.65f * alpha)
+private fun DrawScope.veil112(alpha: Float) = drawRect(Color(0xFF14102A), alpha = VEIL * alpha)
 
 private fun DrawScope.book112(c: Offset, s: Float, color: Color, alpha: Float) {
     if (alpha <= 0.01f) return

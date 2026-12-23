@@ -24,7 +24,7 @@ private fun DrawScope.desk114(a: ArtCtx) {
     for (k in 0 until 14) drawRect(Spine114[k % 6], Offset(size.width * (0.03f + 0.07f * k), size.height * (0.1f + 0.02f * (k % 3))), Size(size.width * 0.05f, size.height * (0.14f - 0.02f * (k % 3))), alpha = 0.25f)
 }
 
-private fun DrawScope.veil114(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.6f * alpha)
+private fun DrawScope.veil114(alpha: Float) = drawRect(Color(0xFF14102A), alpha = VEIL * alpha)
 
 private fun DrawScope.row114(a: ArtCtx, kind: String, n: Int, y: Float, p: Float, f: Float, from: Float = 0.1f, step: Float = 0.14f,
                              back: Color = Color(0xB3101426), ink: Color = ArtInk.Ivory, first: Int = 0) {

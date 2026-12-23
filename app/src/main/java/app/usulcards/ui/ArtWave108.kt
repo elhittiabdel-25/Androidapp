@@ -20,10 +20,7 @@ private val Ink108 = Color(0xFF14102A)
 private val Bad108 = Color(0xCC401A20)
 private val Good108 = Color(0xCC1A3020)
 
-private fun DrawScope.night108(a: ArtCtx, ground: Float) {
-    nightSky(a.t, S97.Night, S97.NightLow, ground, 0.7f)
-    dunes97(ground, Color(0xFF4A3A2A), Color(0xFF3A2E24))
-}
+private fun DrawScope.night108(a: ArtCtx, ground: Float) = world(a, ground)
 
 private fun DrawScope.day108(a: ArtCtx, ground: Float) {
     val w = size.width
@@ -31,7 +28,7 @@ private fun DrawScope.day108(a: ArtCtx, ground: Float) {
     for (k in 0 until 3) house12(Offset(w * (0.12f + 0.38f * k), ground), w * 0.12f, Color(0xFFE2CCA0), Color(0xFF8A6A40), 0.55f)
 }
 
-private fun DrawScope.veil108(alpha: Float) = drawRect(Ink108, alpha = 0.6f * alpha)
+private fun DrawScope.veil108(alpha: Float) = drawRect(Ink108, alpha = VEIL * alpha)
 
 private fun DrawScope.no108(c: Offset, r: Float, alpha: Float) {
     if (alpha <= 0.01f) return

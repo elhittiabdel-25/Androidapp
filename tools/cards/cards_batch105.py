@@ -5,7 +5,7 @@
 
 RU = "6401"
 T = "العقيدة"
-P = "الرد على شبهات الملحدين"
+P = "رسول الأميين"
 
 NEW105 = [
  dict(id="ru-thaqafa", type="مفهوم", topic=T, path=P, order=131,

@@ -19,12 +19,9 @@ import kotlin.math.sin
 private val Fig130 = Color(0xFFEDE4D0)
 private val Dim130 = Color(0xFF8A8296)
 
-private fun DrawScope.night130(a: ArtCtx) {
-    nightSky(a.t, Qn.Night, Qn.NightLow, size.height * 0.8f, 0.7f)
-    dunes97(size.height * 0.8f, Color(0xFF4A3A2A), Color(0xFF3A2E24))
-}
+private fun DrawScope.night130(a: ArtCtx) = world(a, size.height * 0.8f)
 
-private fun DrawScope.veil130(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.55f * alpha)
+private fun DrawScope.veil130(alpha: Float) = drawRect(Color(0xFF14102A), alpha = VEIL * alpha)
 
 private fun DrawScope.row130(a: ArtCtx, kind: String, n: Int, y: Float, p: Float, f: Float, from: Float = 0.1f, step: Float = 0.15f,
                              first: Int = 0, ink: Color = ArtInk.Ivory) {

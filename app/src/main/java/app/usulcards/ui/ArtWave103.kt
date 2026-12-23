@@ -22,7 +22,7 @@ private val Warm103 = Color(0xFFE2CCA0)
 private val Trim103 = Color(0xFF8A6A40)
 private val Kid103 = Color(0xFFE8D8B8)
 
-private fun DrawScope.veil103(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.55f * alpha)
+private fun DrawScope.veil103(alpha: Float) = drawRect(Color(0xFF14102A), alpha = VEIL * alpha)
 
 private fun DrawScope.street103(a: ArtCtx, ground: Float) {
     val w = size.width

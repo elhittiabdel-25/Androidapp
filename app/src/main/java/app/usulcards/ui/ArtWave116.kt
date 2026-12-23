@@ -29,12 +29,9 @@ private fun DrawScope.day116(a: ArtCtx): Float {
     return g
 }
 
-private fun DrawScope.night116(a: ArtCtx) {
-    nightSky(a.t, Qn.Night, Qn.NightLow, size.height * 0.8f, 0.7f)
-    dunes97(size.height * 0.8f, Color(0xFF4A3A2A), Color(0xFF3A2E24))
-}
+private fun DrawScope.night116(a: ArtCtx) = world(a, size.height * 0.8f)
 
-private fun DrawScope.veil116(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.55f * alpha)
+private fun DrawScope.veil116(alpha: Float) = drawRect(Color(0xFF14102A), alpha = VEIL * alpha)
 
 /** Tags in a row, read right to left (first part on the right). */
 private fun DrawScope.row116(a: ArtCtx, kind: String, n: Int, y: Float, p: Float, f: Float, from: Float = 0.1f, step: Float = 0.15f) {

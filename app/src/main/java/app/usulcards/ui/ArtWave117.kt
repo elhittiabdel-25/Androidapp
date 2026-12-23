@@ -21,12 +21,9 @@ private val Dim117 = Color(0xFF8A8296)
 private val Foe117 = Color(0xFF3A3040)
 private val Stone117 = Color(0xFFB8A27A)
 
-private fun DrawScope.night117(a: ArtCtx) {
-    nightSky(a.t, Qn.Night, Qn.NightLow, size.height * 0.8f, 0.7f)
-    dunes97(size.height * 0.8f, Color(0xFF4A3A2A), Color(0xFF3A2E24))
-}
+private fun DrawScope.night117(a: ArtCtx) = world(a, size.height * 0.8f)
 
-private fun DrawScope.veil117(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.55f * alpha)
+private fun DrawScope.veil117(alpha: Float) = drawRect(Color(0xFF14102A), alpha = VEIL * alpha)
 
 /** Tags in a row, read right to left (first part on the right). */
 private fun DrawScope.row117(a: ArtCtx, kind: String, n: Int, y: Float, p: Float, f: Float, from: Float = 0.1f, step: Float = 0.15f,

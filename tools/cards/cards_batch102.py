@@ -4,7 +4,7 @@
 
 RU = "6401"
 T = "العقيدة"
-P = "الرد على شبهات الملحدين"
+P = "رسول الأميين"
 
 NEW102 = [
  dict(id="ru-awwaliyyat", type="مفهوم", topic=T, path=P, order=111,

@@ -17,12 +17,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 private val Good115 = Color(0xCC1A3020)
 private val Bad115 = Color(0xCC401A20)
 
-private fun DrawScope.night115(a: ArtCtx) {
-    nightSky(a.t, Qn.Night, Qn.NightLow, size.height * 0.84f, 0.7f)
-    dunes97(size.height * 0.84f, Color(0xFF4A3A2A), Color(0xFF3A2E24))
-}
+private fun DrawScope.night115(a: ArtCtx) = world(a, size.height * 0.84f)
 
-private fun DrawScope.veil115(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.6f * alpha)
+private fun DrawScope.veil115(alpha: Float) = drawRect(Color(0xFF14102A), alpha = VEIL * alpha)
 
 private fun DrawScope.row115(a: ArtCtx, kind: String, n: Int, y: Float, p: Float, f: Float, from: Float = 0.1f, step: Float = 0.15f,
                              back: Color = Color(0xB3101426), ink: Color = ArtInk.Ivory, first: Int = 0) {

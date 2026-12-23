@@ -23,7 +23,7 @@ private fun DrawScope.room113(a: ArtCtx) {
     drawRect(Color(0xFF2A1E16), Offset(0f, size.height * 0.8f), Size(size.width, size.height * 0.2f))
 }
 
-private fun DrawScope.veil113(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.6f * alpha)
+private fun DrawScope.veil113(alpha: Float) = drawRect(Color(0xFF14102A), alpha = VEIL * alpha)
 
 private fun DrawScope.mushaf113(c: Offset, s: Float, alpha: Float) {
     if (alpha <= 0.01f) return

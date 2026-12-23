@@ -19,12 +19,9 @@ import kotlin.math.sin
 private val Bad109 = Color(0xCC401A20)
 private val Good109 = Color(0xCC1A3020)
 
-private fun DrawScope.night109(a: ArtCtx, ground: Float) {
-    nightSky(a.t, S97.Night, S97.NightLow, ground, 0.8f)
-    dunes97(ground, Color(0xFF4A3A2A), Color(0xFF3A2E24))
-}
+private fun DrawScope.night109(a: ArtCtx, ground: Float) = world(a, ground)
 
-private fun DrawScope.veil109(alpha: Float) = drawRect(Color(0xFF14102A), alpha = 0.6f * alpha)
+private fun DrawScope.veil109(alpha: Float) = drawRect(Color(0xFF14102A), alpha = VEIL * alpha)
 
 private fun DrawScope.no109(c: Offset, r: Float, alpha: Float) {
     if (alpha <= 0.01f) return

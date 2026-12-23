@@ -3,7 +3,7 @@
 
 AY = "8199"
 T = "العقيدة"
-P = "الرد على شبهات الملحدين"
+P = "عيادة الملحدين"
 
 NEW93 = [
  dict(id="ay-insaniyya", type="مفهوم", topic=T, path=P, order=48,
