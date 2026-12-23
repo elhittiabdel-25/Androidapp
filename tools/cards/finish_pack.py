@@ -1378,6 +1378,25 @@ HARAKAT = re.compile(r"[\u064b-\u0652\u0670\u0640]")
 LETTER = re.compile(r"[\u0621-\u064a\u0671]")
 
 
+def add_tracks(pack, err):
+    """How each scene follows the voice (tracks.json, written by tracks.py): the part of the clip a beat is told over,
+    its length in ms, and the points that bring each word of the picture up as it is said."""
+    path = os.path.join(HERE, "tracks.json")
+    if os.environ.get("NO_TRACKS") or not os.path.exists(path):
+        return
+    tracks = json.load(open(path, encoding="utf-8"))
+    for c in pack["cards"]:
+        s = c.get("scene") or {}
+        if s.get("type") != "art":
+            continue
+        t = tracks.get(c["id"])
+        if t is None or len(t) != len(s["items"]):
+            err(c["id"], "its scene has no track, or an old one: run tools/cards/tracks.py")
+            continue
+        for it, (frac, to, ms, pts) in zip(s["items"], t):
+            it["frac"], it["to"], it["ms"], it["track"] = frac, to, ms, [x for p in pts for x in p]
+
+
 def add_glosses(pack, cards):
     """Hard words of each card (tools/cards/gloss.py): each must appear in the card's face or deeper text as a whole
     word (one prefix letter و ف ب ل ك allowed), have full tashkeel, and its explanation must be one short sentence."""
@@ -1540,6 +1559,7 @@ def build(path):
     for b in shelf:
         if b["book"] not in pack["books"]:
             err("shelf", f"book {b['id']}: source {b['book']} is not in the pack's books")
+    add_tracks(pack, err)
     add_glosses(pack, cards)
     pack["categories"] = CATEGORIES
     pack["shelf"] = shelf

@@ -2,9 +2,6 @@ package app.usulcards.ui
 
 import android.content.Context
 import android.provider.Settings
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -14,9 +11,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
-import androidx.compose.runtime.key
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -77,9 +76,13 @@ internal object ArtInk {
 
 // ───────────── live scene and pure frame ─────────────
 
-/** Live: each beat plays when its item is shown (when the voice reaches it); wind, water and light keep moving. */
+/**
+ * Live. While the voice reads, [said] gives how much of each beat's sentence has been heard, and the beat stands exactly
+ * there: its words come up as they are spoken, at any speed. With no voice ([said] null) a beat plays by itself once
+ * its item is shown. Wind, water and light keep moving either way.
+ */
 @Composable
-internal fun ArtScene(scene: Scene, shown: Int, showDiacritics: Boolean) {
+internal fun ArtScene(scene: Scene, shown: Int, showDiacritics: Boolean, said: ((Int) -> Float)? = null) {
     val film = LocalFilm.current
     if (film != null) {
         ArtFrame(scene, { film.beats }, { film.t }, shown, showDiacritics)
@@ -87,21 +90,40 @@ internal fun ArtScene(scene: Scene, shown: Int, showDiacritics: Boolean) {
     }
     val context = LocalContext.current
     val still = remember { animationsOff(context) }
-    val anims = remember(scene) { List(scene.items.size) { Animatable(0f) } }
-    scene.items.forEachIndexed { i, item ->
-        val on = i < shown
-        key(i) {
-            LaunchedEffect(scene, on) {
-                when {
-                    !on -> anims[i].snapTo(0f)
-                    still -> anims[i].snapTo(1f)
-                    else -> anims[i].animateTo(1f, tween(beatMillis(item.kind), easing = LinearEasing))
+    val n = scene.items.size
+    val beats = remember(scene) { List(n) { mutableFloatStateOf(0f) } }
+    val upTo by rememberUpdatedState(shown)
+    val voice by rememberUpdatedState(said)
+    LaunchedEffect(scene, still) {
+        if (still) {
+            snapshotFlow { upTo }.collect { s -> beats.forEachIndexed { i, b -> b.floatValue = if (i < s) 1f else 0f } }
+        } else {
+            var last = withFrameNanos { it }
+            while (true) withFrameNanos { now ->
+                val dt = ((now - last) / 1_000_000_000f).coerceIn(0f, 0.1f)
+                last = now
+                val heard = voice
+                for (i in 0 until n) {
+                    val b = beats[i]
+                    val was = b.floatValue
+                    val next = when {
+                        i >= upTo -> 0f
+                        was >= 1f -> 1f
+                        // with the voice: glide to where it is, over about a tenth of a second
+                        heard != null -> {
+                            val goal = scene.items[i].progressAt(heard(i))
+                            if (goal - was < 0.002f) max(was, goal) else was + (goal - was) * min(1f, dt * 14f)
+                        }
+                        // alone: the last beat shown plays out at its own pace, those before it finish quickly
+                        else -> min(1f, was + dt * 1000f / (if (i == upTo - 1) beatMillis(scene.items[i].kind) else 350))
+                    }
+                    if (next != was) b.floatValue = next
                 }
             }
         }
     }
     val clock = rememberArtClock(still)
-    ArtFrame(scene, { anims.map { it.value } }, { clock.value }, shown, showDiacritics)
+    ArtFrame(scene, { beats.map { it.floatValue } }, { clock.value }, shown, showDiacritics)
 }
 
 /** One frame: [beats] gives each item's progress (0 to 1), [time] the seconds of ambient motion. */
@@ -2353,9 +2375,15 @@ internal fun DrawScope.tagAt(tl: TextLayoutResult?, c: Offset, alpha: Float, bac
     val a = alpha.coerceIn(0f, 1f)
     // tags rise into place as they appear
     val y = (c.y - h / 2).coerceIn(v[1] + m, max(v[1] + m, v[3] - h - m)) + (1f - easeOut(a)) * 6f * density
+    val rim = if (ink == Color.Unspecified) ArtInk.Ivory else ink
+    // while its word is being said, a light around it draws the eye there; it fades once the tag has settled
+    val lit = if (Cinema.telling) bump(a) else 0f
+    if (lit > 0.02f) for (k in 1..3) {
+        val g = 2.4f * density * k
+        drawRoundRect(rim, topLeft = Offset(x - g, y - g), size = Size(w + 2 * g, h + 2 * g), cornerRadius = CornerRadius(h / 2 + g, h / 2 + g), alpha = 0.16f * lit)
+    }
     drawRoundRect(back, topLeft = Offset(x, y), size = Size(w, h), cornerRadius = CornerRadius(h / 2, h / 2), alpha = a)
     // a fine rim in the tag's own colour, like glass catching the light
-    val rim = if (ink == Color.Unspecified) ArtInk.Ivory else ink
     drawRoundRect(rim, topLeft = Offset(x, y), size = Size(w, h), cornerRadius = CornerRadius(h / 2, h / 2), alpha = a * 0.22f, style = Stroke(0.8f * density))
     drawText(tl, color = ink, topLeft = Offset(x + padX, y + padY), alpha = a)
 }

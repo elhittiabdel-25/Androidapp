@@ -31,8 +31,10 @@ internal fun DrawScope.film98(
         world()
         beats.forEachIndexed { i, draw ->
             val f = fqIn(a, kinds[i], kinds.getOrNull(i + 1))
+            Cinema.telling = i == kinds.size - 1 || a.b(kinds[i + 1]) <= 0f
             if (f > 0f) draw(a.b(kinds[i]), f)
         }
+        Cinema.telling = false
     }
 }
 

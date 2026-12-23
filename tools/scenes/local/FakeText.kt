@@ -20,7 +20,7 @@ class TextLayoutResult(val text: String, val layout: TextLayout?, val color: Col
 
 fun DrawScope.drawText(textLayoutResult: TextLayoutResult, color: Color = Color.Unspecified, topLeft: Offset = Offset.Zero, alpha: Float = 1f) {
     val g = (this as Awt).g
-    if (androidx.compose.ui.graphics.drawscope.probe != null) { mark(java.awt.geom.Rectangle2D.Float(topLeft.x, topLeft.y, textLayoutResult.size.width.toFloat(), textLayoutResult.size.height.toFloat()), alpha, false); return }
+    if (androidx.compose.ui.graphics.drawscope.probe != null) { mark(java.awt.geom.Rectangle2D.Float(topLeft.x, topLeft.y, textLayoutResult.size.width.toFloat(), textLayoutResult.size.height.toFloat()), alpha, false, kind = 't', text = textLayoutResult.text); return }
     val c = if (color.alpha < 0f) textLayoutResult.color else color
     g.paint = c.awt(if (alpha.isNaN()) 1f else alpha)
     textLayoutResult.layout?.draw(g, topLeft.x, topLeft.y + textLayoutResult.baseline)

@@ -54,6 +54,8 @@ internal object Cinema {
     var prophetName: TextLayoutResult? = null
     /** The frame being drawn is a daylight scene: his ﷺ light gets a deeper halo so it shows against the light. */
     var dayFrame = false
+    /** The beat being drawn is the one being told: a tag coming up lights as its word is said (not as it leaves). */
+    var telling = false
     private var grainBitmap: ImageBitmap? = null
 
     /** A small tile of film grain, made once from a fixed seed so every run looks the same. */

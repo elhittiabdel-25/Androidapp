@@ -155,8 +155,20 @@ fun SceneHost(card: Card, scene: Scene, player: PlaybackView, showDiacritics: Bo
             delay(450)
             while (shown < n) {
                 shown += 1
-                delay(if (scene.type == "art") 1800 else 1200)
+                // each picture plays out and rests a moment before the next one takes its place
+                delay(if (scene.type == "art") (beatMillis(scene.items[shown - 1].kind) * 0.8f).toLong().coerceIn(1600, 4400) + 700 else 1200)
             }
+        }
+    }
+
+    // how much of beat i's sentence the voice has said
+    val said: ((Int) -> Float)? = if (!following) null else { i ->
+        val cur = keyIndex(keys, player.currentKey)
+        val it = scene.items[i]
+        when {
+            atIdx[i] < cur -> 1f
+            atIdx[i] > cur -> 0f
+            else -> ((player.positionFraction() - it.frac) / (it.to - it.frac).coerceAtLeast(0.001f)).coerceIn(0f, 1f)
         }
     }
 
@@ -185,7 +197,7 @@ fun SceneHost(card: Card, scene: Scene, player: PlaybackView, showDiacritics: Bo
                 .semantics { contentDescription = summary },
         ) {
             when (scene.type) {
-                "art" -> ArtScene(scene, shown, showDiacritics)
+                "art" -> ArtScene(scene, shown, showDiacritics, said)
                 "sides" -> SidesScene(scene, shown, txt)
                 "chain" -> ChainScene(scene, shown, txt)
                 "timeline" -> TimelineScene(scene, shown, txt)

@@ -28,6 +28,10 @@ Read this instead of exploring. Keep replies short; the owner is a visual learne
   instead of the 42-minute previews workflow.
 - Settings (ui/ArtWorlds.kt): the 580 cards of waves 102-182 stand in nine shared settings (`nightNNN` = `world`), with
   the camera framed per beat by ui/ArtFrames.kt, written by `tools/scenes/worlds.py` (run after adding such cards).
+- Animations follow the voice (2026-12-23): each beat has a `track` in cards.json (word said → progress of the beat);
+  `ArtScene` reads the audio position, so any speed works. After new clips or scenes: tools/cards/pauses.py (clips),
+  local/build.sh, tools/cards/tracks.py, finish_pack.py (fails if a track is missing). `beatMillis` is only the pace with
+  no voice. Video with voice: `python3 tools/scenes/local/film.py out.mp4 id [--old] [--speed 1.5]`.
 - Search: ui/Search.kt + data/SearchIndex.kt (offline). Survey: ui/Survey.kt.
 - Reminder: reminder/Reminders.kt + ui/ReminderCard.kt. Summary overlay: ui/Scenes.kt (SceneRecap). Seasons: ui/Seasons.kt.
 - Scene review backlog, worst first: tools/cards/REVIEW-2026-11.md (groups 24-29 not yet reviewed).

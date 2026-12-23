@@ -59,17 +59,17 @@ interface DrawScope {
 }
 
 /** What was drawn, for the framing table (Frames.kt): device bounds and strength of each call. */
-class Mark(val x0: Double, val y0: Double, val x1: Double, val y1: Double, val alpha: Float)
+class Mark(val x0: Double, val y0: Double, val x1: Double, val y1: Double, val alpha: Float, val kind: Char = 's', val text: String = "")
 var probe: ArrayList<Mark>? = null
 var probeTx: java.awt.geom.AffineTransform? = null
-fun Awt.mark(r: java.awt.geom.Rectangle2D, alpha: Float, soft: Boolean, grow: Double = 0.0) {
+fun Awt.mark(r: java.awt.geom.Rectangle2D, alpha: Float, soft: Boolean, grow: Double = 0.0, kind: Char = 's', text: String = "") {
     val l = probe ?: return
     if (l.isEmpty()) probeTx = java.awt.geom.AffineTransform(g.transform)
     // a glow counts as its bright core only
     val k = if (soft) 0.28 else 0.0
     val b = java.awt.geom.Rectangle2D.Double(r.x + r.width * k - grow, r.y + r.height * k - grow, r.width * (1 - 2 * k) + 2 * grow, r.height * (1 - 2 * k) + 2 * grow)
     val d = g.transform.createTransformedShape(b).bounds2D
-    l += Mark(d.minX, d.minY, d.maxX, d.maxY, alpha)
+    l += Mark(d.minX, d.minY, d.maxX, d.maxY, alpha, kind, text)
 }
 
 class Awt(var g: Graphics2D, override val size: Size, override val density: Float) : DrawScope, DrawTransform {
@@ -81,7 +81,7 @@ class Awt(var g: Graphics2D, override val size: Size, override val density: Floa
     override fun clipRect(left: Float, top: Float, right: Float, bottom: Float) = g.clip(Rectangle2D.Float(left, top, right - left, bottom - top))
 
     private fun paint(s: Shape, p: Paint?, st: DrawStyle) {
-        if (probe != null) { mark(s.bounds2D, if (p is java.awt.Color) p.alpha / 255f else if (p == null) 0f else 0.3f, p is java.awt.RadialGradientPaint, if (st is Stroke) st.width / 2.0 else 0.0); return }
+        if (probe != null) { mark(s.bounds2D, if (p is java.awt.Color) p.alpha / 255f else if (p == null) 0f else 0.3f, p is java.awt.RadialGradientPaint, if (st is Stroke) st.width / 2.0 else 0.0, if (s is RoundRectangle2D) 'r' else if (p is java.awt.RadialGradientPaint) 'g' else 's'); return }
         if (p == null) return
         g.paint = p
         when (st) {

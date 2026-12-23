@@ -54,7 +54,25 @@ data class SceneItem(
     val side: Int,      // sides: 0 = first column, 1 = second; chain: forks
     val value: Float,   // timeline: years
     val kind: String,   // tone override or role inside a custom scene
-)
+    val to: Float = 1f,                        // the clip's share where this beat's sentence ends
+    val ms: Int = 0,                           // how long it is said for, at the voice's own pace
+    val track: List<Float> = emptyList(),      // share said, progress of the beat, share said, progress… (tracks.py)
+) {
+    /** The beat's progress once [said] (0 to 1) of its sentence has been heard: its words come up as they are said. */
+    fun progressAt(said: Float): Float {
+        if (track.size < 2) return said.coerceIn(0f, 1f)
+        var u0 = 0f
+        var p0 = 0f
+        for (i in 0 until track.size - 1 step 2) {
+            val u1 = track[i]
+            val p1 = track[i + 1]
+            if (said < u1) return p0 + (p1 - p0) * ((said - u0) / (u1 - u0).coerceAtLeast(1e-4f)).coerceIn(0f, 1f)
+            u0 = u1
+            p0 = p1
+        }
+        return p0
+    }
+}
 
 /** A group of learning paths (modules) shown together; [glyph] picks its emblem. */
 data class Category(val id: String, val title: String, val about: String, val glyph: String, val paths: List<String>)
@@ -274,6 +292,9 @@ class ContentRepo(
                     side = it.optInt("side", -1),
                     value = it.optDouble("value", 0.0).toFloat(),
                     kind = it.optString("kind", ""),
+                    to = it.optDouble("to", 1.0).toFloat(),
+                    ms = it.optInt("ms", 0),
+                    track = it.optJSONArray("track")?.let { t -> List(t.length()) { k -> t.getDouble(k).toFloat() } } ?: emptyList(),
                 )
             },
             note = s.optString("note", ""),

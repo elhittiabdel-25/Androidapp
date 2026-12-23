@@ -20,7 +20,6 @@ import app.usulcards.ui.FilmFrame
 import app.usulcards.ui.LightPalette
 import app.usulcards.ui.LocalFilm
 import app.usulcards.ui.LocalPalette
-import app.usulcards.ui.beatMillis
 import com.android.ide.common.rendering.api.SessionParams
 import com.android.resources.Density
 import java.io.File
@@ -69,7 +68,11 @@ class CardFilmTest {
                 voice.currentKey = clip?.key
                 voice.pos = if (clip != null) (t - clip.start) / clip.dur else 0f
                 voice.isPlaying = t >= first && t < last
-                val beats = items.mapIndexed { i, it -> ((t - starts[i]) * 1000f / beatMillis(it.kind)).coerceIn(0f, 1f) }
+                // as in the app: each beat stands where the voice is in its sentence
+                val beats = items.mapIndexed { i, item ->
+                    val c = film.clips.firstOrNull { it.key == item.at }
+                    if (c == null || t < starts[i]) 0f else item.progressAt((((t - c.start) / c.dur - item.frac) / (item.to - item.frac).coerceAtLeast(0.001f)).coerceIn(0f, 1f))
+                }
                 val frame = FilmFrame(t + 2f, beats, starts.count { it <= t })
                 paparazzi.snapshot(name = "film__${film.id}__f%04d".format(f)) {
                     CompositionLocalProvider(
