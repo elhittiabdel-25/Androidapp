@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
  * birds of the hadith are only green lights, never birds; the Throne is not drawn.
  */
 
-internal val Dim145 = Color(0xFF8A8296)
+internal val Dim145 = Color(0xFFB4ACC2)
 
 internal fun DrawScope.crowd145(cx: Float, foot: Float, n: Int, tall: Float, alpha: Float, lean: Float = 0f, gap: Float = 0.07f) {
     if (alpha <= 0.01f) return

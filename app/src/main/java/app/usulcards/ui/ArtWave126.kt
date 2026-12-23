@@ -15,7 +15,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
  */
 
 private val Fig126 = Color(0xFFEDE4D0)
-private val Dim126 = Color(0xFF8A8296)
+private val Dim126 = Color(0xFFB4ACC2)
 private val Mom126 = Color(0xFFD8C2E0)
 
 private fun DrawScope.night126(a: ArtCtx) = world(a, size.height * 0.8f)

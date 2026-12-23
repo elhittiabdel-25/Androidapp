@@ -17,7 +17,7 @@ import kotlin.math.sin
  */
 
 private val Fig117 = Color(0xFFEDE4D0)
-private val Dim117 = Color(0xFF8A8296)
+private val Dim117 = Color(0xFFB4ACC2)
 private val Foe117 = Color(0xFF3A3040)
 private val Stone117 = Color(0xFFB8A27A)
 

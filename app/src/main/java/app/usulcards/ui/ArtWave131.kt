@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
  */
 
 internal val Fig131 = Color(0xFFEDE4D0)
-internal val Dim131 = Color(0xFF8A8296)
+internal val Dim131 = Color(0xFFB4ACC2)
 internal val Sack131 = Color(0xFFC9A46A)
 
 internal fun DrawScope.night131(a: ArtCtx) = world(a, size.height * 0.8f)

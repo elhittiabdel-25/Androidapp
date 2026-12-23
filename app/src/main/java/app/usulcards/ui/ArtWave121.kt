@@ -18,7 +18,7 @@ import kotlin.math.sin
  */
 
 private val Fig121 = Color(0xFFEDE4D0)
-private val Dim121 = Color(0xFF8A8296)
+private val Dim121 = Color(0xFFB4ACC2)
 private val Wall121 = Color(0xFFE2CCA0)
 private val Trim121 = Color(0xFF8A6A40)
 private val Grain121 = Color(0xFFD8B46A)

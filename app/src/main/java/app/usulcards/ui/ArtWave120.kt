@@ -17,7 +17,7 @@ import kotlin.math.sin
  */
 
 private val Fig120 = Color(0xFFEDE4D0)
-private val Dim120 = Color(0xFF8A8296)
+private val Dim120 = Color(0xFFB4ACC2)
 private val Water120 = Color(0xFF6FB4E0)
 private val Soil120 = Color(0xFF8A6A40)
 

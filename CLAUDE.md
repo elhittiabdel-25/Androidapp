@@ -23,6 +23,12 @@ Read this instead of exploring. Keep replies short; the owner is a visual learne
   Per wave: write ArtWaveNN.kt + wNN.py (see tools/scenes/example_wave.py) → kindclash.py → kc/check.sh (local
   type-check, ~15 s) → add_scenes.py → wireall.py → wire2.py → finish_pack.py. Scripts in tools/scenes/ (their
   hard-coded scratch paths need adjusting per session).
+- Local pictures of scenes, no Android and no CI (2026-12-23): `tools/scenes/local/build.sh` (all scenes, ~70 s, once a
+  session; then again after edits), `python3 tools/scenes/local/render.py [--split 2] out.jpg id...` (~2 s). Use this
+  instead of the 42-minute previews workflow.
+- Settings (ui/ArtWorlds.kt): the 580 cards of waves 102-182 stand in nine shared settings (`nightNNN` = `world`), with
+  the camera framed per beat by ui/ArtFrames.kt, written by `tools/scenes/worlds.py` (run after adding such cards).
+- Search: ui/Search.kt + data/SearchIndex.kt (offline). Survey: ui/Survey.kt.
 - Reminder: reminder/Reminders.kt + ui/ReminderCard.kt. Summary overlay: ui/Scenes.kt (SceneRecap). Seasons: ui/Seasons.kt.
 - Scene review backlog, worst first: tools/cards/REVIEW-2026-11.md (groups 24-29 not yet reviewed).
 

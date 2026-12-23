@@ -19,7 +19,7 @@ import kotlin.math.sin
  */
 
 private val Fig122 = Color(0xFFEDE4D0)
-private val Dim122 = Color(0xFF8A8296)
+private val Dim122 = Color(0xFFB4ACC2)
 private val Mom122 = Color(0xFFD8C2E0)
 
 private fun DrawScope.night122(a: ArtCtx) = world(a, size.height * 0.8f)

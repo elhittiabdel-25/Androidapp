@@ -9,6 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..
 O = os.environ.get("SCENE_OUT", "/tmp/scenes"); ZMAX = 1.6
 ROOMS = {3, 4, 8}
 OUTDOOR = re.compile(r"palm|tree|house|camel|tent|car131|sun12|moon|crescent|mosque|hill|mount|road|rain|cloud|horse|sheep|kaaba|\"home\"|\"kaaba\"|\"mosque\"|\"tree\"|\"sun\"|\"moon\"|\"camel\"|\"star\"|grave|field|stall|market|ship|boat|wall1|lightShafts|smoke|flame|battle", re.I)
+# the same, from the words of the card's beats
+OUTWORDS = re.compile("شمس|جنة|سماء|مطر|بحر|جبل|سفر|صحر|طريق|نخل|قبر|غزو|معرك|قمر|سحاب|نهر|هاجر|هجر|سيف|راية|خشفة|حديد")
 src = {}
 for f in glob.glob(f"{UI}/ArtWave*.kt"):
     s = open(f, encoding="utf-8").read()
@@ -25,7 +27,9 @@ world, count, last = {}, collections.Counter(), []
 for c in order:
     lay = c["scene"].get("layout")
     if not uses(lay): last = last[-1:]; continue
-    ok = [w for w in range(9) if w not in last[-3:] and not (w in ROOMS and OUTDOOR.search(src[lay]))]
+    said = re.sub("[\u064b-\u0652\u0670]", "", " ".join(x.get("label", "") + " " + x.get("sub", "") for x in c["scene"]["items"]))
+    out = OUTDOOR.search(src[lay]) or OUTWORDS.search(said)
+    ok = [w for w in range(9) if w not in last[-3:] and not (w in ROOMS and out)]
     world[lay] = min(ok, key=lambda w: (count[w], (sum(map(ord, lay)) + w) % 9))
     count[world[lay]] += 1; last = (last + [world[lay]])[-3:]
 print(len(mine), "cards; settings", dict(sorted(count.items())))

@@ -339,7 +339,7 @@ private fun DrawScope.dakhama210(a: ArtCtx) {
         tagAt(a.tag("forgeiron"), Offset(w * 0.47f, h * 0.36f), f * seg(fi, 0.3f, 0.45f), back = Back210, ink = ArtInk.BrassLight)
         // a drop of his blood, with the iron in it
         val dr = easeOut(seg(fi, 0.7f, 0.9f)) * f
-        val d = Offset(w * 0.40f, h * 0.70f)
+        val d = Offset(w * 0.40f, h * 0.76f)
         drawLine(Color(0xFFE88A8A), chest, d + Offset(w * 0.08f, -h * 0.03f), 1.6f * dp, StrokeCap.Round, alpha = 0.6f * dr)
         fqDrop(d, w * 0.105f, Color(0xFFC03040), dr)
         for (k in 0 until 5) drawCircle(Color(0xFFF0EAF4), w * 0.010f, d + Offset(w * 0.036f * cos(k * 1.257f + t * 0.4f), h * 0.02f + w * 0.036f * sin(k * 1.257f + t * 0.4f)), alpha = dr)

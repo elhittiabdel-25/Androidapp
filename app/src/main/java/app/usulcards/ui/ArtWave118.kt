@@ -19,7 +19,7 @@ import kotlin.math.sin
  */
 
 private val Fig118 = Color(0xFFEDE4D0)
-private val Dim118 = Color(0xFF8A8296)
+private val Dim118 = Color(0xFFB4ACC2)
 private val Iron118 = Color(0xFF6E7480)
 private val Rust118 = Color(0xFF8A4A2A)
 
