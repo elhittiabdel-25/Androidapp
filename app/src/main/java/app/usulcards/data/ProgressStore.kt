@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.time.LocalDate
+import kotlin.random.Random
 
 /** The voice speeds offered in «خيارات القراءة والاستماع». */
 val SPEEDS = listOf(1f, 1.25f, 1.5f)
@@ -70,6 +71,24 @@ class ProgressStore(ctx: Context) {
     private var due: Map<String, Due> = Review.parse(prefs.getString("due", null))
     /** The round under way, or the last one finished. */
     var round by mutableStateOf(RoundState.parse(prefs.getString("round", null)))
+        private set
+
+    /** The sections shown as a map of cities instead of a list. */
+    var onMap by mutableStateOf(prefs.getBoolean("onMap", false))
+        private set
+    /** A city was entered from the map once: its opening glide and its hint stop. */
+    var mapSeen by mutableStateOf(prefs.getBoolean("mapSeen", false))
+        private set
+    /** The sections whose test was passed, in that order: the learner's flag stands on their cities. */
+    var flags by mutableStateOf(prefs.getString("flags", null).orEmpty().split(',').filter { it.isNotEmpty() })
+        private set
+    /** What the learner wrote on the flag, and its colour. It never leaves the phone. */
+    var flagName by mutableStateOf(prefs.getString("flagName", null).orEmpty())
+        private set
+    var flagInk by mutableIntStateOf(prefs.getInt("flagInk", 0))
+        private set
+    /** The city test under way, or the last one finished. */
+    var test by mutableStateOf(CityTest.parse(prefs.getString("test", null)))
         private set
 
     init {
@@ -168,6 +187,61 @@ class ProgressStore(ctx: Context) {
         }
         e.putInt("xp", xp).putString("round", next.format()).apply()
         round = next
+    }
+
+    // ---- the map of cities
+
+    fun updateOnMap(v: Boolean) {
+        onMap = v
+        prefs.edit().putBoolean("onMap", v).apply()
+    }
+
+    fun markMapSeen() {
+        if (mapSeen) return
+        mapSeen = true
+        prefs.edit().putBoolean("mapSeen", true).apply()
+    }
+
+    fun updateFlag(name: String, ink: Int) {
+        flagName = name.trim().take(FLAG_LETTERS).trim()
+        flagInk = ink
+        prefs.edit().putString("flagName", flagName).putInt("flagInk", ink).apply()
+    }
+
+    /** Gets the test of a city ready: the one left unfinished there, or a new one. */
+    fun openTest(repo: ContentRepo, city: String): Boolean {
+        refreshDay()
+        val old = test
+        if (old != null && old.city == city && !old.round.done && old.round.specs.all { Rounds.build(it, repo.byId, false) != null }) return true
+        val specs = Rounds.test(repo.cardsFor(city, null), Random.nextInt()).ifEmpty { return false }
+        val next = CityTest(city, RoundState(today, 1, specs))
+        test = next
+        prefs.edit().putString("test", next.format()).apply()
+        return true
+    }
+
+    /** The answer to the test's current question. The last one may raise the flag; its points are earned once. */
+    fun answerTest(right: Boolean) {
+        val t = test ?: return
+        if (t.round.done) return
+        refreshDay()
+        val next = t.copy(round = t.round.copy(results = t.round.results + right))
+        val e = prefs.edit()
+        t.round.specs[t.round.at].main?.takeIf { it in learned }?.let {
+            due = due + (it to Review.after(due[it], right, today))
+            e.putString("due", Review.format(due))
+        }
+        if (right && t.city !in flags) xp += Rounds.POINTS
+        if (next.round.done) {
+            activeToday(e)
+            if (next.passed && t.city !in flags) {
+                flags = flags + t.city
+                xp += Rounds.FLAG
+                e.putString("flags", flags.joinToString(","))
+            }
+        }
+        e.putInt("xp", xp).putString("test", next.format()).apply()
+        test = next
     }
 
     /** Counts each calendar day the app is opened (for the rating prompt's "2 distinct days"). */
@@ -289,6 +363,8 @@ class ProgressStore(ctx: Context) {
     companion object {
         const val PREFS = "progress"
         const val DAILY_GOAL = 5
+        /** The longest name a flag has room for. */
+        const val FLAG_LETTERS = 16
 
         /** The streak as it was saved (the reminder reads it too). */
         fun streakIn(p: SharedPreferences) = Streak(

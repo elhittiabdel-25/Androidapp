@@ -18,6 +18,7 @@ fun main(args: Array<String>) {
     questions(repo)
     learners(repo)
     store(repo)
+    cities(repo)
     if ("sample" in args) sample(repo)
     println(if (failed == 0) "all good" else "$failed failed")
 }
@@ -198,4 +199,59 @@ private fun show(q: Question) {
     if (q.steps.isNotEmpty()) println("     " + q.shuffle.joinToString("  |  ") { "${it + 1}) ${q.steps[it]}" })
     if (q.pairs.isNotEmpty()) println("     " + q.pairs.joinToString("  |  ") { "${it.first} = ${it.second}" })
     if (q.explain.isNotEmpty()) println("     → ${q.explain}")
+}
+
+/** The map: every section has its city and its place, and every section's test can be asked, passed and saved. */
+private fun cities(repo: ContentRepo) {
+    val spots = app.usulcards.ui.SPOTS.split(';').map { it.split(' ')[0] }
+    check(repo.categories.map { it.id }.toSet() == Cities.all.map { it.id }.toSet()) { "sections and cities differ" }
+    check(spots.toSet() == Cities.all.map { it.id }.toSet() && spots.size == Cities.all.size) { "cities and places differ" }
+    val kinds = HashMap<Ask, Int>()
+    val sizes = LinkedHashMap<String, Int>()
+    for (c in repo.categories) {
+        val cards = repo.cardsFor(c.id, null)
+        val paths = c.paths.filter { it in repo.paths }
+        var twins = 0
+        for (seed in Random(7).let { r -> List(60) { r.nextInt() } }) {
+            val specs = Rounds.test(cards, seed)
+            sizes[c.id] = specs.size
+            check(specs.size == Rounds.testSize(cards.size)) { "${c.id}: a test of ${specs.size}" }
+            check(specs.mapNotNull { it.main }.let { it.toSet().size == it.size }) { "${c.id}: a card twice" }
+            check(specs.mapNotNull { it.main }.map { repo.byId[it]!!.path }.toSet().size >= minOf(paths.size, Rounds.TEST - 1)) { "${c.id}: paths left out" }
+            check(specs.count { it.ask == Ask.Listen } <= 1) { "${c.id}: listening twice" }
+            if (specs.zipWithNext().any { (a, b) -> a.ask == b.ask }) twins++
+            for (s in specs) { val q = Rounds.build(s, repo.byId, true); check(q != null) { "${c.id}: no question for $s" }; q?.let { kinds.merge(it.ask, 1, Int::plus) } }
+            check(specs.flatMap { it.cards }.all { ref -> repo.categoryOf(repo.byId[ref.substringBefore('~')]!!.path)?.id == c.id }) { "${c.id}: a card of another section" }
+        }
+        if (twins > 0) println("  ${c.id}: two like questions met in $twins tests of 60")
+    }
+    println("tests of the cities: sizes $sizes; kinds $kinds")
+    check((1..10).map { Rounds.need(it) } == listOf(1, 2, 3, 4, 4, 5, 6, 7, 8, 8)) { "pass marks ${(1..10).map { Rounds.need(it) }}" }
+
+    val ctx = android.content.Context()
+    var p = ProgressStore(ctx)
+    check(p.flags.isEmpty() && p.test == null && !p.onMap && p.flagName == "") { "a new learner has no flag" }
+    check(p.openTest(repo, "hadith")) { "a test opens with no card learned" }
+    val n = p.test!!.round.specs.size
+    repeat(2) { p.answerTest(false) }; p.answerTest(true)
+    p = ProgressStore(ctx)
+    val saved = p.test!!
+    check(saved.round.results == listOf(false, false, true) && p.openTest(repo, "hadith") && p.test == saved) { "a test left is taken up again" }
+    repeat(n - 4) { p.answerTest(true) }; p.answerTest(false)
+    check(p.test!!.round.done && !p.test!!.passed && p.flags.isEmpty()) { "7 of 10 raise no flag" }
+    check(p.xp == 35 && p.streak == 1) { "points without a flag: ${p.xp}" }
+    check(p.openTest(repo, "hadith") && p.test!!.round.at == 0) { "a new test after a failed one" }
+    repeat(2) { p.answerTest(false) }; repeat(n - 2) { p.answerTest(true) }
+    check(p.test!!.passed && p.flags == listOf("hadith") && p.xp == 35 + 40 + 50) { "8 of 10 raise it: ${p.flags} ${p.xp}" }
+    p.updateFlag("  عبد المغيث بن عبد الرحمن  ", 3)
+    p = ProgressStore(ctx)
+    check(p.flags == listOf("hadith") && p.flagName == "عبد المغيث بن عب".trim() && p.flagInk == 3) { "the flag is kept: ${p.flags} «${p.flagName}» ${p.flagInk}" }
+    p.openTest(repo, "hadith"); repeat(n) { p.answerTest(true) }
+    check(p.flags == listOf("hadith") && p.xp == 125) { "the same test again earns nothing more: ${p.xp}" }
+    p.openTest(repo, "atima"); repeat(p.test!!.round.specs.size) { p.answerTest(true) }
+    check(p.flags == listOf("hadith", "atima")) { "a second flag: ${p.flags}" }
+    p.openTest(repo, "sira"); p.answerTest(true); p.openTest(repo, "hajj")
+    check(p.test!!.city == "hajj" && p.test!!.round.at == 0) { "another city, another test" }
+    val id = p.test!!.round.specs.firstNotNullOf { it.main }
+    check(id !in p.learned) { "nothing is marked learned by a test" }
 }

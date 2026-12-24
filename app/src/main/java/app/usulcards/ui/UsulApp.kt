@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.usulcards.audio.AudioPlayer
 import app.usulcards.data.Card
+import app.usulcards.data.Cities
 import app.usulcards.data.ContentRepo
 import app.usulcards.data.ProgressStore
 import app.usulcards.reminder.Reminders
@@ -85,6 +86,9 @@ fun UsulApp(
             var query by rememberSaveable { mutableStateOf("") }
             var openCats by rememberSaveable { mutableStateOf("") }     // categories opened on the home screen
             var openBook by rememberSaveable { mutableStateOf("") }     // the book open in the books section
+            var openCity by rememberSaveable { mutableStateOf("") }     // the section whose city is open
+            var inTest by rememberSaveable { mutableStateOf(false) }    // that city's test
+            val mapPlace = remember { MapPlace() }
             val hasBooks = repo.shelf.isNotEmpty()
             val savedTab = if (hasBooks) 2 else 1
             val shelfProgress = ShelfProgress(
@@ -125,6 +129,11 @@ fun UsulApp(
             BackHandler(enabled = !searching && !inRound && !inModule && !showAbout && hasBooks && tab == 1 && openBook.isNotEmpty()) {
                 openBook = ""
             }
+            BackHandler(enabled = !searching && !inRound && !inTest && !inModule && !showAbout && tab == 0 && openCity.isNotEmpty()) { openCity = "" }
+            BackHandler(enabled = inTest && !inModule && !showAbout) {
+                player.stop()
+                inTest = false
+            }
             // opening the books section once ends its "new" glow and callout
             LaunchedEffect(tab) {
                 if (hasBooks && tab == 1) progress.markBooksSeen()
@@ -149,6 +158,14 @@ fun UsulApp(
                             }
                         }
                     }
+                    inTest && progress.test?.city == openCity -> Scaffold(containerColor = pal.bg) { inner ->
+                        Box(Modifier.padding(inner).consumeWindowInsets(inner)) {
+                            TestScreen(repo, progress, player, confetti, onCard = { id -> player.stop(); openCard(id) }) {
+                                player.stop()
+                                inTest = false
+                            }
+                        }
+                    }
                     searching -> Scaffold(containerColor = pal.bg) { inner ->
                         Box(Modifier.padding(inner).consumeWindowInsets(inner)) {
                             SearchScreen(repo, progress, query, { query = it }, onBack = { searching = false }) { id -> openCard(id) }
@@ -164,7 +181,7 @@ fun UsulApp(
                                     unselectedIconColor = pal.muted, unselectedTextColor = pal.muted,
                                 )
                                 NavigationBarItem(
-                                    selected = tab == 0, onClick = { tab = 0 }, colors = itemColors,
+                                    selected = tab == 0, onClick = { if (tab == 0) openCity = ""; tab = 0 }, colors = itemColors,
                                     icon = { Icon(Icons.Filled.Menu, contentDescription = null) },
                                     label = { Text("الأقسام", fontFamily = Fonts.ui) },
                                 )
@@ -184,14 +201,24 @@ fun UsulApp(
                         },
                     ) { inner ->
                         Box(Modifier.padding(inner)) {
+                            val round = {
+                                player.stop()
+                                inRound = progress.openRound(repo)
+                            }
                             when {
+                                tab == 0 && openCity.isNotEmpty() -> CityScreen(
+                                    repo, progress, openCity, shelfProgress, onBack = { openCity = "" }, onOpenPath = { path -> openModule(path) },
+                                    onTest = {
+                                        player.stop()
+                                        inTest = progress.openTest(repo, openCity)
+                                    },
+                                )
+                                tab == 0 && progress.onMap -> MapScreen(repo, progress, mapPlace, onRound = round) { openCity = it }
                                 tab == 0 -> HomeScreen(
                                     repo, progress, openCats, { openCats = it }, onAbout = { showAbout = true }, onSearch = { query = ""; searching = true },
-                                    onRound = {
-                                        player.stop()
-                                        inRound = progress.openRound(repo)
-                                    },
+                                    onRound = round,
                                     onLearn = { Reminders.nextCard(repo, progress)?.let { openCard(it.id) } },
+                                    onCity = { openCity = it },
                                     bottomRoom = if (hasBooks && !progress.booksSeen) 120.dp else 0.dp,
                                 ) { path -> openModule(path) }
                                 tab == 1 && hasBooks -> {
@@ -205,7 +232,7 @@ fun UsulApp(
                                 else -> SavedScreen(repo, progress) { id -> openCard(id) }
                             }
                             // while the books section is new, a glowing callout above the tab bar points at it
-                            if (tab == 0 && hasBooks && !progress.booksSeen) {
+                            if (tab == 0 && openCity.isEmpty() && !progress.onMap && hasBooks && !progress.booksSeen) {
                                 NewBooksCallout(
                                     repo.shelf.first(),
                                     onOpen = { tab = 1 },
@@ -233,6 +260,7 @@ private fun HomeScreen(
     onSearch: () -> Unit,
     onRound: () -> Unit,
     onLearn: () -> Unit,
+    onCity: (String) -> Unit,
     bottomRoom: Dp = 0.dp,
     onOpen: (path: String) -> Unit,
 ) {
@@ -250,7 +278,10 @@ private fun HomeScreen(
         if (season != null) item { SeasonCard(season, repo, progress, onOpen) }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("الأقسام", fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 24.sp, color = pal.ink)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text("الأقسام", fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 24.sp, color = pal.ink, modifier = Modifier.weight(1f))
+                    ViewSwitch(onMap = false) { if (it) progress.updateOnMap(true) }
+                }
                 Text(
                     "افتح قسمًا لترى مساراته، ثم اختر مسارًا لتبدأ بطاقاته.",
                     fontFamily = Fonts.ui, fontSize = 13.sp, lineHeight = 20.sp, color = pal.muted,
@@ -299,6 +330,19 @@ private fun HomeScreen(
                     cat.paths.filter { it in repo.paths }.forEachIndexed { k, p ->
                         if (k > 0) Box(Modifier.fillMaxWidth().padding(horizontal = 14.dp).height(1.dp).background(pal.line))
                         ModuleRow(p, repo.cardsFor(null, p), progress, fg) { onOpen(p) }
+                    }
+                    // the section's test is in its city on the map
+                    val city = Cities.of(cat.id)
+                    if (city != null) {
+                        Text(
+                            when {
+                                cat.id !in progress.flags -> if (city.holy) "اختبر نفسك في هذا القسم" else "اختبر نفسك، وارفع رايتك في ${city.name}"
+                                city.holy -> "اجتزت اختبار ${city.name}"
+                                else -> "رايتك مرفوعة في ${city.name}"
+                            },
+                            fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 24.sp, color = fg,
+                            modifier = Modifier.fillMaxWidth().background(bg).clickable { onCity(cat.id) }.padding(horizontal = 14.dp, vertical = 13.dp),
+                        )
                     }
                 }
             }

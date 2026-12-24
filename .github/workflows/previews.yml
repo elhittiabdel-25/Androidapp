@@ -20,7 +20,7 @@ on:
         required: false
         default: ""
       only:
-        description: "Run one test alone: RoundPreviewTest (pictures on branch previews-ui) or RoundTapTest (taps, results on preview-logs)"
+        description: "Run one test alone: RoundPreviewTest (pictures on branch previews-ui) or RoundTapTest, MapTapTest (taps, results and pictures on preview-logs)"
         required: false
         default: ""
 
@@ -106,6 +106,7 @@ jobs:
           grep -E "^e: |error:|What went wrong|FAILED|Exception|Caused by" "$RUNNER_TEMP/gradle.log" | head -200 > "$RUNNER_TEMP/log/errors.txt" || true
           tail -300 "$RUNNER_TEMP/gradle.log" > "$RUNNER_TEMP/log/tail.txt" || true
           find app/build/test-results -name "*.xml" -exec cp {} "$RUNNER_TEMP/log/" \; 2>/dev/null || true
+          find app/build/shots -name "*.png" -exec cp {} "$RUNNER_TEMP/log/" \; 2>/dev/null || true
           cd "$RUNNER_TEMP/log"
           git init -q -b preview-logs .
           git config user.name "github-actions"

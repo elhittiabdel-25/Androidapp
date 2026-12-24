@@ -1395,7 +1395,7 @@ private fun DrawScope.drawLayout(layout: String, a: ArtCtx, fallback: Color) {
     }
 }
 
-private fun animationsOff(context: Context): Boolean = try {
+internal fun animationsOff(context: Context): Boolean = try {
     Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
 } catch (e: Exception) {
     false

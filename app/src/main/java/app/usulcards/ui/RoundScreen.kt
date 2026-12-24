@@ -88,27 +88,39 @@ internal fun RoundScreen(
 ) {
     val round = progress.round ?: return
     val marks = progress.showDiacritics
-    fun titleOf(id: String): String = repo.byId[id]?.let { it.text("title", marks) ?: it.title } ?: ""
+    Asking(repo, progress, player, round, "جولة اليوم", test = false, onAnswer = { progress.answerRound(it) }, onCard, onClose) { fresh ->
+        val more = remember(round) { progress.moreDue(repo) }
+        RoundEnd(
+            round, progress.streak, progress.rested, round.missed.map { it to repo.titleOf(it, marks) }, more, fresh, confetti,
+            onCard = onCard, onAgain = { progress.openRound(repo) }, onClose = onClose,
+        )
+    }
+}
 
+internal fun ContentRepo.titleOf(id: String, marks: Boolean): String = byId[id]?.let { it.text("title", marks) ?: it.title } ?: ""
+
+/** The questions of a round or of a city's [test], one after the other, then its [end] (fresh: just played). */
+@Composable
+internal fun Asking(
+    repo: ContentRepo, progress: ProgressStore, player: AudioPlayer, round: RoundState, title: String, test: Boolean,
+    onAnswer: (Boolean) -> Unit, onCard: (String) -> Unit, onClose: () -> Unit, end: @Composable (fresh: Boolean) -> Unit,
+) {
+    val marks = progress.showDiacritics
     var shown by remember(round.specs) { mutableIntStateOf(round.at) }      // the answered question stays until «التالي»
     var justDone by remember(round.specs) { mutableStateOf(false) }
     if (shown >= round.specs.size) {
-        val more = remember(round) { progress.moreDue(repo) }
-        RoundEnd(
-            round, progress.streak, progress.rested, round.missed.map { it to titleOf(it) }, more, justDone, confetti,
-            onCard = onCard, onAgain = { progress.openRound(repo) }, onClose = onClose,
-        )
+        end(justDone)
         return
     }
     val q = remember(round.specs, shown, marks) { Rounds.build(round.specs[shown], repo.byId, marks) } ?: return
     key(shown) {
         QuestionPage(
-            q, round.results, round.specs.size, shown, q.spec.main?.let { titleOf(it) } ?: "", player,
+            q, round.results, round.specs.size, shown, q.spec.main?.let { repo.titleOf(it, marks) } ?: "", player,
             onPlay = { clip ->
                 if (player.isPlaying) player.stop()
-                else player.play(listOf(PlayItem(clip.file, clip.key)), progress.speed, owner = "round", title = "جولة اليوم") {}
+                else player.play(listOf(PlayItem(clip.file, clip.key)), progress.speed, owner = "round", title = title) {}
             },
-            onAnswer = { progress.answerRound(it) },
+            onAnswer = onAnswer,
             onNext = {
                 player.stop()
                 if (shown == round.specs.size - 1) justDone = true
@@ -116,6 +128,7 @@ internal fun RoundScreen(
             },
             onCard = { q.spec.main?.let(onCard) },
             onClose = onClose,
+            title = title, test = test,
         )
     }
 }
@@ -131,7 +144,7 @@ internal data class Started(
 internal fun QuestionPage(
     q: Question, results: List<Boolean>, count: Int, at: Int, cardTitle: String, sound: PlaybackView?,
     onPlay: (AudioSeg) -> Unit, onAnswer: (Boolean) -> Unit, onNext: () -> Unit, onCard: () -> Unit, onClose: () -> Unit,
-    started: Started = Started(),
+    started: Started = Started(), title: String = "جولة اليوم", test: Boolean = false,
 ) {
     val pal = LocalPalette.current
     val haptics = LocalHapticFeedback.current
@@ -147,14 +160,14 @@ internal fun QuestionPage(
             Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("جولة اليوم", fontFamily = Fonts.kufi, fontWeight = FontWeight.Medium, fontSize = 17.sp, color = pal.ink)
+            Text(title, fontFamily = Fonts.kufi, fontWeight = FontWeight.Medium, fontSize = 17.sp, color = pal.ink)
             Text(
                 "${at + 1} من $count", fontFamily = Fonts.ui, fontSize = 14.sp, color = pal.muted,
                 modifier = Modifier.weight(1f).padding(start = 12.dp),
             )
             Box(
                 Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onClose)
-                    .semantics { contentDescription = "اخرج من الجولة، وتبقى محفوظة" },
+                    .semantics { contentDescription = if (test) "اخرج من الاختبار، ويبقى محفوظًا" else "اخرج من الجولة، وتبقى محفوظة" },
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Filled.Close, contentDescription = null, tint = pal.muted) }
         }
@@ -170,7 +183,7 @@ internal fun QuestionPage(
             else -> PickBody(q, started, sound, onPlay, body, ::done)
         }
         AnimatedVisibility(visible = right != null, enter = expandVertically(tween(240)) + fadeIn(tween(240)), exit = ExitTransition.None) {
-            Verdict(q, right == true, last = at == count - 1, cardTitle, onNext, onCard)
+            Verdict(q, right == true, last = at == count - 1, cardTitle, returns = !test, onNext, onCard)
         }
     }
 }
@@ -449,7 +462,7 @@ private fun MatchTile(text: String, number: Int, picked: Boolean, shake: Int, bo
 // ------------------------------------------------------------------ after the answer
 
 @Composable
-private fun Verdict(q: Question, right: Boolean, last: Boolean, cardTitle: String, onNext: () -> Unit, onCard: () -> Unit) {
+private fun Verdict(q: Question, right: Boolean, last: Boolean, cardTitle: String, returns: Boolean, onNext: () -> Unit, onCard: () -> Unit) {
     val pal = LocalPalette.current
     val tone = if (right) pal.ok else pal.warn
     Column(
@@ -460,7 +473,7 @@ private fun Verdict(q: Question, right: Boolean, last: Boolean, cardTitle: Strin
         Text(
             when {
                 right -> "أحسنت!"
-                q.spec.main != null -> "لا بأس، ستعود إليك غدًا"
+                returns && q.spec.main != null -> "لا بأس، ستعود إليك غدًا"
                 else -> "لا بأس، تأمّلها مرة أخرى"
             },
             fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, lineHeight = 30.sp, color = tone,
@@ -484,7 +497,7 @@ private fun Verdict(q: Question, right: Boolean, last: Boolean, cardTitle: Strin
 }
 
 @Composable
-private fun WideButton(text: String, color: Color, modifier: Modifier = Modifier, filled: Boolean = true, onClick: () -> Unit) {
+internal fun WideButton(text: String, color: Color, modifier: Modifier = Modifier, filled: Boolean = true, onClick: () -> Unit) {
     val pal = LocalPalette.current
     Box(
         modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(14.dp))
@@ -569,25 +582,30 @@ internal fun RoundEnd(
                         color = pal.ink, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp),
                     )
                 }
-                items(missed, key = { it.first }) { (id, title) ->
-                    Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(pal.surface).border(1.dp, pal.line, RoundedCornerShape(12.dp))
-                            .clickable(role = Role.Button) { onCard(id) }.padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        Text(
-                            title, fontFamily = Fonts.kufi, fontWeight = FontWeight.Medium, fontSize = 15.sp, lineHeight = 26.sp, color = pal.ink,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Text("اقرأها", fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = pal.accent)
-                    }
-                }
+                items(missed, key = { it.first }) { (id, title) -> MissedRow(title) { onCard(id) } }
             }
         }
         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (more) WideButton("جولة أخرى", pal.accent, Modifier.weight(1f), filled = false, onClick = onAgain)
             WideButton("تم", pal.accent, Modifier.weight(1f), onClick = onClose)
         }
+    }
+}
+
+/** A card whose question was missed, to read again. */
+@Composable
+internal fun MissedRow(title: String, onClick: () -> Unit) {
+    val pal = LocalPalette.current
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(pal.surface).border(1.dp, pal.line, RoundedCornerShape(12.dp))
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            title, fontFamily = Fonts.kufi, fontWeight = FontWeight.Medium, fontSize = 15.sp, lineHeight = 26.sp, color = pal.ink,
+            modifier = Modifier.weight(1f),
+        )
+        Text("اقرأها", fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = pal.accent)
     }
 }
 

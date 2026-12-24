@@ -131,6 +131,15 @@ object Rounds {
     const val UNLOCK = 5
     const val POINTS = 5
     const val BONUS = 10
+    /** Questions of a city's test at most, and the points of a flag raised for the first time. */
+    const val TEST = 10
+    const val FLAG = 50
+
+    /** The questions of the test of a section of [cards] cards. */
+    fun testSize(cards: Int): Int = minOf(TEST, cards)
+
+    /** How many right answers a test of [n] questions needs: eight in ten. */
+    fun need(n: Int): Int = (n * 8 + 9) / 10
 
     /**
      * The learned cards in the order a round asks them, and how many of them are due: first the missed ones, then the
@@ -161,16 +170,32 @@ object Rounds {
             1 -> events(learned, rnd) ?: match(queue, rnd)
             else -> match(queue, rnd) ?: events(learned, rnd)
         }
+        return arrange(asked(queue.take(SIZE - if (many == null) 0 else 1), rnd, most = 2) + listOfNotNull(many), rnd)
+    }
+
+    /**
+     * The test of a section, over all its [cards], learned or not: a card of each path in turn, so that a long path does
+     * not take the whole test.
+     */
+    fun test(cards: List<Card>, seed: Int): List<Spec> {
+        val rnd = Random(seed)
+        val paths = cards.groupBy { it.path }.values.map { it.shuffled(rnd) }.shuffled(rnd)
+        val queue = (0 until (paths.maxOfOrNull { it.size } ?: return emptyList())).flatMap { i -> paths.mapNotNull { it.getOrNull(i) } }
+        val many = events(cards, rnd)?.takeIf { rnd.nextBoolean() } ?: match(queue, rnd)
+        return arrange(asked(queue.take(testSize(cards.size) - if (many == null) 0 else 1), rnd, most = 3) + listOfNotNull(many), rnd)
+    }
+
+    /** One question on each card, no kind more than [most] times while another will do. */
+    private fun asked(cards: List<Card>, rnd: Random, most: Int): List<Spec> {
         val used = HashMap<Ask, Int>()
-        val single = queue.take(SIZE - if (many == null) 0 else 1).map { c ->
-            val ways = ways(c).filter { (ask, _) -> (used[ask] ?: 0) < (if (ask == Ask.Listen) 1 else 2) }
+        return cards.map { c ->
+            val ways = ways(c).filter { (ask, _) -> (used[ask] ?: 0) < (if (ask == Ask.Listen) 1 else most) }
             val total = ways.sumOf { it.second }
             var pick = if (total > 0) rnd.nextInt(total) else -1
             val ask = ways.firstOrNull { pick -= it.second; pick < 0 }?.first ?: Ask.Choice
             used[ask] = (used[ask] ?: 0) + 1
             Spec(ask, listOf(c.id), rnd.nextInt(1000))
         }
-        return arrange(single + listOfNotNull(many), rnd)
     }
 
     /** The ways one card can be asked, with how often each is drawn; its quiz is always there. */
