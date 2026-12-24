@@ -296,12 +296,18 @@ internal fun MapView(
         if (shown != null) {
             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 MiniMap(shown.world, cities, place.across, px, wide, Modifier.align(Alignment.End))
-                AnimatedVisibility(fresh, enter = fadeIn(), exit = fadeOut()) {
-                    Text(
-                        "كل مدينة قسم، وكلها مفتوحة لك. اسحب الخريطة، وادخل أي مدينة: كل مسار تتمه يضيء مصباحًا فيها، واختبارها يرفع رايتك عليها.",
-                        fontFamily = Fonts.ui, fontSize = 14.sp, lineHeight = 23.sp, color = RoundInk,
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xE6101B3E)).padding(14.dp),
-                    )
+                var hint by remember { mutableStateOf(fresh) }
+                AnimatedVisibility(hint, enter = fadeIn(), exit = fadeOut()) {
+                    Column(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xE6101B3E)).clickable(role = Role.Button) { hint = false }.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            "كل مدينة قسم، وكلها مفتوحة لك. اسحب الخريطة، وادخل أي مدينة: كل مسار تتمه يضيء مصباحًا فيها، واختبارها يرفع رايتك عليها.",
+                            fontFamily = Fonts.ui, fontSize = 14.sp, lineHeight = 23.sp, color = RoundInk,
+                        )
+                        Text("فهمت", fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 24.sp, color = Color(0xFFFFD98A))
+                    }
                 }
             }
         }

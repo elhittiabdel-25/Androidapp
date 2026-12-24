@@ -134,6 +134,8 @@ class MapTapTest {
         mapReady()
         assertTrue(progress.onMap)
         shot("2-map-first")
+        tap("فهمت")
+        assertTrue(rule.onAllNodesWithText("فهمت").fetchSemanticsNodes().isEmpty())
         city("sira").performScrollTo()
         shot("3-map-hijaz")
         city("hadith").performScrollTo().performClick()
