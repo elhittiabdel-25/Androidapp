@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.Canvas as Paper
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
@@ -191,7 +192,9 @@ internal class MapPictures(val world: ImageBitmap, val cities: Map<String, Image
 private fun rememberPictures(glows: Map<String, Float>, night: Boolean, px: Float): MapPictures? {
     var out by remember { mutableStateOf(MapPictures.kept(glows, night, px)) }
     LaunchedEffect(glows, night, px) {
-        if (out?.fits(glows, night, px) != true) out = withContext(Dispatchers.Default) { MapPictures.paint(glows, night, px) }
+        if (out?.fits(glows, night, px) != true) out = withContext(Dispatchers.Default) {
+            try { MapPictures.paint(glows, night, px) } catch (e: OutOfMemoryError) { MapPictures.paint(glows, night, px / 2f) }      // a softer map rather than none
+        }
     }
     return out
 }
@@ -256,7 +259,7 @@ internal fun MapView(
         ) {
             // one scroll to a box: two on the same one would leave TalkBack able to move the map one way only
             Box(Modifier.fillMaxSize().verticalScroll(place.down)) { Box(Modifier.horizontalScroll(place.across)) {
-                Box(Modifier.size(unit * MAP_W, unit * MAP_H).graphicsLayer { alpha = seen }) {
+                Box(Modifier.size(unit * MAP_W, unit * MAP_H).graphicsLayer { alpha = seen; compositingStrategy = CompositingStrategy.ModulateAlpha }) {
                     if (shown != null) {
                         Image(shown.world, contentDescription = null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds, filterQuality = FilterQuality.Medium)
                         PlaceNames(unit, night)

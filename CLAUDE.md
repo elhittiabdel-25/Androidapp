@@ -37,6 +37,13 @@ Read this instead of exploring. Keep replies short; the owner is a visual learne
   the cards; only tools/cards/round_items.py is hand-written (true or false, order, who said it, events; checked word for
   word by finish_pack.py). `tools/round/test.sh [sample]` runs it over all cards here (~20 s). Screenshots, ~3 min:
   `gh workflow run previews.yml --ref batch5 -f only=RoundPreviewTest` → branch `previews-ui`.
+- The map of cities (2026-12-24): the sections as 17 cities, a second view of the sections page («قائمة | خريطة»). Facts of each
+  city: data/Cities.kt (each claim checked; keep the reason next to the section's own books). Land: ui/MapArt.kt from the 11 KB of
+  ui/MapData.kt, written by `tools/map/gen.py` (places, ranges, trees, names; needs Natural Earth's land-50m.json, see its head).
+  Buildings and city pages: ui/CityArt.kt. Screens: ui/MapScreen.kt, ui/CityScreen.kt; the test is `Rounds.test` + `CityTest`.
+  No borders or countries, no crescents on buildings, the grey-domed Qibli mosque for al-Quds, no green dome over Madinah, no names
+  over Makkah, Madinah and al-Quds. Pictures here: `tools/map/render.sh` (seconds). Taps and real screenshots, ~5 min:
+  `gh workflow run previews.yml --ref batch5 -f only=MapTapTest` → branch `preview-logs`.
 - App size matters to the owner (260 MB, nearly all voice): no new images, sounds or libraries without asking.
 - Search: ui/Search.kt + data/SearchIndex.kt (offline). Survey: ui/Survey.kt.
 - Reminder: reminder/Reminders.kt + ui/ReminderCard.kt. Summary overlay: ui/Scenes.kt (SceneRecap). Seasons: ui/Seasons.kt.
