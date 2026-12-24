@@ -160,7 +160,7 @@ internal fun QuestionPage(
         }
         Lamps(
             results, count,
-            Modifier.padding(horizontal = 16.dp).clip(RoundedCornerShape(18.dp)).background(NightSky).height(84.dp),
+            Modifier.padding(horizontal = 16.dp).clip(RoundedCornerShape(18.dp)).background(LampNight).height(84.dp),
             current = if (right == null) at else -1,
         )
         val body = Modifier.weight(1f).fillMaxWidth()
@@ -521,7 +521,7 @@ internal fun RoundEnd(
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             item {
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(NightSky)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(LampNight)
                         .onGloballyPositioned { center = it.boundsInRoot().center }.padding(bottom = 22.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
@@ -532,7 +532,7 @@ internal fun RoundEnd(
                             round.right == 0 -> "جولة للتعلّم"
                             else -> "أضأت ${round.right} من $count"
                         },
-                        fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 25.sp, lineHeight = 42.sp, color = NightInk,
+                        fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 25.sp, lineHeight = 42.sp, color = LampInk,
                         textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 16.dp),
                     )
                     Text(
@@ -542,7 +542,7 @@ internal fun RoundEnd(
                             round.right * 2 > count -> "بارك الله فيك، وما أخطأت فيه يعود غدًا"
                             else -> "لا بأس، ما أخطأت فيه يعود إليك حتى تتقنه"
                         },
-                        fontFamily = Fonts.ui, fontSize = 15.sp, lineHeight = 25.sp, color = NightMuted,
+                        fontFamily = Fonts.ui, fontSize = 15.sp, lineHeight = 25.sp, color = LampMuted,
                         textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 16.dp),
                     )
                 }
