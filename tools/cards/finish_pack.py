@@ -20,6 +20,7 @@ from categories import CATEGORIES              # noqa: E402
 from shelf import SHELF                        # noqa: E402
 from quiz_choices import QUIZ                  # noqa: E402
 from gloss import GLOSS                        # noqa: E402
+from round_items import add_play               # noqa: E402
 from build_content import spoken, letters      # noqa: E402
 from variety import codex_errors, variety_report, STRICT   # noqa: E402
 
@@ -1561,6 +1562,7 @@ def build(path):
             err("shelf", f"book {b['id']}: source {b['book']} is not in the pack's books")
     add_tracks(pack, err)
     add_glosses(pack, cards)
+    add_play(pack, err)
     pack["categories"] = CATEGORIES
     pack["shelf"] = shelf
     problems, summary = variety_report(pack["cards"], SCENES)

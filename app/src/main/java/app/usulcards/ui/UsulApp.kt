@@ -60,6 +60,7 @@ import app.usulcards.audio.AudioPlayer
 import app.usulcards.data.Card
 import app.usulcards.data.ContentRepo
 import app.usulcards.data.ProgressStore
+import app.usulcards.reminder.Reminders
 
 /**
  * The app opens on the sections. A module (learning path) shows its cards only once it is opened, so each
@@ -80,6 +81,7 @@ fun UsulApp(
             var inModule by remember { mutableStateOf(false) }
             var showAbout by remember { mutableStateOf(false) }
             var searching by rememberSaveable { mutableStateOf(false) }
+            var inRound by rememberSaveable { mutableStateOf(false) }      // «جولة اليوم»; a card opened from it comes back to it
             var query by rememberSaveable { mutableStateOf("") }
             var openCats by rememberSaveable { mutableStateOf("") }     // categories opened on the home screen
             var openBook by rememberSaveable { mutableStateOf("") }     // the book open in the books section
@@ -116,7 +118,11 @@ fun UsulApp(
                 inModule = false
             }
             BackHandler(enabled = searching && !inModule && !showAbout) { searching = false }
-            BackHandler(enabled = !searching && !inModule && !showAbout && hasBooks && tab == 1 && openBook.isNotEmpty()) {
+            BackHandler(enabled = inRound && !inModule && !showAbout) {
+                player.stop()
+                inRound = false
+            }
+            BackHandler(enabled = !searching && !inRound && !inModule && !showAbout && hasBooks && tab == 1 && openBook.isNotEmpty()) {
                 openBook = ""
             }
             // opening the books section once ends its "new" glow and callout
@@ -132,6 +138,14 @@ fun UsulApp(
                             ModuleScreen(repo, deck, progress, player, confetti, snackbar) {
                                 player.stop()
                                 inModule = false
+                            }
+                        }
+                    }
+                    inRound && progress.round != null -> Scaffold(containerColor = pal.bg) { inner ->
+                        Box(Modifier.padding(inner)) {
+                            RoundScreen(repo, progress, player, confetti, onCard = { id -> player.stop(); openCard(id) }) {
+                                player.stop()
+                                inRound = false
                             }
                         }
                     }
@@ -173,6 +187,11 @@ fun UsulApp(
                             when {
                                 tab == 0 -> HomeScreen(
                                     repo, progress, openCats, { openCats = it }, onAbout = { showAbout = true }, onSearch = { query = ""; searching = true },
+                                    onRound = {
+                                        player.stop()
+                                        inRound = progress.openRound(repo)
+                                    },
+                                    onLearn = { Reminders.nextCard(repo, progress)?.let { openCard(it.id) } },
                                     bottomRoom = if (hasBooks && !progress.booksSeen) 120.dp else 0.dp,
                                 ) { path -> openModule(path) }
                                 tab == 1 && hasBooks -> {
@@ -212,6 +231,8 @@ private fun HomeScreen(
     onOpenCats: (String) -> Unit,
     onAbout: () -> Unit,
     onSearch: () -> Unit,
+    onRound: () -> Unit,
+    onLearn: () -> Unit,
     bottomRoom: Dp = 0.dp,
     onOpen: (path: String) -> Unit,
 ) {
@@ -223,6 +244,7 @@ private fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item { Box(Modifier.padding(top = 12.dp)) { Header(progress) } }
+        item { RoundCard(repo, progress, onRound, onLearn) }
         item { SearchEntry(onSearch) }
         // a season of worship coming up (Ramadan, the ten days of Dhul-Hijjah): its paths, before it comes
         if (season != null) item { SeasonCard(season, repo, progress, onOpen) }

@@ -53,6 +53,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         UiVisibility.visible = true
+        progress.refreshDay()
         player.dropQueuedNext()
     }
 

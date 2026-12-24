@@ -479,8 +479,9 @@ internal fun QuizChoice(
     }
 }
 
+/** One answer of a quiz (also used by «جولة اليوم»). */
 @Composable
-private fun Choice(text: String, state: ChoiceState, modifier: Modifier, onClick: () -> Unit) {
+internal fun Choice(text: String, state: ChoiceState, modifier: Modifier, onClick: () -> Unit) {
     val pal = LocalPalette.current
     val bg by animateColorAsState(
         when (state) {
@@ -602,7 +603,7 @@ fun ActionButton(
 
 /** Three bouncing bars shown while audio plays. */
 @Composable
-private fun Equalizer(color: Color) {
+internal fun Equalizer(color: Color) {
     val bars = List(3) { remember { Animatable(0.3f) } }
     bars.forEachIndexed { i, a ->
         LaunchedEffect(Unit) {

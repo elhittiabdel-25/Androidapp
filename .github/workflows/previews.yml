@@ -19,6 +19,10 @@ on:
         description: "Scene ids to animate, comma-separated (default: tools/previews/motion.txt)"
         required: false
         default: ""
+      only:
+        description: "Run one test alone, e.g. RoundPreviewTest: a few minutes, its pictures go to branch previews-ui"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -42,7 +46,17 @@ jobs:
         with:
           gradle-version: "8.14.3"
 
+      - name: Prepare one test alone
+        if: github.event.inputs.only
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          python3 tools/previews/enable_paparazzi.py
+          mkdir -p app/src/test/java/app/usulcards
+          cp "tools/previews/$(basename "$ONLY").kt" app/src/test/java/app/usulcards/
+
       - name: Prepare the preview test
+        if: ${{ !github.event.inputs.only }}
         run: |
           python3 tools/previews/enable_paparazzi.py
           python3 tools/previews/gen_preview_data.py app/src/main/assets/content/cards.json app/src/test/java/app/usulcards/PreviewData.kt "${{ github.event.inputs.motion }}"
@@ -53,12 +67,26 @@ jobs:
           set -o pipefail
           gradle :app:recordPaparazziDebug --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle.log"
 
+      - name: Push the pictures of one test to the previews-ui branch
+        if: github.event.inputs.only
+        run: |
+          mkdir -p "$RUNNER_TEMP/ui"
+          find app/src/test/snapshots -name "*.png" -exec cp {} "$RUNNER_TEMP/ui/" \;
+          cd "$RUNNER_TEMP/ui"
+          git init -q -b previews-ui .
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "UI previews of ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" previews-ui
+
       - name: Contact sheets and animations
+        if: ${{ !github.event.inputs.only }}
         run: |
           pip install --quiet pillow
           python3 tools/previews/assemble.py app/src/test/snapshots "$RUNNER_TEMP/out"
 
       - name: Push to the previews branch
+        if: ${{ !github.event.inputs.only }}
         run: |
           cd "$RUNNER_TEMP/out"
           echo "Rendered from ${GITHUB_SHA::7}" > README.md

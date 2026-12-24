@@ -1,9 +1,11 @@
 package app.usulcards.data
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.time.LocalDate
@@ -57,41 +59,108 @@ class ProgressStore(ctx: Context) {
     var reminderMinute by mutableIntStateOf(prefs.getInt("reminderMinute", 30))
         private set
 
+    /** Today (epoch day), moved on by [refreshDay] when the app comes back on another day. */
+    var today by mutableLongStateOf(LocalDate.now().toEpochDay())
+        private set
+    /** Yesterday was missed and counts as the week's rest day: the streak goes on. */
+    var rested by mutableStateOf(false)
+        private set
+
+    /** When each learned card comes back in «جولة اليوم» (see Round.kt). */
+    private var due: Map<String, Due> = Review.parse(prefs.getString("due", null))
+    /** The round under way, or the last one finished. */
+    var round by mutableStateOf(RoundState.parse(prefs.getString("round", null)))
+        private set
+
     init {
-        val today = LocalDate.now().toString()
-        dailyCount = if (prefs.getString("day", "") == today) prefs.getInt("dayCount", 0) else 0
-        val last = prefs.getString("streakLast", null)
-        val yesterday = LocalDate.now().minusDays(1).toString()
-        streak = when (last) {
-            null -> 1
-            today, yesterday -> prefs.getInt("streak", 1)
-            else -> 1
-        }
+        refreshDay()
+    }
+
+    /** The day's count and the streak as they stand now (the app may stay open past midnight). */
+    fun refreshDay() {
+        today = LocalDate.now().toEpochDay()
+        dailyCount = if (prefs.getString("day", "") == LocalDate.now().toString()) prefs.getInt("dayCount", 0) else 0
+        val s = streakIn(prefs)
+        streak = s.shown(today)
+        rested = s.restedYesterday(today)
+    }
+
+    /** A card was learned or a round finished: the day counts for the streak. */
+    private fun activeToday(e: SharedPreferences.Editor) {
+        val s = streakIn(prefs).done(today)
+        streak = s.days
+        rested = s.restedYesterday(today)
+        e.putString("streakLast", LocalDate.ofEpochDay(s.last ?: today).toString()).putInt("streak", s.days)
+        s.rest?.let { e.putLong("streakRest", it) }
     }
 
     /** Returns true when the card is mastered for the first time (it then earns points). */
     fun markLearned(id: String): Boolean {
         if (id in learned) return false
+        refreshDay()
         learned = learned + id
+        due = due + (id to Review.learned(today))
         xp += 10
-        val today = LocalDate.now().toString()
-        val yesterday = LocalDate.now().minusDays(1).toString()
-        val last = prefs.getString("streakLast", null)
-        streak = when (last) {
-            today -> streak
-            yesterday -> streak + 1
-            else -> 1
-        }
-        dailyCount = (if (prefs.getString("day", "") == today) prefs.getInt("dayCount", 0) else 0) + 1
-        prefs.edit()
+        dailyCount += 1
+        val e = prefs.edit()
             .putStringSet("learned", learned)
+            .putString("due", Review.format(due))
             .putInt("xp", xp)
-            .putString("day", today)
+            .putString("day", LocalDate.now().toString())
             .putInt("dayCount", dailyCount)
-            .putString("streakLast", today)
-            .putInt("streak", streak)
-            .apply()
+        activeToday(e)
+        e.apply()
         return true
+    }
+
+    // ---- «جولة اليوم»
+
+    /** The learned cards that the app holds (an update may have dropped one). */
+    fun known(repo: ContentRepo): List<Card> = repo.cards.filter { it.id in learned }
+
+    /** How many rounds were finished today. */
+    fun roundsToday(): Int = if (prefs.getLong("roundDay", -1L) == today) prefs.getInt("roundCount", 0) else 0
+
+    /** The right answers of the day's first round. */
+    fun roundScore(): Int = if (prefs.getLong("roundDay", -1L) == today) prefs.getInt("roundRight", 0) else 0
+
+    /** Some learned cards are still waiting for their review today. */
+    fun moreDue(repo: ContentRepo): Boolean = Rounds.queue(known(repo), due, today, 0).second > 0
+
+    /** Gets the round to play ready: the one left unfinished since yesterday at most, or a new one. False: not yet. */
+    fun openRound(repo: ContentRepo): Boolean {
+        refreshDay()
+        val old = round
+        val next = if (old != null && !old.done && today - old.day in 0L..1L && old.specs.all { Rounds.build(it, repo.byId, false) != null }) {
+            old.copy(day = today, n = roundsToday())
+        } else {
+            RoundState(today, roundsToday(), Rounds.make(known(repo), due, today, roundsToday()).ifEmpty { return false })
+        }
+        round = next
+        prefs.edit().putString("round", next.format()).apply()
+        return true
+    }
+
+    /** The answer to the round's current question: its card's next date, the points, and on the last one the day. */
+    fun answerRound(right: Boolean) {
+        val r = round ?: return
+        if (r.done) return
+        refreshDay()
+        val next = r.copy(results = r.results + right)
+        val e = prefs.edit()
+        r.specs[r.at].main?.let {
+            due = due + (it to Review.after(due[it], right, today))
+            e.putString("due", Review.format(due))
+        }
+        xp += next.points - r.points
+        if (next.done) {
+            val before = roundsToday()
+            e.putLong("roundDay", today).putInt("roundCount", before + 1)
+            if (before == 0) e.putInt("roundRight", next.right)
+            activeToday(e)
+        }
+        e.putInt("xp", xp).putString("round", next.format()).apply()
+        round = next
     }
 
     /** Counts each calendar day the app is opened (for the rating prompt's "2 distinct days"). */
@@ -213,5 +282,12 @@ class ProgressStore(ctx: Context) {
     companion object {
         const val PREFS = "progress"
         const val DAILY_GOAL = 5
+
+        /** The streak as it was saved (the reminder reads it too). */
+        fun streakIn(p: SharedPreferences) = Streak(
+            days = p.getInt("streak", 1),
+            last = p.getString("streakLast", null)?.let { runCatching { LocalDate.parse(it).toEpochDay() }.getOrNull() },
+            rest = p.getLong("streakRest", -1L).takeIf { it >= 0L },
+        )
     }
 }

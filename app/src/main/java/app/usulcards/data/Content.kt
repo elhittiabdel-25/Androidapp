@@ -42,6 +42,21 @@ data class Quiz(val q: String, val a: String, val choices: List<String> = emptyL
 /** A hard word of the card and its short explanation, shown in a bubble when the word is tapped. */
 data class Gloss(val word: String, val def: String)
 
+/** Words [from] to [to] (not included) of the sentence [target] were said by [by], not by the [others]. */
+data class Saying(val target: String, val from: Int, val to: Int, val by: String, val others: List<String>)
+
+/** A sequence to put in order: [parts] in their right order, each "face:0 3 6" (words 3 to 5) or "=text". */
+data class Sequence(val ask: String, val parts: List<String>)
+
+/** What «جولة اليوم» can ask about a card besides its quiz (written by tools/cards/round_items.py). */
+data class Play(
+    val trueFalse: Int = 0,          // 1: only the first wrong answer may be the claim, 2: only the second, 3: either
+    val sayings: List<Saying> = emptyList(),
+    val sequences: List<Sequence> = emptyList(),
+    val event: String = "",          // a dated event of the Prophet's life, and its place in time
+    val eventRank: Int = -1,
+)
+
 /**
  * One element of a card animation. It appears when the card's audio reaches clip [at]
  * (e.g. "face-0") and that clip has played [frac] of its length; with no audio the scene previews by itself.
@@ -123,10 +138,13 @@ data class Card(
     val diac: Map<String, String>,   // vowelled text by target ("title", "face:0", "deeper:1", "hadith:0")
     val scene: Scene?,
     val gloss: List<Gloss> = emptyList(),
+    val play: Play = NO_PLAY,
 ) {
     val needsReview: Boolean get() = verify.any { it.level == "review" }
     val books: List<String> get() = sources.map { it.book }.distinct()
 }
+
+private val NO_PLAY = Play()
 
 /** Verse references of an evidence item, e.g. "103:1-3" -> [(103,1),(103,2),(103,3)]. */
 fun Evidence.ayat(): List<Pair<Int, Int>> {
@@ -274,6 +292,22 @@ class ContentRepo(
                 diac = diacJson.keys().asSequence().associateWith { diacJson.getString(it) },
                 scene = o.optJSONObject("scene")?.let { parseScene(it) },
                 gloss = (o.optJSONArray("gloss") ?: JSONArray()).objects().map { Gloss(it.getString("w"), it.getString("d")) },
+                play = o.optJSONObject("play")?.let { parsePlay(it) } ?: NO_PLAY,
+            )
+        }
+
+        private fun parsePlay(p: JSONObject): Play {
+            val ev = p.optJSONArray("ev")
+            return Play(
+                trueFalse = p.optInt("tf", 0),
+                sayings = (p.optJSONArray("who") ?: JSONArray()).arrays().map {
+                    Saying(it.getString(0), it.getInt(1), it.getInt(2), it.getString(3), listOf(it.getString(4), it.getString(5)))
+                },
+                sequences = (p.optJSONArray("ord") ?: JSONArray()).arrays().map { a ->
+                    a.strings().let { Sequence(it.first(), it.drop(1)) }
+                },
+                event = ev?.getString(0) ?: "",
+                eventRank = ev?.getInt(1) ?: -1,
             )
         }
 
@@ -304,6 +338,7 @@ class ContentRepo(
 
 private fun JSONArray.objects(): List<JSONObject> = (0 until length()).map { getJSONObject(it) }
 private fun JSONArray.strings(): List<String> = (0 until length()).map { getString(it) }
+private fun JSONArray.arrays(): List<JSONArray> = (0 until length()).map { getJSONArray(it) }
 
 /** Numbers are shown with Western digits (0-9) everywhere in the app, Arabic text included. */
 fun arabicDigits(n: Int): String = n.toString()

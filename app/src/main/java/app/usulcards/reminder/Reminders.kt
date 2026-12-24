@@ -115,8 +115,9 @@ object Reminders {
             },
         )
 
-        val streak = p.getInt("streak", 1)
-        val streakAtRisk = p.getString("streakLast", null) == today.minusDays(1).toString() && streak >= 2
+        val kept = ProgressStore.streakIn(p)
+        val streak = kept.shown(today.toEpochDay())
+        val streakAtRisk = kept.last != today.toEpochDay() && streak >= 2
         val goal = goalLine(done)
         val hintId = p.getString("hintId", null)
         val next = p.getString("hintTitle", null)?.let { "التالية: «$it»" } ?: "جدّد إيمانك ببطاقة اليوم"
@@ -155,7 +156,7 @@ object Reminders {
     }
 
     /** The first card not yet mastered, from where the reader stopped in their last module onward. */
-    private fun nextCard(repo: ContentRepo, progress: ProgressStore): Card? {
+    fun nextCard(repo: ContentRepo, progress: ProgressStore): Card? {
         val paths = repo.paths
         if (paths.isEmpty()) return null
         val start = paths.indexOf(progress.lastModule()).coerceAtLeast(0)
