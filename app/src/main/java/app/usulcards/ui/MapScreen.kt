@@ -1,6 +1,7 @@
 package app.usulcards.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -127,6 +128,8 @@ internal fun citiesOf(repo: ContentRepo, progress: ProgressStore): List<CityStat
 internal class MapPlace(x: Int = 0, y: Int = 0, var set: Boolean = false) {
     val across = ScrollState(x)
     val down = ScrollState(y)
+    /** A city just won: the map opens on it, and its flag goes up there. */
+    var won: String? = null
 }
 
 @Composable
@@ -236,14 +239,16 @@ internal fun MapView(
         val shown = pictures ?: rememberPictures(glows, night, px)
         val seen by animateFloatAsState(if (shown == null) 0f else 1f, tween(if (still) 0 else 380), label = "map")
 
+        val won = remember { place.won.also { place.won = null } }
+
         // the first time, the view travels from al-Andalus to the learner's city; later it opens there
         LaunchedEffect(Unit) {
-            if (place.set || still) return@LaunchedEffect
+            if (still || (place.set && won == null)) return@LaunchedEffect
             place.set = true
-            val goal = citySpots[here] ?: citySpots.getValue("sira")
+            val goal = citySpots[won ?: here] ?: citySpots.getValue("sira")
             val x = (goal.x * px - wide / 2f).roundToInt().coerceAtLeast(0)
             place.down.scrollTo((goal.y * px - high / 2f).roundToInt().coerceAtLeast(0))
-            if (fresh) {
+            if (fresh && won == null) {
                 place.across.scrollTo(0)
                 delay(900)
                 place.across.animateScrollTo(x, tween(3200, easing = FastOutSlowInEasing))
@@ -266,7 +271,7 @@ internal fun MapView(
                         Canvas(Modifier.fillMaxSize()) { scale(px, px, Offset.Zero) { life(t.value, night) } }
                         val written = rememberFlagText(name, 11.sp, 64.dp)
                         for (c in cities.sortedBy { citySpots.getValue(it.city.id).y }) {
-                            CityMarker(c, shown.cities[c.city.id], unit, night, c.city.id == here, written, Cloths[ink % Cloths.size], t) { onCity(c.city.id) }
+                            CityMarker(c, shown.cities[c.city.id], unit, night, c.city.id == here, c.city.id == won, written, Cloths[ink % Cloths.size], t) { onCity(c.city.id) }
                         }
                     }
                 }
@@ -322,8 +327,14 @@ private fun PlaceNames(unit: Dp, night: Boolean) {
 
 @Composable
 private fun CityMarker(
-    c: CityState, picture: ImageBitmap?, unit: Dp, night: Boolean, here: Boolean, name: TextLayoutResult?, cloth: Color, t: State<Float>, onClick: () -> Unit,
+    c: CityState, picture: ImageBitmap?, unit: Dp, night: Boolean, here: Boolean, won: Boolean, name: TextLayoutResult?, cloth: Color, t: State<Float>, onClick: () -> Unit,
 ) {
+    val up = remember { Animatable(if (won) 0.12f else 1f) }
+    LaunchedEffect(won) {
+        if (!won) return@LaunchedEffect
+        delay(700)
+        up.animateTo(1f, tween(1700, easing = FastOutSlowInEasing))
+    }
     val spot = citySpots.getValue(c.city.id)
     val touch = remember { MutableInteractionSource() }
     val pressed by touch.collectIsPressedAsState()
@@ -339,8 +350,8 @@ private fun CityMarker(
                 val s = size.width / MapPictures.WIDE
                 val foot = Offset(size.width / 2f, MapPictures.ABOVE * s)
                 if (night) drawCircle(Brush.radialGradient(listOf(Color(0xFFFFB648).copy(alpha = 0.12f + 0.30f * c.glow), Color(0x00FFB648)), foot, 30f * s), 30f * s, foot)
-                if (c.flag && c.city.holy) radiance(foot, s, t.value, 1f)
-                else if (c.flag) flag(Offset(foot.x + (if (left) -22f else 22f) * s, foot.y), 46f * s, cloth, name, if (left) -1f else 1f, 1f, t.value)
+                if (c.flag && c.city.holy) radiance(foot, s, t.value, up.value)
+                else if (c.flag) flag(Offset(foot.x + (if (left) -22f else 22f) * s, foot.y), 46f * s, cloth, name, if (left) -1f else 1f, up.value, t.value)
             }
             if (picture != null) Image(picture, contentDescription = null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
             Canvas(Modifier.fillMaxSize()) {
@@ -385,17 +396,25 @@ internal fun rememberFlagText(name: String, size: TextUnit, room: Dp): TextLayou
 
 /** «قائمة | خريطة»: the two ways of seeing the sections. */
 @Composable
-internal fun ViewSwitch(onMap: Boolean, onChange: (Boolean) -> Unit) {
+internal fun ViewSwitch(onMap: Boolean, isNew: Boolean = false, onChange: (Boolean) -> Unit) {
     val pal = LocalPalette.current
     Row(Modifier.clip(RoundedCornerShape(50)).background(pal.surface).border(1.dp, pal.line, RoundedCornerShape(50)).padding(3.dp)) {
         for ((text, map) in listOf("قائمة" to false, "خريطة" to true)) {
             val on = map == onMap
-            Text(
-                text, fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = if (on) pal.surface else pal.muted, textAlign = TextAlign.Center,
-                modifier = Modifier.clip(RoundedCornerShape(50)).background(if (on) pal.accent else Color.Transparent)
+            Row(
+                Modifier.clip(RoundedCornerShape(50)).background(if (on) pal.accent else Color.Transparent)
                     .clickable(role = Role.Tab) { onChange(map) }.semantics { selected = on }
-                    .widthIn(min = 58.dp).heightIn(min = 40.dp).padding(horizontal = 12.dp, vertical = 9.dp),
-            )
+                    .widthIn(min = 58.dp).heightIn(min = 40.dp).padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            ) {
+                Text(text, fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = if (on) pal.surface else pal.muted)
+                if (map && isNew) {
+                    Text(
+                        "جديد", fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, color = Color(0xFF3A2A0C),
+                        modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xFFF2C568)).padding(horizontal = 7.dp, vertical = 1.dp),
+                    )
+                }
+            }
         }
     }
 }

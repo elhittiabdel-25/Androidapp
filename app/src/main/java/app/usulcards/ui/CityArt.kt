@@ -164,13 +164,14 @@ internal fun DrawScope.cityScene(id: String, glow: Float, paths: Int, lit: Int, 
     val s = h / 60f
     val land = Around[id] ?: "d"
     val far = land[0]
+    val high = if (aside) 0.13f else 0.85f                  // the sun and the moon keep clear of the flag
     val green = 't' in land || 'g' in land || 'c' in land
     drawRect(Brush.verticalGradient(if (night) listOf(Color(0xFF0C1738), Color(0xFF2B4784)) else listOf(Color(0xFF7CC9E4), Color(0xFFFCEBC6)), 0f, h * 0.72f))
     if (night) {
         for (k in 0 until 26) drawCircle(Color.White.copy(alpha = 0.25f + k % 4 * 0.15f), (0.25f + k % 3 * 0.12f) * s, Offset((k * 67 + 11) % 100 / 100f * w, (k * 37 + 5) % 100 / 100f * h * 0.5f))
-        drawCircle(Color(0xFFF6EBC8), 4.2f * s, Offset(w * 0.86f, h * 0.17f)); drawCircle(Color(0xFF13214A), 3.7f * s, Offset(w * 0.86f - 1.7f * s, h * 0.17f - 0.8f * s))
+        drawCircle(Color(0xFFF6EBC8), 4.2f * s, Offset(w * high, h * 0.17f)); drawCircle(Color(0xFF13214A), 3.7f * s, Offset(w * high - 1.7f * s, h * 0.17f - 0.8f * s))
     } else {
-        val sun = Offset(w * 0.85f, h * 0.18f)
+        val sun = Offset(w * high, h * 0.18f)
         drawCircle(Brush.radialGradient(listOf(Color(0xFFFFF3C4), Color(0xFFFFF3C4).copy(alpha = 0f)), sun, 17f * s), 17f * s, sun); drawCircle(Color(0xFFFFFBEA), 4f * s, sun)
         for ((k, c) in listOf(Triple(0.10f, 0.20f, 4.4f), Triple(0.62f, 0.13f, 3.6f), Triple(0.36f, 0.27f, 3f)).withIndex()) cloud(((c.first * w + t * (0.9f + k * 0.3f) * s) % (w + 16f * s)) - 8f * s, c.second * h, c.third * s, Color.White, 0.8f)
     }

@@ -195,14 +195,14 @@ private fun TestCard(c: CityState, questions: Int, underWay: RoundState?, onTest
 /** The test under way, question after question, then its result. */
 @Composable
 internal fun TestScreen(
-    repo: ContentRepo, progress: ProgressStore, player: AudioPlayer, confetti: ConfettiState, onCard: (String) -> Unit, onClose: () -> Unit,
+    repo: ContentRepo, progress: ProgressStore, player: AudioPlayer, confetti: ConfettiState, onCard: (String) -> Unit, onMap: () -> Unit, onClose: () -> Unit,
 ) {
     val test = progress.test ?: return
     val c = citiesOf(repo, progress).firstOrNull { it.city.id == test.city } ?: return
     val marks = progress.showDiacritics
     Asking(repo, progress, player, test.round, "اختبار ${c.city.name}", test = true, onAnswer = { progress.answerTest(it) }, onCard, onClose) { fresh ->
         if (test.passed) {
-            TestPassed(c, test, progress.flagName, progress.flagInk, fresh, confetti, onFlag = { name, ink -> progress.updateFlag(name, ink) }, onClose = onClose)
+            TestPassed(c, test, progress.flagName, progress.flagInk, fresh, confetti, onFlag = { name, ink -> progress.updateFlag(name, ink) }, onMap = onMap, onClose = onClose)
         } else {
             TestFailed(c, test, test.round.missed.map { it to repo.titleOf(it, marks) }, onCard, onAgain = { progress.openTest(repo, test.city) }, onClose)
         }
@@ -212,7 +212,7 @@ internal fun TestScreen(
 /** Passed: the flag goes up, with the name written first if there is none yet; a holy city fills with light instead. */
 @Composable
 internal fun TestPassed(
-    c: CityState, test: CityTest, name: String, ink: Int, fresh: Boolean, confetti: ConfettiState?, onFlag: (String, Int) -> Unit, onClose: () -> Unit, still: Boolean = false,
+    c: CityState, test: CityTest, name: String, ink: Int, fresh: Boolean, confetti: ConfettiState?, onFlag: (String, Int) -> Unit, onMap: () -> Unit, onClose: () -> Unit, still: Boolean = false,
 ) {
     val pal = LocalPalette.current
     val holy = c.city.holy
@@ -251,7 +251,10 @@ internal fun TestPassed(
                 }
             }
         }
-        if (raised) WideButton("إلى المدينة", pal.accent, Modifier.padding(16.dp), onClick = onClose)
+        if (raised) Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            WideButton("إلى المدينة", pal.accent, Modifier.weight(1f), filled = false, onClick = onClose)
+            WideButton("انظر الخريطة", pal.accent, Modifier.weight(1f), onClick = onMap)
+        }
     }
 }
 

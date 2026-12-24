@@ -160,7 +160,15 @@ fun UsulApp(
                     }
                     inTest && progress.test?.city == openCity -> Scaffold(containerColor = pal.bg) { inner ->
                         Box(Modifier.padding(inner).consumeWindowInsets(inner)) {
-                            TestScreen(repo, progress, player, confetti, onCard = { id -> player.stop(); openCard(id) }) {
+                            TestScreen(
+                                repo, progress, player, confetti, onCard = { id -> player.stop(); openCard(id) },
+                                onMap = {
+                                    mapPlace.won = openCity
+                                    progress.updateOnMap(true)
+                                    openCity = ""
+                                    inTest = false
+                                },
+                            ) {
                                 player.stop()
                                 inTest = false
                             }
@@ -280,7 +288,7 @@ private fun HomeScreen(
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("الأقسام", fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 24.sp, color = pal.ink, modifier = Modifier.weight(1f))
-                    ViewSwitch(onMap = false) { if (it) progress.updateOnMap(true) }
+                    ViewSwitch(onMap = false, isNew = !progress.mapSeen) { if (it) progress.updateOnMap(true) }
                 }
                 Text(
                     "افتح قسمًا لترى مساراته، ثم اختر مسارًا لتبدأ بطاقاته.",

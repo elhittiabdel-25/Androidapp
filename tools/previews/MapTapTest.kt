@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import app.usulcards.audio.AudioPlayer
@@ -157,16 +158,32 @@ class MapTapTest {
         rule.mainClock.advanceTimeBy(4000)
         shot("7-raised")
         assertEquals("عبد المغيث" to 2, progress.flagName to progress.flagInk)
-        tap("إلى المدينة")
-        sees("رايتك مرفوعة هنا. غيّر اسمك أو لونها")
-        shot("8-city-with-flag")
+        tap("انظر الخريطة")
+        mapReady()
+        assertTrue(progress.mapSeen && progress.onMap)
+        shot("8-map-with-flag")
+        city("hadith").assertIsDisplayed()
+        city("hadith").performClick()
+        rule.waitForIdle()
+        tap("رايتك مرفوعة هنا. غيّر اسمك أو لونها")
+        rule.onNode(hasSetTextAction()).performTextReplacement("سعيد")
+        rule.onNodeWithContentDescription("أزرق").performClick()
+        shot("9-rename")
+        tap("احفظ", true)
+        assertEquals("سعيد" to 1, progress.flagName to progress.flagInk)
         back()
         mapReady()
-        assertTrue(progress.mapSeen)
-        shot("9-map-with-flag")
         tap("قائمة")
         assertTrue(!progress.onMap)
-        sees("الأقسام", true)
+        sees("افتح قسمًا لترى مساراته، ثم اختر مسارًا لتبدأ بطاقاته.")
+        // the same city from the list
+        tap("الحديث وعلومه", true)
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("رايتك مرفوعة في بخارى"))
+        shot("9b-list-open")
+        tap("رايتك مرفوعة في بخارى")
+        sees("بلد الإمام البخاري، صاحب أصح كتاب بعد كتاب الله.")
+        back()
+        sees("رايتك مرفوعة في بخارى")
     }
 
     @Test
@@ -201,6 +218,7 @@ class MapTapTest {
         assertTrue(rule.onAllNodesWithText("ارفع الراية").fetchSemanticsNodes().isEmpty())
         shot("12-makkah-lit")
         tap("إلى المدينة")
+        sees("فيها بيت الله الحرام، وإليه يحج المسلمون من كل بلد.")
         back()
         mapReady()
         city("hajj").performScrollTo()
