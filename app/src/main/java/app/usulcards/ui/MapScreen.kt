@@ -53,8 +53,11 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Canvas as Paper
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -160,7 +163,7 @@ internal class MapPictures(val world: ImageBitmap, val cities: Map<String, Image
         fun paint(glows: Map<String, Float>, night: Boolean, px: Float): MapPictures {
             val old = kept.get()?.takeIf { it.night == night && it.px == px }
             val fine = px.coerceIn(1.5f, 3.2f)
-            val world = old?.world ?: picture(MAP_W, MAP_H, fine) { world(night) }
+            val world = old?.world ?: picture(MAP_W, MAP_H, fine) { world() }.let { if (night) moonlit(it) else it }
             val cities = glows.mapValues { (id, glow) ->
                 old?.takeIf { it.glows[id] == glow }?.cities?.get(id) ?: picture(WIDE, ABOVE + BELOW, px.coerceAtMost(5f)) {
                     city(id, Offset(WIDE / 2f, ABOVE), 1f, glow)
@@ -168,6 +171,12 @@ internal class MapPictures(val world: ImageBitmap, val cities: Map<String, Image
                 }
             }
             return MapPictures(world, cities, glows, night, px).also { kept = SoftReference(it) }
+        }
+
+        private fun moonlit(day: ImageBitmap): ImageBitmap {
+            val image = ImageBitmap(day.width, day.height)
+            Paper(image).drawImage(day, Offset.Zero, Paint().apply { colorFilter = ColorFilter.colorMatrix(ColorMatrix(MoonLight)) })
+            return image
         }
 
         private fun picture(w: Float, h: Float, k: Float, draw: DrawScope.() -> Unit): ImageBitmap {
@@ -215,7 +224,7 @@ internal fun MapView(
     val density = LocalDensity.current
     val still = pictures != null
     val t = rememberBreeze(still)
-    BoxWithConstraints(Modifier.fillMaxSize().background(if (night) Color(0xFF1A4A74) else Color(0xFF37AAC2))) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(if (night) Color(0xFF1D5388) else Color(0xFF37AAC2))) {
         val unit = maxOf(maxHeight / MAP_H, 1.36.dp)
         val px = with(density) { unit.toPx() }
         val wide = with(density) { maxWidth.toPx() }
@@ -245,7 +254,8 @@ internal fun MapView(
             LocalLayoutDirection provides LayoutDirection.Ltr,
             LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.15f)),
         ) {
-            Box(Modifier.fillMaxSize().verticalScroll(place.down).horizontalScroll(place.across)) {
+            // one scroll to a box: two on the same one would leave TalkBack able to move the map one way only
+            Box(Modifier.fillMaxSize().verticalScroll(place.down)) { Box(Modifier.horizontalScroll(place.across)) {
                 Box(Modifier.size(unit * MAP_W, unit * MAP_H).graphicsLayer { alpha = seen }) {
                     if (shown != null) {
                         Image(shown.world, contentDescription = null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds, filterQuality = FilterQuality.Medium)
@@ -257,10 +267,10 @@ internal fun MapView(
                         }
                     }
                 }
-            }
+            } }
         }
 
-        Row(
+        CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.15f))) { Row(
             Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -274,7 +284,7 @@ internal fun MapView(
                 )
             }
             Conquests(cities.count { it.flag }, cities.size, ink)
-        }
+        } }
         if (shown != null) {
             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 MiniMap(shown.world, cities, place.across, px, wide, Modifier.align(Alignment.End))
@@ -397,7 +407,7 @@ private fun Conquests(done: Int, all: Int, ink: Int) {
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Canvas(Modifier.size(18.dp, 20.dp)) { flag(Offset(size.width * 0.12f, size.height), size.height * 0.98f, Cloths[ink % Cloths.size], null, 1f, 1f, 1f) }
-        Text("$done/$all", fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = pal.ink)
+        Text("$done/$all", fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = pal.ink, maxLines = 1, softWrap = false)
     }
 }
 

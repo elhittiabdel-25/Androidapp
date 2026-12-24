@@ -53,11 +53,19 @@ private val GroundInks = longArrayOf(
     0xFF97C65E, 0xFF5FA24F, 0xFFB3C76B, 0xFFFBEBC1, 0xFFE3B267, 0xFFE39C68, 0xFFCDCD7C, 0xFFC4BB57, 0xFFC29C78, 0xFFFAF4E4, 0xFF6DB34E,
 ).map { Color(it) }
 
+/** A colour matrix: the sand turns blue-grey under the moon, and the lit cities stand out. */
+internal val MoonLight = floatArrayOf(
+    0.40f, 0.05f, 0.00f, 0f, 0f,
+    0.02f, 0.50f, 0.03f, 0f, 1f,
+    0.00f, 0.26f, 0.34f, 0f, 34f,
+    0.00f, 0.00f, 0.00f, 1f, 0f,
+)
+
 private val Shade = Color(0xFF3B2A17)
 private val Water = Color(0xFF3FA9C4)
 
-/** The whole land, [night] for the dark theme. */
-internal fun DrawScope.world(night: Boolean) {
+/** The whole land by day; [MoonLight] turns it into the night of the dark theme. */
+internal fun DrawScope.world() {
     val land = Path().apply { COAST.split('~').forEach { outline(it, 0, closed = true) } }
     val all = Size(MAP_W, MAP_H)
     drawRect(Brush.verticalGradient(listOf(Color(0xFF58C3CC), Color(0xFF37AAC2), Color(0xFF2A93B8)), 0f, MAP_H), Offset.Zero, all)
@@ -98,7 +106,6 @@ internal fun DrawScope.world(night: Boolean) {
     }
     drawPath(land, Color(0xFF9A6E3A), 0.75f, round(0.8f))
     for (i in 0 until SIGHTS.length - 5 step 6) sight(SIGHTS[i], SIGHTS.two(i + 1) / 2f, SIGHTS.two(i + 3) / 2f, SIGHTS.one(i + 5) / 4f, i / 6)
-    if (night) drawRect(Color(0xFF0A1438), Offset.Zero, all, alpha = 0.45f)
 }
 
 /** One thing that stands on the land (or a wave of the sea), its foot at [x], [y]; [n] varies it. */

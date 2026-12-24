@@ -15,7 +15,7 @@ def patch(path, old, new):
 
 patch("app/build.gradle.kts", "    buildFeatures {\n        compose = true\n    }",
       "    buildFeatures {\n        compose = true\n    }\n"
-      "    testOptions { unitTests { isIncludeAndroidResources = true } }")
+      "    testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = \"3g\" } } }")
 patch("app/build.gradle.kts", 'implementation("androidx.media3:media3-session:1.6.1")',
       'implementation("androidx.media3:media3-session:1.6.1")\n'
       '    testImplementation("junit:junit:4.13.2")\n'

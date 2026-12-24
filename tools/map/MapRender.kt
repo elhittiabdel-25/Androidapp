@@ -44,7 +44,7 @@ fun main(a: Array<String>) {
         }
         else -> { val k = a[1].toFloat(); val night = a.getOrNull(2) == "night"
             picture(MAP_W.toInt(), MAP_H.toInt(), k, a[0]) {
-            world(night); life(7f, night)
+            world(); life(7f, night)
             var n = 0
             for ((id, p) in citySpots.entries.sortedBy { it.value.y }) { n++
                 val holy = id in listOf("hajj", "sira", "tahara")

@@ -312,7 +312,7 @@ private fun FlagEditor(name: String, ink: Int, button: String, onName: (String) 
             }
         }
         WideButton(button, pal.accent, onClick = { save() })
-        Text("يبقى اسمك على هاتفك وحده.", fontFamily = Fonts.ui, fontSize = 13.sp, lineHeight = 21.sp, color = pal.muted)
+        Text("اسمك محفوظ على هاتفك، ولا يُرسل إلينا.", fontFamily = Fonts.ui, fontSize = 13.sp, lineHeight = 21.sp, color = pal.muted)
     }
 }
 
