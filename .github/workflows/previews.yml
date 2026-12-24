@@ -20,7 +20,7 @@ on:
         required: false
         default: ""
       only:
-        description: "Run one test alone, e.g. RoundPreviewTest: a few minutes, its pictures go to branch previews-ui"
+        description: "Run one test alone: RoundPreviewTest (pictures on branch previews-ui) or RoundTapTest (taps, results on preview-logs)"
         required: false
         default: ""
 
@@ -51,7 +51,7 @@ jobs:
         env:
           ONLY: ${{ github.event.inputs.only }}
         run: |
-          python3 tools/previews/enable_paparazzi.py
+          case "$ONLY" in *TapTest) python3 tools/previews/enable_robolectric.py;; *) python3 tools/previews/enable_paparazzi.py;; esac
           mkdir -p app/src/test/java/app/usulcards
           cp "tools/previews/$(basename "$ONLY").kt" app/src/test/java/app/usulcards/
 
@@ -63,12 +63,15 @@ jobs:
           cp tools/previews/ArtPreviewTest.kt tools/previews/QuizPreviewTest.kt tools/previews/ShelfPreviewTest.kt tools/previews/SeasonPreviewTest.kt app/src/test/java/app/usulcards/
 
       - name: Render the scenes
+        env:
+          ONLY: ${{ github.event.inputs.only }}
         run: |
           set -o pipefail
-          gradle :app:recordPaparazziDebug --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle.log"
+          case "$ONLY" in *TapTest) task=testDebugUnitTest;; *) task=recordPaparazziDebug;; esac
+          gradle ":app:$task" --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle.log"
 
       - name: Push the pictures of one test to the previews-ui branch
-        if: github.event.inputs.only
+        if: ${{ github.event.inputs.only && !endsWith(github.event.inputs.only, 'TapTest') }}
         run: |
           mkdir -p "$RUNNER_TEMP/ui"
           find app/src/test/snapshots -name "*.png" -exec cp {} "$RUNNER_TEMP/ui/" \;
@@ -97,7 +100,7 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" previews
 
       - name: Push the errors to the preview-logs branch
-        if: failure()
+        if: ${{ failure() || endsWith(github.event.inputs.only, 'TapTest') }}
         run: |
           mkdir -p "$RUNNER_TEMP/log"
           grep -E "^e: |error:|What went wrong|FAILED|Exception|Caused by" "$RUNNER_TEMP/gradle.log" | head -200 > "$RUNNER_TEMP/log/errors.txt" || true
