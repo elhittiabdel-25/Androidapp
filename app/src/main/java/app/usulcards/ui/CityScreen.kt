@@ -105,7 +105,7 @@ internal fun CityPage(
         item {
             Column(Modifier.padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(c.city.name, fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 26.sp, lineHeight = 42.sp, color = pal.ink)
-                Text(c.section, fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 25.sp, color = pal.gold)
+                Text("قسم ${c.section}", fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 25.sp, color = pal.gold)
                 Text(c.city.why, fontFamily = Fonts.naskh, fontSize = 17.sp, lineHeight = 32.sp, color = pal.ink, modifier = Modifier.padding(top = 4.dp))
             }
         }

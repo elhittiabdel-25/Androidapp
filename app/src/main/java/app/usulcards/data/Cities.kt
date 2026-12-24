@@ -3,8 +3,9 @@ package app.usulcards.data
 /**
  * The city that stands for a section on the map (ui/MapScreen.kt), and why this one: most often the scholar whose book
  * the section's cards are taken from, or are close to. No learner's name is written over the three [holy] cities.
+ * [label] is written under the name on the map when the section's own title could be misread there.
  */
-data class City(val id: String, val name: String, val why: String, val holy: Boolean = false)
+data class City(val id: String, val name: String, val why: String, val holy: Boolean = false, val label: String? = null)
 
 object Cities {
     /** One for each section, by the section's id (tools/cards/categories.py); its place is in ui/MapData.kt. */
@@ -15,7 +16,7 @@ object Cities {
         City("adhkar", "دمشق", "مدينة ابن القيم، صاحب «الوابل الصيب» في فضل الذكر وفوائده."),
         City("manhaj", "بغداد", "مدينة الإمام أحمد بن حنبل، إمام أهل السنة، الذي ثبت على قولهم يوم المحنة."),
         City("quran", "القاهرة", "مدينة السيوطي، صاحب «الإتقان في علوم القرآن»."),
-        City("shirk", "الدرعية", "منها انتشرت دعوة الشيخ محمد بن عبد الوهاب إلى التوحيد، وهو صاحب «نواقض الإسلام»."),
+        City("shirk", "الدرعية", "منها انتشرت دعوة الشيخ محمد بن عبد الوهاب إلى التوحيد، وهو صاحب «نواقض الإسلام».", label = "التحذير من الشرك"),
         City("tawhid", "اليمن", "إليه بعث النبي ﷺ معاذًا، وأمره أن يكون أول ما يدعوهم إليه شهادة أن لا إله إلا الله."),
         City("hadith", "بخارى", "بلد الإمام البخاري، صاحب أصح كتاب بعد كتاب الله."),
         City("iman", "نيسابور", "بلد الإمام مسلم، وأول كتب صحيحه بعد مقدمته كتاب الإيمان."),

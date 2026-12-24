@@ -18,8 +18,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -89,6 +91,7 @@ fun UsulApp(
             var openCity by rememberSaveable { mutableStateOf("") }     // the section whose city is open
             var inTest by rememberSaveable { mutableStateOf(false) }    // that city's test
             val mapPlace = remember { MapPlace() }
+            val homeList = rememberLazyListState()                      // the sections page comes back where it was left
             val hasBooks = repo.shelf.isNotEmpty()
             val savedTab = if (hasBooks) 2 else 1
             val shelfProgress = ShelfProgress(
@@ -226,7 +229,7 @@ fun UsulApp(
                                     repo, progress, openCats, { openCats = it }, onAbout = { showAbout = true }, onSearch = { query = ""; searching = true },
                                     onRound = round,
                                     onLearn = { Reminders.nextCard(repo, progress)?.let { openCard(it.id) } },
-                                    onCity = { openCity = it },
+                                    onCity = { openCity = it }, list = homeList,
                                     bottomRoom = if (hasBooks && !progress.booksSeen) 120.dp else 0.dp,
                                 ) { path -> openModule(path) }
                                 tab == 1 && hasBooks -> {
@@ -269,6 +272,7 @@ private fun HomeScreen(
     onRound: () -> Unit,
     onLearn: () -> Unit,
     onCity: (String) -> Unit,
+    list: LazyListState,
     bottomRoom: Dp = 0.dp,
     onOpen: (path: String) -> Unit,
 ) {
@@ -276,6 +280,7 @@ private fun HomeScreen(
     val season = remember { currentSeason() }
     LazyColumn(
         Modifier.fillMaxSize().padding(horizontal = 16.dp),
+        state = list,
         contentPadding = PaddingValues(bottom = bottomRoom),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

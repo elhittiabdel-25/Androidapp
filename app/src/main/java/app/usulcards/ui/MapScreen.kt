@@ -111,7 +111,7 @@ import kotlin.math.roundToInt
 /** What the map shows of one section: [lit] of its [paths] are finished. */
 internal class CityState(val city: City, val section: String, val paths: Int, val lit: Int, val flag: Boolean) {
     val glow: Float get() = if (flag) 1f else if (paths == 0) 0f else lit.toFloat() / paths
-    val said: String get() = "${city.name}، $section، أتممت $lit من $paths" +
+    val said: String get() = "${city.name}، قسم $section، أتممت $lit من $paths" +
         if (!flag) "" else if (city.holy) "، واجتزت الاختبار" else "، ورايتك مرفوعة هناك"
 }
 
@@ -373,7 +373,7 @@ private fun CityMarker(
             ) {
                 Text(c.city.name, fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 13.sp, lineHeight = 21.sp, maxLines = 1, color = if (night) Color(0xFFF6ECD2) else Color(0xFF3A2A18))
                 Text(
-                    c.section, fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, lineHeight = 16.sp, textAlign = TextAlign.Center,
+                    c.city.label ?: c.section, fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, lineHeight = 16.sp, textAlign = TextAlign.Center,
                     color = if (night) Color(0xFFE3BC6A) else Color(0xFF8A5F14),
                 )
             }
