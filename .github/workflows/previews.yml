@@ -45,6 +45,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14.3"
+          cache-read-only: false        # keep the libraries of runs on batch5 too: Maven Central limits repeated downloads
 
       # The Android classes the tap tests run on: 140 MB, fetched once and kept (the server limits how often it is asked).
       - name: Android classes of earlier tap tests
