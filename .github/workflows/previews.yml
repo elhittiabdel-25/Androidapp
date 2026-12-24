@@ -46,6 +46,25 @@ jobs:
         with:
           gradle-version: "8.14.3"
 
+      # The Android classes the tap tests run on: 140 MB, fetched once and kept (the server limits how often it is asked).
+      - name: Android classes of earlier tap tests
+        if: ${{ endsWith(github.event.inputs.only, 'TapTest') }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-14-10818077-i7
+
+      - name: Fetch them the first time
+        if: ${{ endsWith(github.event.inputs.only, 'TapTest') }}
+        run: |
+          J=org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar
+          F="$HOME/.m2/repository/$J"
+          if [ ! -s "$F" ]; then
+            mkdir -p "$(dirname "$F")"
+            curl -fsSL --retry 12 --retry-all-errors --retry-delay 20 -o "$F" "https://repo1.maven.org/maven2/$J"
+          fi
+          ls -la "$F"
+
       - name: Prepare one test alone
         if: github.event.inputs.only
         env:
