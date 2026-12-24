@@ -207,7 +207,7 @@ private fun PickBody(
         onDone(i == q.right)
     }
     LazyColumn(modifier, contentPadding = BodyPadding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { Heading(q.prompt) }
+        item { Heading(q.prompt, if (q.ask == Ask.TrueFalse) "هل هذا الجواب صحيح؟" else "") }
         when (q.ask) {
             Ask.Listen -> item { Hear(q, sound, reading, onPlay) { reading = true } }
             Ask.Who, Ask.TrueFalse -> item {
@@ -463,7 +463,7 @@ private fun Verdict(q: Question, right: Boolean, last: Boolean, cardTitle: Strin
                 q.spec.main != null -> "لا بأس، ستعود إليك غدًا"
                 else -> "لا بأس، تأمّلها مرة أخرى"
             },
-            fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 30.sp, color = tone,
+            fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, lineHeight = 30.sp, color = tone,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
         if (q.explain.isNotEmpty()) {
@@ -525,7 +525,7 @@ internal fun RoundEnd(
                         .onGloballyPositioned { center = it.boundsInRoot().center }.padding(bottom = 22.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Lamps(round.results.take(lit), count, Modifier.height(132.dp))
+                    Lamps(round.results.take(lit), count, Modifier.height(120.dp))
                     Text(
                         when {
                             all -> "أضأتها كلها، ما شاء الله!"
@@ -565,7 +565,7 @@ internal fun RoundEnd(
             if (missed.isNotEmpty()) {
                 item {
                     Text(
-                        "تعود إليك غدًا", fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 30.sp,
+                        "تعود إليك غدًا", fontFamily = Fonts.ui, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 28.sp,
                         color = pal.ink, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp),
                     )
                 }

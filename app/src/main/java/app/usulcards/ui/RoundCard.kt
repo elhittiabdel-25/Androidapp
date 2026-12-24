@@ -102,13 +102,13 @@ internal fun RoundCardView(results: List<Boolean>, line: String, note: String = 
             .padding(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Lamps(results, Rounds.SIZE, Modifier.height(84.dp))
+        Lamps(results, Rounds.SIZE, Modifier.height(76.dp))
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("جولة اليوم", fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 19.sp, lineHeight = 30.sp, color = RoundInk)
+                Text("جولة اليوم", fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 21.sp, lineHeight = 33.sp, color = RoundInk)
                 Text(line, fontFamily = Fonts.ui, fontSize = 13.sp, lineHeight = 21.sp, color = RoundMuted)
                 if (note.isNotEmpty()) Text(note, fontFamily = Fonts.ui, fontSize = 13.sp, lineHeight = 21.sp, color = LampGold)
             }

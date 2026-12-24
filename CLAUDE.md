@@ -32,6 +32,12 @@ Read this instead of exploring. Keep replies short; the owner is a visual learne
   `ArtScene` reads the audio position, so any speed works. After new clips or scenes: tools/cards/pauses.py (clips),
   local/build.sh, tools/cards/tracks.py, finish_pack.py (fails if a track is missing). `beatMillis` is only the pace with
   no voice. Video with voice: `python3 tools/scenes/local/film.py out.mp4 id [--old] [--speed 1.5]`.
+- «جولة اليوم» (2026-12-24): data/Round.kt (review after 1/3/7/30 days, streak with a weekly rest day, six kinds of
+  question; plain Kotlin), saved by ProgressStore, screens in ui/RoundCard.kt + ui/RoundScreen.kt. Questions are built from
+  the cards; only tools/cards/round_items.py is hand-written (true or false, order, who said it, events; checked word for
+  word by finish_pack.py). `tools/round/test.sh [sample]` runs it over all cards here (~20 s). Screenshots, ~3 min:
+  `gh workflow run previews.yml --ref batch5 -f only=RoundPreviewTest` → branch `previews-ui`.
+- App size matters to the owner (260 MB, nearly all voice): no new images, sounds or libraries without asking.
 - Search: ui/Search.kt + data/SearchIndex.kt (offline). Survey: ui/Survey.kt.
 - Reminder: reminder/Reminders.kt + ui/ReminderCard.kt. Summary overlay: ui/Scenes.kt (SceneRecap). Seasons: ui/Seasons.kt.
 - Scene review backlog, worst first: tools/cards/REVIEW-2026-11.md (groups 24-29 not yet reviewed).

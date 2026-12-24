@@ -160,6 +160,12 @@ private fun store(repo: ContentRepo) {
     check(p.xp == 105 && p.roundsToday() == 2 && p.roundScore() == 4) { "the second round has no bonus: ${p.xp}" }
     val due = Review.parse(prefs.getString("due", null))
     check(due.size == 5 && missed.all { due.getValue(it).day == p.today + 1 }) { "missed: $missed, $due" }
+    p.markMissed(repo.cards[7].id); p.markLearned(repo.cards[7].id)
+    p.markLearned(repo.cards[8].id); p.markMissed(repo.cards[8].id)
+    Review.parse(prefs.getString("due", null)).let { d ->
+        check(d.getValue(repo.cards[7].id) == Due(0, p.today + 1)) { "missed, then learned: back tomorrow" }
+        check(d.getValue(repo.cards[8].id) == Due(0, p.today + 1)) { "learned, then missed on reading it again: back tomorrow" }
+    }
     // the streak: active the day before yesterday, so yesterday is the rest day
     val day = java.time.LocalDate.now()
     prefs.edit().putString("streakLast", day.minusDays(2).toString()).putInt("streak", 6).apply()

@@ -201,7 +201,7 @@ fun ModuleScreen(
                                         scope.launch { snackbar.showSnackbar("أتممت مسار «$module»") }
                                         scope.launch { delay(1500); maybeAskReview(ctxReview, progress, player) }
                                     } else if (progress.dailyCount == progress.dailyGoal) {
-                                        scope.launch { snackbar.showSnackbar("أحسنت! أتممت هدف اليوم") }
+                                        scope.launch { snackbar.showSnackbar(goalReached(progress)) }
                                     }
                                 }
                                 scope.launch {
@@ -226,6 +226,7 @@ fun ModuleScreen(
                         // and after a wrong answer the card comes back three cards later
                         onAnswer = { right, at ->
                             if (right) scope.launch { delay(1500); maybeAskReview(ctxReview, progress, player) }
+                            else progress.markMissed(card.id)
                             if (right && progress.markLearned(card.id)) {
                                 maybeAskSurvey()
                                 confetti.burst(at, listOf(pal.ok, pal.gold, pal.accent))
@@ -233,7 +234,7 @@ fun ModuleScreen(
                                     scope.launch { snackbar.showSnackbar("أتممت مسار «$module»") }
                                     scope.launch { delay(1500); maybeAskReview(ctxReview, progress, player) }
                                 } else if (progress.dailyCount == progress.dailyGoal) {
-                                    scope.launch { snackbar.showSnackbar("أحسنت! أتممت هدف اليوم") }
+                                    scope.launch { snackbar.showSnackbar(goalReached(progress)) }
                                 }
                             }
                         },
@@ -450,3 +451,7 @@ private fun RoundNav(label: String, says: String, enabled: Boolean, onClick: () 
         Text(label, fontSize = 18.sp, color = pal.ink)
     }
 }
+
+/** What is said when the day's cards are done: the day's round comes next. */
+private fun goalReached(progress: ProgressStore): String =
+    if (progress.roundsToday() == 0) "أحسنت! أتممت هدف اليوم، وجولة اليوم بانتظارك في الأقسام" else "أحسنت! أتممت هدف اليوم"

@@ -99,7 +99,7 @@ class ProgressStore(ctx: Context) {
         if (id in learned) return false
         refreshDay()
         learned = learned + id
-        due = due + (id to Review.learned(today))
+        due = due + (id to if (due[id]?.box == 0) Review.after(null, false, today) else Review.learned(today))
         xp += 10
         dailyCount += 1
         val e = prefs.edit()
@@ -111,6 +111,13 @@ class ProgressStore(ctx: Context) {
         activeToday(e)
         e.apply()
         return true
+    }
+
+    /** The quiz under a card was missed: the card comes back tomorrow in «جولة اليوم» (once it is learned). */
+    fun markMissed(id: String) {
+        refreshDay()
+        due = due + (id to Review.after(due[id], false, today))
+        prefs.edit().putString("due", Review.format(due)).apply()
     }
 
     // ---- «جولة اليوم»
