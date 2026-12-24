@@ -160,7 +160,7 @@ internal fun QuestionPage(
         }
         Lamps(
             results, count,
-            Modifier.padding(horizontal = 16.dp).clip(RoundedCornerShape(18.dp)).background(LampNight).height(84.dp),
+            Modifier.padding(horizontal = 16.dp).clip(RoundedCornerShape(18.dp)).background(RoundNight).height(84.dp),
             current = if (right == null) at else -1,
         )
         val body = Modifier.weight(1f).fillMaxWidth()
@@ -403,11 +403,11 @@ private fun MatchBody(q: Question, started: Started, modifier: Modifier, onDone:
         items(q.pairs.size) { w ->
             val m = q.shuffle[w]
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Tile(
+                MatchTile(
                     q.pairs[w].first, matched.indexOf(w) + 1, word == w, if (slipped.first == w) slips else 0, bold = true,
                     modifier = Modifier.weight(0.42f).fillMaxHeight(),
                 ) { word = if (word == w) -1 else w; check() }
-                Tile(
+                MatchTile(
                     q.pairs[m].second, matched.indexOf(m) + 1, meaning == m, if (slipped.second == m) slips else 0, bold = false,
                     modifier = Modifier.weight(0.58f).fillMaxHeight(),
                 ) { meaning = if (meaning == m) -1 else m; check() }
@@ -418,7 +418,7 @@ private fun MatchBody(q: Question, started: Started, modifier: Modifier, onDone:
 
 /** A word or a meaning; once matched, both carry the same number. */
 @Composable
-private fun Tile(text: String, number: Int, picked: Boolean, shake: Int, bold: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun MatchTile(text: String, number: Int, picked: Boolean, shake: Int, bold: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val pal = LocalPalette.current
     val x = shaken(shake)
     val found = number > 0
@@ -521,7 +521,7 @@ internal fun RoundEnd(
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             item {
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(LampNight)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(RoundNight)
                         .onGloballyPositioned { center = it.boundsInRoot().center }.padding(bottom = 22.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
@@ -532,7 +532,7 @@ internal fun RoundEnd(
                             round.right == 0 -> "جولة للتعلّم"
                             else -> "أضأت ${round.right} من $count"
                         },
-                        fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 25.sp, lineHeight = 42.sp, color = LampInk,
+                        fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 25.sp, lineHeight = 42.sp, color = RoundInk,
                         textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 16.dp),
                     )
                     Text(
@@ -542,7 +542,7 @@ internal fun RoundEnd(
                             round.right * 2 > count -> "بارك الله فيك، وما أخطأت فيه يعود غدًا"
                             else -> "لا بأس، ما أخطأت فيه يعود إليك حتى تتقنه"
                         },
-                        fontFamily = Fonts.ui, fontSize = 15.sp, lineHeight = 25.sp, color = LampMuted,
+                        fontFamily = Fonts.ui, fontSize = 15.sp, lineHeight = 25.sp, color = RoundMuted,
                         textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 16.dp),
                     )
                 }

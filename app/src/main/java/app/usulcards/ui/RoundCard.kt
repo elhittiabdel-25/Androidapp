@@ -43,9 +43,9 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /** The night the lamps hang in, the same in both themes: a lamp only glows in the dark. */
-internal val LampNight = Brush.verticalGradient(listOf(Color(0xFF0E1A3C), Color(0xFF1E3371)))
-internal val LampInk = Color(0xFFF6F2E4)
-internal val LampMuted = Color(0xFFC3CEE8)
+internal val RoundNight = Brush.verticalGradient(listOf(Color(0xFF0E1A3C), Color(0xFF1E3371)))
+internal val RoundInk = Color(0xFFF6F2E4)
+internal val RoundMuted = Color(0xFFC3CEE8)
 private val LampGold = Color(0xFFF2C568)
 private val Flame = Color(0xFFFFD36B)
 private val Ember = Color(0xFFFF9A2E)
@@ -97,7 +97,7 @@ internal fun RoundCard(repo: ContentRepo, progress: ProgressStore, onPlay: () ->
 @Composable
 internal fun RoundCardView(results: List<Boolean>, line: String, note: String = "", button: String?, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(LampNight)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(RoundNight)
             .clickable(enabled = button != null, role = Role.Button, onClick = onClick)
             .padding(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -108,8 +108,8 @@ internal fun RoundCardView(results: List<Boolean>, line: String, note: String = 
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("جولة اليوم", fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 19.sp, lineHeight = 30.sp, color = LampInk)
-                Text(line, fontFamily = Fonts.ui, fontSize = 13.sp, lineHeight = 21.sp, color = LampMuted)
+                Text("جولة اليوم", fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = 19.sp, lineHeight = 30.sp, color = RoundInk)
+                Text(line, fontFamily = Fonts.ui, fontSize = 13.sp, lineHeight = 21.sp, color = RoundMuted)
                 if (note.isNotEmpty()) Text(note, fontFamily = Fonts.ui, fontSize = 13.sp, lineHeight = 21.sp, color = LampGold)
             }
             if (button != null) {
@@ -151,7 +151,7 @@ internal fun DrawScope.lampString(count: Int, lit: (Int) -> Float, missed: (Int)
         moveTo(0f, string(0f))
         for (s in 1..32) lineTo(w * s / 32f, string(w * s / 32f))
     }
-    drawPath(wire, LampMuted.copy(alpha = 0.5f), style = Stroke(1.2f * hair))
+    drawPath(wire, RoundMuted.copy(alpha = 0.5f), style = Stroke(1.2f * hair))
     val tall = min(h * 0.80f, w / count * 1.25f)
     for (i in 0 until count) {
         val x = w - (i + 0.5f) * w / count
@@ -174,7 +174,7 @@ private fun DrawScope.lamp(hook: Offset, tall: Float, lit: Float, missed: Boolea
                 drawCircle(Brush.radialGradient(listOf(Ember.copy(alpha = strength * on), Ember.copy(alpha = 0f)), heart, r), r, heart)
             }
         }
-        val metal = lerp(if (now) LampInk else LampMuted.copy(alpha = if (missed) 0.5f else 0.8f), Color(0xFFE8B557), on)
+        val metal = lerp(if (now) RoundInk else RoundMuted.copy(alpha = if (missed) 0.5f else 0.8f), Color(0xFFE8B557), on)
         val thin = tall * 0.022f
         drawLine(metal, hook, Offset(x, y(0.09f)), thin)
         drawCircle(metal, tall * 0.038f, Offset(x, y(0.128f)), style = Stroke(thin))
