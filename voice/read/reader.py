@@ -66,7 +66,7 @@ class Voice:
             mask = np.stack([np.arange(Z.shape[2]) < k for k in n])[:, None].astype(np.float32)
             a = dec(None, {"/Mul_7_output_0": flow(None, {"/Add_output_0": Z, "/Cast_2_output_0": mask})[0]})[0].reshape(len(Z), -1)
             return [x[:k * HOP] for x, k in zip(a, n)]
-        self.sound = lambda Z: together(sing, Z, 64, (96 if gpu is not None else 24) * SR // HOP)      # list of [192, frames] -> list of sounds
+        self.sound = lambda Z: together(sing, Z, 64, (48 if gpu is not None else 24) * SR // HOP)      # list of [192, frames] -> list of sounds
 
 
 # ---- the recogniser: how sure it is of each letter we meant ----
@@ -150,6 +150,22 @@ def _align(P, y):
     return (first + last) / 2, best
 
 
+def half(m):
+    """The big matrix products in half precision, all else exact: about twice as fast on a GPU."""
+    import onnx
+    W = {i.name: i for i in m.graph.initializer if i.data_type == 1}; cast = lambda a, b, t: onnx.helper.make_node("Cast", [a], [b], to=t); out = []; done = set()
+    used = [i for n in m.graph.node if n.op_type not in ("MatMul", "Conv") for i in n.input]
+    for k, n in enumerate(list(m.graph.node)):
+        big = [i for i in n.input if i in W and i not in used] if n.op_type in ("MatMul", "Conv") else []
+        if not big or len(big) != sum(i in W for i in n.input): out.append(n); continue
+        for j, i in enumerate(n.input):
+            if i in W:
+                if i not in done: W[i].CopyFrom(onnx.numpy_helper.from_array(onnx.numpy_helper.to_array(W[i]).astype(np.float16), i)); done.add(i)
+            else: out.append(cast(i, f"{i}_h{k}", 10)); n.input[j] = f"{i}_h{k}"
+        o = n.output[0]; n.output[0] = o + "_h"; out += [n, cast(o + "_h", o, 1)]
+    c = [onnx.NodeProto.FromString(n.SerializeToString()) for n in out]; del m.graph.node[:]; m.graph.node.extend(c)
+
+
 class Judge:
     def __init__(self, folder=None, gpu=None):
         import onnx
@@ -158,6 +174,7 @@ class Judge:
         self.name = {v: k for k, v in t.items()}; S = np.zeros((max(t.values()) + 1, len(HEAR) + 1), np.float32); S[:4, 0] = 1
         for k, g in enumerate(HEAR.values()): S[[t[x] for x in g if x in t], k + 1] = 1
         m = onnx.load(next(f"{d}/{x}" for x in ("model.onnx", "model.int8.onnx") if os.path.exists(f"{d}/{x}"))); h = onnx.helper   # only our letters come out
+        if gpu is not None: half(m)
         m.graph.initializer.append(onnx.numpy_helper.from_array(S, "our_letters")); m.graph.node.extend([h.make_node("Softmax", ["logits"], ["shares"], axis=-1), h.make_node("MatMul", ["shares", "our_letters"], ["letters"])])
         m.graph.output.append(h.make_tensor_value_info("letters", onnx.TensorProto.FLOAT, ["N", "T", S.shape[1]])); self.net = session(m.SerializeToString(), gpu); self.room = (48 if gpu is not None else 24) * 16000      # seconds at a time
 
@@ -218,11 +235,11 @@ class Line:
         if not gone or len(y) < 2: return H
         self.y = y; return [self.rate(*h[2:]) for h in H]
 
-    def polish(self, n=8, rounds=4, seed=0, goal=0.03):
+    def polish(self, n=8, rounds=3, seed=0, goal=0.03):
         """The clearest draw of every word, together; words still unclear are drawn again, five at a time."""
         rng = np.random.default_rng(seed); C = self.draw(rng, n); H = self.hear(C); H = self.deaf(H) if self.num else H; best = min(H, key=lambda h: h[0])
         for r in range(rounds + 1):
-            D = np.stack([h[1] for h in H]); mix = [C[i][k] for k, i in enumerate(D.argmin(0))]; weak = set(np.where(D.min(0) > 0.06)[0]) if r < rounds else set()
+            D = np.stack([h[1] for h in H]); mix = [C[i][k] for k, i in enumerate(D.argmin(0))]; weak = set(np.where(D.min(0) > 0.08)[0]) if r < rounds else set()
             C = [mix] + [[x[k] if k in weak else mix[k] for k in range(len(mix))] for x in (self.draw(rng, 5) if weak else [])]
             H = self.hear(C); b = min(H, key=lambda h: h[0]); best = min(best, b, key=lambda h: h[0])
             if best[0] < goal or not weak: break

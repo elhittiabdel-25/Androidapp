@@ -50,7 +50,7 @@ def one(job):
     card, key = job["id"].split("/"); ogg, tmp = f"{OUT}/ogg/{card}/{key}.ogg", f"/tmp/read-{K}.ogg"; os.makedirs(os.path.dirname(ogg), exist_ok=True); os.makedirs(f"{OUT}/raw/{card}", exist_ok=True)
     tail = 0.5 if key == "title" else 0.25 if card == "_lead" else R.TAIL; best, seen = None, []
     for r in range(5):
-        L = R.Line(voice, judge, job["ids"], job["text"]); h = L.polish(8, 4, R.seed(job["id"], r)); raw, spans = R.breathe(h[2], h[3])
+        L = R.Line(voice, judge, job["ids"], job["text"]); h = L.polish(seed=R.seed(job["id"], r)); raw, spans = R.breathe(h[2], h[3])
         sec = R.save(R.touch(raw), tmp, tail); z = R.load(tmp); d = judge.doubt(z, L.y); t = heard(z); w = wrong(job["text"], t); seen.append([round(float(d), 3), round(w, 3)])
         if best is None or d + w < best["d"] + best["w"]:
             best = dict(id=job["id"], d=round(float(d), 4), w=round(w, 4), heard=t, sec=round(sec, 3), at=[round(x * 1000) for x, _ in spans], end=round(spans[-1][1] * 1000), weak=[round(float(x), 2) for x in h[1]]); shutil.move(tmp, ogg)
