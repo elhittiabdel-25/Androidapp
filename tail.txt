@@ -1,0 +1,130 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:checkDebugAarMetadata
+> Task :app:processDebugNavigationResources
+> Task :app:generateDebugResValues
+> Task :app:compileDebugNavigationResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :app:parseDebugLocalResources
+
+> Task :app:processDebugMainManifest
+/home/runner/work/Androidapp/Androidapp/app/src/main/AndroidManifest.xml:17:5-87 Warning:
+	uses-permission#android.permission.INTERNET was tagged at AndroidManifest.xml:17 to remove other declarations but no other declaration present
+
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:processDebugResources
+> Task :app:mergeDebugAssets
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:processDebugUnitTestManifest
+> Task :app:generateDebugUnitTestConfig
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/data/Round.kt:213:79 No cast needed.
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/data/Round.kt:216:99 No cast needed.
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtKit69.kt:257:35 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtKit69.kt:258:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtKit69.kt:269:50 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtKit95.kt:25:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtKit95.kt:27:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtKit95.kt:35:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtKit95.kt:36:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave1.kt:996:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave1.kt:997:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave1.kt:1001:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave1.kt:1002:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave10.kt:62:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave10.kt:64:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave10.kt:79:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave10.kt:80:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave10.kt:81:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave10.kt:82:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave10.kt:408:55 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave10.kt:495:71 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave10.kt:495:136 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave100.kt:47:55 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave100.kt:331:21 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave102.kt:504:95 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave104.kt:38:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave104.kt:62:58 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave104.kt:88:29 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave104.kt:89:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave104.kt:572:64 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave11.kt:246:110 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave11.kt:258:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave11.kt:265:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave11.kt:694:58 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave11.kt:1095:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave11.kt:1097:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave116.kt:250:58 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave117.kt:71:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave117.kt:72:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave12.kt:157:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave12.kt:158:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave120.kt:57:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave120.kt:62:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave125.kt:188:69 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave13.kt:424:65 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave13.kt:593:56 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave131.kt:44:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave131.kt:46:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave185.kt:22:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave185.kt:23:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave185.kt:53:15 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave2.kt:1084:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave2.kt:1085:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave3.kt:388:21 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave3.kt:389:21 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave3.kt:593:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave3.kt:737:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave3.kt:738:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave4.kt:572:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave5.kt:485:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave5.kt:486:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave6.kt:238:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave6.kt:303:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave6.kt:424:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave6.kt:443:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave6.kt:444:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave6.kt:657:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave71.kt:476:59 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave71.kt:477:60 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave71.kt:581:72 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave8.kt:490:67 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave8.kt:490:133 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave8.kt:491:66 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave8.kt:491:142 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave8.kt:650:53 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave9.kt:123:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave9.kt:125:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave9.kt:126:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave9.kt:128:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave9.kt:370:32 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave9.kt:372:52 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Androidapp/Androidapp/app/src/main/java/app/usulcards/ui/ArtWave9.kt:717:21 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:processDebugJavaRes
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798181201488.json
+
+BUILD SUCCESSFUL in 1m 34s
+29 actionable tasks: 29 executed

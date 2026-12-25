@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.usulcards.PromoTapTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-25T06:47:57.203Z" hostname="runnervmee2he" time="16.227">
+  <properties/>
+  <testcase name="rounds" classname="app.usulcards.PromoTapTest" time="5.762"/>
+  <testcase name="search" classname="app.usulcards.PromoTapTest" time="2.665"/>
+  <testcase name="map" classname="app.usulcards.PromoTapTest" time="4.1"/>
+  <testcase name="card" classname="app.usulcards.PromoTapTest" time="1.409"/>
+  <testcase name="tall" classname="app.usulcards.PromoTapTest" time="1.305"/>
+  <testcase name="books" classname="app.usulcards.PromoTapTest" time="0.986"/>
+  <system-out><![CDATA[map ready at sira: sira Offset(455.0, 1343.0) 267 x 131; hajj Offset(435.0, 1718.0) 335 x 131; quran Offset(-390.0, 1031.0) 220 x 131; tajwid Offset(1542.0, 1058.0) 255 x 131; hadith Offset(2150.0, 420.0) 258 x 131
+map ready at hadith: sira Offset(-777.0, 1343.0) 267 x 131; hajj Offset(-797.0, 1718.0) 335 x 131; quran Offset(-1622.0, 1031.0) 220 x 131; tajwid Offset(310.0, 1058.0) 255 x 131; hadith Offset(918.0, 420.0) 258 x 131
+map ready at quran: sira Offset(845.0, 1343.0) 267 x 131; hajj Offset(825.0, 1718.0) 335 x 131; quran Offset(0.0, 1031.0) 220 x 131; tajwid Offset(1932.0, 1058.0) 255 x 131; hadith Offset(2540.0, 420.0) 258 x 131
+map ready at tajwid: sira Offset(-166.0, 1343.0) 267 x 131; hajj Offset(-186.0, 1718.0) 335 x 131; quran Offset(-1011.0, 1031.0) 220 x 131; tajwid Offset(921.0, 1058.0) 255 x 131; hadith Offset(1529.0, 420.0) 258 x 131
+]]></system-out>
+  <system-err><![CDATA[android.os.ServiceManager$ServiceNotFoundException: No service published for: media_metrics
+	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+	at android.app.SystemServiceRegistry$129.createService(SystemServiceRegistry.java:1501)
+	at android.app.SystemServiceRegistry$129.createService(SystemServiceRegistry.java:1496)
+	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+	at jdk.internal.reflect.GeneratedMethodAccessor8.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at org.robolectric.shadows.ShadowContextImpl$_ContextImpl_$$Reflector5.getSystemService(Unknown Source)
+	at org.robolectric.shadows.ShadowContextImpl.getSystemService(ShadowContextImpl.java:84)
+	at android.app.ContextImpl.getSystemService(ContextImpl.java)
+	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+	at androidx.media3.exoplayer.analytics.MediaMetricsListener.create(MediaMetricsListener.java:107)
+	at androidx.media3.exoplayer.ExoPlayerImpl$Api31.lambda$registerMediaMetricsListener$0(ExoPlayerImpl.java:3317)
+	at android.os.Handler.handleCallback(Handler.java:958)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:205)
+	at android.os.Looper.loop(Looper.java:294)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at org.robolectric.shadows.ShadowPausedLooper$LooperReflector$$Reflector1.loop(Unknown Source)
+	at org.robolectric.shadows.ShadowPausedLooper.loop(ShadowPausedLooper.java:472)
+	at android.os.Looper.loop(Looper.java)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+]]></system-err>
+</testsuite>
