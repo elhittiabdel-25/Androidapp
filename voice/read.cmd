@@ -1,1 +1,1 @@
-fetch reiman-voice-read 0 f13621
+start reiman-voice-bench 1 bench1
