@@ -257,12 +257,14 @@ fun BookCover(book: ShelfBook, modifier: Modifier = Modifier, compact: Boolean =
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.height((w * 0.2f).dp))
-            // short titles in one large line; longer ones wrap by word, sized so the longest word fits the width
-            val longest = book.title.split(' ').maxOf { it.length }.coerceAtLeast(1)
-            val ts = w * minOf(0.2f, 1.2f / longest)
+            // short titles in one large line; longer ones wrap by word, sized so the longest word fits the width;
+            // four words take three smaller lines, over the light of the book
+            val words = book.title.split(' ')
+            val longest = words.maxOf { it.length }.coerceAtLeast(1)
+            val ts = w * minOf(if (words.size > 3) 0.135f else 0.2f, 1.2f / longest)
             Text(
                 book.title, fontFamily = Fonts.kufi, fontWeight = FontWeight.Bold, fontSize = ts.sp, lineHeight = (ts * 1.2f).sp,
-                color = gold, textAlign = TextAlign.Center, maxLines = 2,
+                color = gold, textAlign = TextAlign.Center, maxLines = 3,
             )
             if (!compact && book.subtitle.isNotEmpty()) {
                 Spacer(Modifier.height((w * 0.02f).dp))
