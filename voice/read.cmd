@@ -1,1 +1,1 @@
-status reiman-voice-read 0 w17113
+status reiman-voice-read 0 w28719
