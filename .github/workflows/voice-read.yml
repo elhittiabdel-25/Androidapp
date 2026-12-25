@@ -1,6 +1,6 @@
 name: voice-read
 # Reads the app's clips again on a Kaggle GPU (the owner's Kaggle account, through the KAGGLE_JSON secret), as voice-kaggle does
-# for the training. voice/read.cmd: "<start|status|fetch> <kernel reiman-...> <limit, 0 = all clips> [anything]"; pushing a change
+# for the training. voice/read.cmd: "<start|status|fetch> <kernel reiman-...> <limit, 0 = all clips> <part, 0/2 = first of two notebooks> [anything]"; pushing a change
 # to that file runs it. start: private dataset <user>/reiman-read (voice/read + the voice from the release voice-ft) and the
 # private notebook. fetch: its outputs go to the release voice-read.
 on:
@@ -24,8 +24,8 @@ jobs:
         env:
           KAGGLE_JSON: ${{ secrets.KAGGLE_JSON }}
         run: |
-          read ACT KID LIMIT _ < voice/read.cmd; case "$KID" in reiman-*) ;; *) KID=reiman-voice-read;; esac
-          { echo "ACT=$ACT"; echo "KID=$KID"; echo "LIMIT=$(echo "$LIMIT" | grep -E '^[0-9]+$' || echo 0)"; } >> $GITHUB_ENV
+          read ACT KID LIMIT PART _ < voice/read.cmd; case "$KID" in reiman-*) ;; *) KID=reiman-voice-read;; esac
+          { echo "ACT=$ACT"; echo "KID=$KID"; echo "LIMIT=$(echo "$LIMIT" | grep -E '^[0-9]+$' || echo 0)"; echo "PART=$(echo "$PART" | grep -E '^[0-9]/[0-9]$' || echo 0/1)"; } >> $GITHUB_ENV
           [ -n "$KAGGLE_JSON" ] || { echo "KAGGLE_JSON secret missing"; exit 1; }
           mkdir -p ~/.kaggle && printf '%s' "$KAGGLE_JSON" > ~/.kaggle/kaggle.json && chmod 600 ~/.kaggle/kaggle.json
           pip install -q kaggle
@@ -44,7 +44,7 @@ jobs:
           python - <<'P'
           import json, os
           ku, kid = os.environ["KU"], os.environ["KID"]
-          src = ["!S=$(find /kaggle/input -name run_read.sh | head -1); echo script: $S; LIMIT=" + os.environ["LIMIT"] + " bash $S 2>&1 | tee /kaggle/working/read.log | grep -v '^+' | tail -c 200000"]
+          src = ["!S=$(find /kaggle/input -name run_read.sh | head -1); echo script: $S; LIMIT=" + os.environ["LIMIT"] + " PART=" + os.environ["PART"] + " bash $S 2>&1 | tee /kaggle/working/read.log | grep -v '^+' | tail -c 200000"]
           nb = {"cells": [{"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": src}],
                 "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}}, "nbformat": 4, "nbformat_minor": 4}
           json.dump(nb, open("nb/read.ipynb", "w"))
@@ -59,4 +59,4 @@ jobs:
         run: |
           mkdir -p out && kaggle kernels output "$KU/$KID" -p out; ls -la out; tail -60 out/read.log 2>/dev/null | cut -c1-220
           gh release view voice-read >/dev/null 2>&1 || gh release create voice-read --prerelease --target voice-train --title "Kareem reads again" --notes "Every clip read again (tools/tts/read_all.py)."
-          for f in out/*.tar out/raw.tar.* out/read.jsonl out/read.log; do [ -f "$f" ] && gh release upload voice-read "$f" --clobber; done; true
+          for f in out/*.tar out/raw.tar.* out/read.jsonl out/read.log; do [ -f "$f" ] && b="$KID-$(basename "$f")" && mv "$f" "$b" && gh release upload voice-read "$b" --clobber; done; true

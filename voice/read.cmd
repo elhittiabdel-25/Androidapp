@@ -1,1 +1,1 @@
-fetch reiman-voice-read 0 f27118
+start reiman-voice-read-a 0 0/2 full

@@ -16,9 +16,8 @@ curl -sfL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$J.
 ls -la $J
 python -c "import whisper; whisper.load_model('turbo', device='cpu')" || exit 1
 python -c "import torch, onnxruntime as o; o.preload_dlls(); print('torch', torch.__version__, torch.cuda.device_count(), 'onnxruntime', o.__version__, o.get_available_providers())"
-if [ "$LIMIT" = 1 ]; then $PI onnxconverter-common; python bench.py kareem-ft-e399.onnx $J; exit; fi
-GPUS=$(nvidia-smi -L | wc -l); N=$((GPUS * ${PER_GPU:-2})); PID=
-for k in $(seq 0 $((N - 1))); do
+PART=${PART:-0/1}; GPUS=$(nvidia-smi -L | wc -l); H=$((GPUS * ${PER_GPU:-2})); N=$((H * ${PART#*/})); PID=      # PART 0/2: the first of two notebooks
+for k in $(seq $((H * ${PART%/*})) $((H * ${PART%/*} + H - 1))); do
   GPU=$((k % GPUS)) TTS_THREADS=1 OMP_NUM_THREADS=1 HOURS=${HOURS:-9} python read_all.py $k/$N jobs.json out kareem-ft-e399.onnx $J > read-$k.log 2>&1 & PID="$PID $!"
 done
 ( while sleep 120; do nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader | tr '\n' ' '; tail -qn1 read-*.log; done ) & M=$!
