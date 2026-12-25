@@ -16,9 +16,11 @@ t=0.30; track=[]; rows=[]
 for id,text,gap in LINES:
     a=load(f"vo/{id}-{PICK[id]}.wav")
     n=SR//100; e=np.array([np.sqrt(np.mean(a[i:i+n]**2)) for i in range(0,len(a)-n,n)]); on=np.where(e>0.012*max(e)/0.25 if max(e)>0 else 1)[0]
-    lo=max(0,on[0]-3)*n; hi=min(len(a),(on[-1]+6)*n); a=a[lo:hi]
+    lo=max(0,on[0]-3)*n; hi=min(len(a),(on[-1]+6)*n); whole=a; pre=min(lo,8*n); a=a[lo:hi].copy()
     f=int(.01*SR); a[:f]*=np.linspace(0,1,f); a[-3*f:]*=np.linspace(1,0,3*f)
-    a*=10**((-17.0-lufs(np.pad(a,(0,max(0,int(3.2*SR)-len(a))),mode="wrap")))/20)
+    gain=10**((-17.0-lufs(np.pad(a,(0,max(0,int(3.2*SR)-len(a))),mode="wrap")))/20); a*=gain
+    # what is heard keeps its whole ending: the soft release of a last k or t comes after a short silence
+    full=whole[lo-pre:].copy()*gain; full[:f]*=np.linspace(0,1,f); full[-3*f:]*=np.linspace(1,0,3*f)
     e=np.array([np.sqrt(np.mean(a[i:i+n]**2)) for i in range(0,len(a)-n,n)]); q=e<0.05*np.percentile(e,95); ps=[]; i=0
     while i<len(q):
         if q[i]:
@@ -28,7 +30,7 @@ for id,text,gap in LINES:
             i=j
         else: i+=1
     ms=len(a)*1000//SR; w=word_times(text,ms,ps)
-    rows.append((id,t,t+len(a)/SR," ".join(f"{t+x/1000:.3f}" for _,x in w),len(w))); track.append((t,a)); t+=len(a)/SR+gap
+    rows.append((id,t,t+len(a)/SR," ".join(f"{t+x/1000:.3f}" for _,x in w),len(w))); track.append((t-pre/SR,full)); t+=len(a)/SR+gap
 out=np.zeros(int((t+1)*SR),np.float32)
 for s,a in track: i=int(s*SR); out[i:i+len(a)]+=a
 open("timeline.tsv","w").write("\n".join("\t".join([r[0],f"{r[1]:.3f}",f"{r[2]:.3f}",r[3]]) for r in rows)+f"\nend\t{t:.3f}\t{t:.3f}\t\n")
