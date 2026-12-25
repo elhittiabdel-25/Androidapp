@@ -3,14 +3,15 @@
 import glob, json, os, re, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, "../../.."); A = f"{root}/app/src/main/assets"
 O = os.environ.get("SCENE_OUT", "/tmp/scenes"); sys.path.insert(0, f"{root}/tools/cards")
+import numpy as np
 args = sys.argv[1:]; old = "--old" in args; speed = float(args[args.index("--speed") + 1]) if "--speed" in args else 1.0
 out, cid = args[0], args[1]
 c = next(c for c in json.load(open(f"{A}/content/cards.json", encoding="utf-8"))["cards"] if c["id"] == cid); s = c["scene"]; its = s["items"]
 pauses = json.load(open(f"{root}/tools/cards/pauses.json")); from tracks import beat_ms; natural = beat_ms()
-keys = list(dict.fromkeys(i["at"] for i in its)); clips, t = [], 0.4
+keys = [a["key"] for a in c["audio"]]; clips, t = [], 0.4
 for k in keys:
     r = speed; d = pauses[f"{cid}/{k}"][1] / 1000 / r
-    clips.append((k, t, d, r)); t += d + 0.15
+    clips.append((k, t, d, r)); t += d
 FPS = 25; at = {k: (a, d) for k, a, d, _ in clips}
 def go(track, x):
     p = [(0, 0)] + list(zip(track[::2], track[1::2]))
@@ -32,7 +33,11 @@ open(f"{O}/film.tsv", "w", encoding="utf-8").write(row)
 std = sorted(glob.glob("/opt/gradle*/lib/kotlin-stdlib-2*.jar"))[0]
 j = subprocess.Popen(["java", "-Djava.awt.headless=true", "-cp", f"{O}/all:{std}", "app.usulcards.ui.Film", f"{O}/film.tsv", f"{root}/app/src/main/res/font", f"{O}/beats.txt"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
 cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "480x330", "-r", str(FPS), "-i", "-"]
-for k, *_ in clips: cmd += ["-i", f"{A}/audio/{cid}/{k}.ogg"]
-mix = ";".join(f"[{n + 1}:a]atempo={r},adelay={int(a * 1000)}:all=1[a{n}]" for n, (_, a, _, r) in enumerate(clips)) + ";" + "".join(f"[a{n}]" for n in range(len(clips))) + f"amix=inputs={len(clips)}:normalize=0,apad=whole_dur={len(lines) / FPS}[a]"
-subprocess.run(cmd + ["-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-t", str(len(lines) / FPS), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", out], stdin=j.stdout, check=True)
+SR = 48000; sound = np.zeros(int(len(lines) / FPS * SR) + SR, np.float32)                 # the clips one after the other, 9 dB up as in the app
+for k, a, _, r in clips:
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{A}/audio/{cid}/{k}.ogg"] + (["-af", f"atempo={r}"] if r != 1 else []) + ["-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+    p = int(a * SR); x = x[:len(sound) - p]; sound[p:p + len(x)] += x * 10 ** (9 / 20)
+assert np.abs(sound).max() > 0.05, "no sound"
+(np.clip(sound, -1, 1) * 32767).astype("<i2").tofile(f"{O}/film.pcm"); cmd += ["-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", f"{O}/film.pcm"]
+subprocess.run(cmd + ["-map", "0:v", "-map", "1:a", "-t", str(len(lines) / FPS), "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", out], stdin=j.stdout, check=True)
 print(out, f"{len(lines) / FPS:.1f} s")
