@@ -44,6 +44,7 @@ Read this instead of exploring. Keep replies short; the owner is a visual learne
   No borders or countries, no crescents on buildings, the grey-domed Qibli mosque for al-Quds, no green dome over Madinah, no names
   over Makkah, Madinah and al-Quds. Pictures here: `tools/map/render.sh` (seconds). Taps and real screenshots, ~5 min:
   `gh workflow run previews.yml --ref batch5 -f only=MapTapTest` → branch `preview-logs`.
+- Promo film (2026-12-25): `tools/promo/` (README there): flies over the app's own map, real screens from PromoTapTest, Kareem's voice.
 - Before a release: `git fetch origin tag build-NNN --no-tags && tools/round/upgrade.sh build-NNN` (the last public version saves a
   learner's progress, today's code opens it: nothing may be lost). Never rename a card id or a key of ProgressStore. An APK from
   GitHub is signed with the upload key, Google Play's with Google's: one cannot update the other.
