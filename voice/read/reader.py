@@ -33,30 +33,36 @@ def session(model, gpu=None):
     return s
 
 
+def together(run, X, step, room):
+    """Runs a list of arrays [..., length] in batches, padded to whole `step`s, at most `room` of length a batch."""
+    out = []; X = list(X)
+    while X:
+        size = -(-max(x.shape[-1] for x in X) // step) * step; n = max(1, min(len(X), room // size)); b, X = X[:n], X[n:]
+        Z = np.zeros((n, *b[0].shape[:-1], size), np.float32)
+        for z, x in zip(Z, b): z[..., :x.shape[-1]] = x
+        out += list(run(Z, [x.shape[-1] for x in b]))
+    return out
+
+
 class Voice:
-    """Kareem in three parts: text and rhythm, melody, sound."""
+    """Kareem in four parts: text, rhythm, melody, sound; many takes at a time."""
     def __init__(self, model=None, gpu=None):
         import onnx
-        m = onnx.load(model or f"{TOOLS}/vits-piper-ar_JO-kareem-medium/ar_JO-kareem-medium.onnx"); T = onnx.TensorProto
+        m = onnx.load(model or f"{TOOLS}/vits-piper-ar_JO-kareem-medium/ar_JO-kareem-medium.onnx"); info = lambda name, shape: onnx.helper.make_tensor_value_info(name, onnx.TensorProto.FLOAT, shape)
         for n in list(m.graph.node):                                       # the chance in the rhythm comes from outside
-            if n.op_type == "RandomNormalLike" and n.name.startswith("/dp"): m.graph.node.remove(n); m.graph.input.append(onnx.helper.make_tensor_value_info(n.output[0], T.FLOAT, [1, 2, None]))
-        del m.graph.value_info[:]
-        for name, shape in (("/enc_p/Split_output_0", [1, 192, None]), ("/enc_p/Split_output_1", [1, 192, None]), ("/Exp_output_0", [1, 1, None]), ("/Add_output_0", [1, 192, None]), ("/Cast_2_output_0", [1, 1, None]), ("/Mul_7_output_0", [1, 192, None])):
-            m.graph.value_info.append(onnx.helper.make_tensor_value_info(name, T.FLOAT, shape))
-        part = lambda i, o, g: session(onnx.utils.Extractor(m).extract_model(i, o).SerializeToString(), g)
-        self.text = part(["input", "input_lengths", "scales", "/dp/RandomNormalLike_output_0"], ["/enc_p/Split_output_0", "/enc_p/Split_output_1", "/Exp_output_0"], None)
-        self.flow = part(["/Add_output_0", "/Cast_2_output_0"], ["/Mul_7_output_0"], gpu); self.dec = part(["/Mul_7_output_0"], ["output"], gpu)
-
-    def read(self, ids, rng):
-        m, l, w = self.text.run(None, {"input": np.array([ids], np.int64), "input_lengths": np.array([len(ids)], np.int64), "scales": np.array([NOISE, 1.0, NOISE_W], np.float32),
-                                       "/dp/RandomNormalLike_output_0": rng.standard_normal((1, 2, len(ids))).astype(np.float32)})
-        return m, l, np.maximum(1, np.ceil(w[0, 0])).astype(int)
-
-    def sound(self, m, l, d, nz):
-        """d: frames of each symbol; nz: the draw of each frame."""
-        k = np.repeat(np.arange(len(d)), d); z = (m[:, :, k] + nz * np.exp(l[:, :, k]) * NOISE).astype(np.float32)
-        z = self.flow.run(None, {"/Add_output_0": z, "/Cast_2_output_0": np.ones((1, 1, len(k)), np.float32)})[0]
-        return self.dec.run(None, {"/Mul_7_output_0": z})[0].reshape(-1)
+            if n.op_type == "RandomNormalLike" and n.name.startswith("/dp"): m.graph.node.remove(n); m.graph.input.append(info(n.output[0], [None, 2, None]))
+        del m.graph.value_info[:]; E = "/enc_p/"
+        X, K, M, V = E + "encoder/Mul_2_output_0", E + "Cast_1_output_0", E + "Split_output_0", E + "Split_output_1"
+        for name, d in ((X, 192), (K, 1), (M, 192), (V, 192), ("/Exp_output_0", 1), ("/Add_output_0", 192), ("/Cast_2_output_0", 1), ("/Mul_7_output_0", 192)): m.graph.value_info.append(info(name, [None, d, None]))
+        m.graph.value_info.append(info("/Gather_2_output_0", [])); part = lambda i, o, g=None: session(onnx.utils.Extractor(m).extract_model(i, o).SerializeToString(), g)
+        text, beat, flow, dec = part(["input", "input_lengths"], [X, K, M, V]), part([X, K, "/Gather_2_output_0", "/dp/RandomNormalLike_output_0"], ["/Exp_output_0"]), part(["/Add_output_0", "/Cast_2_output_0"], ["/Mul_7_output_0"], gpu), part(["/Mul_7_output_0"], ["output"], gpu)
+        self.text = lambda ids: text.run(None, {"input": np.array([ids], np.int64), "input_lengths": np.array([len(ids)], np.int64)})
+        self.beat = lambda x, k, r: beat.run(None, {X: np.repeat(x, len(r), 0), K: np.repeat(k, len(r), 0), "/Gather_2_output_0": np.array(NOISE_W, np.float32), "/dp/RandomNormalLike_output_0": r})[0][:, 0]
+        def sing(Z, n):
+            mask = np.stack([np.arange(Z.shape[2]) < k for k in n])[:, None].astype(np.float32)
+            a = dec.run(None, {"/Mul_7_output_0": flow.run(None, {"/Add_output_0": Z, "/Cast_2_output_0": mask})[0]})[0].reshape(len(Z), -1)
+            return [x[:k * HOP] for x, k in zip(a, n)]
+        self.sound = lambda Z: together(sing, Z, 64, (96 if gpu is not None else 24) * SR // HOP)      # list of [192, frames] -> list of sounds
 
 
 # ---- the recogniser: how sure it is of each letter we meant ----
@@ -83,6 +89,7 @@ same = lambda w: re.sub("[أإآٱ]", "ا", w).replace("ة", "ه").replace("ى",
 def number(w):
     """Value of a number word, with what may stand before it; None for other words."""
     w = same(w)
+    if w.isdigit(): return int(w)
     for p in ("", "و", "ف", "ب", "ل", "ك", "ال", "وال", "فال", "بال", "كال", "لل"):
         if w.startswith(p) and w[len(p):] in _NUM: return _NUM[w[len(p):]]
 
@@ -93,7 +100,7 @@ def digits(words):
     def flush():
         total = cur = 0
         for n in run:
-            if n >= 1000 and n not in (2000,): total += (cur or 1) * n; cur = 0
+            if n in (1000, 10 ** 6): total += (cur or 1) * n; cur = 0
             elif n == 100 and 0 < cur < 10: cur *= 100
             else: cur += n
         if run: out.append(str(total + cur)); run.clear()
@@ -141,54 +148,60 @@ def _align(P, y):
 
 class Judge:
     def __init__(self, folder=None, gpu=None):
-        d = folder or f"{TOOLS}/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12"
-        f = next(x for x in ("model.onnx", "model.int8.onnx") if os.path.exists(f"{d}/{x}")); self.net = session(f"{d}/{f}", gpu); t = {}
+        import onnx
+        d = folder or f"{TOOLS}/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12"; t = {}
         for l in open(f"{d}/tokens.txt", encoding="utf-8"): l = l.rstrip("\n"); i = l.rfind(" "); t[l[:i]] = int(l[i + 1:])
-        self.ix = [[t[x] for x in g if x in t] for g in HEAR.values()]; self.name = {v: k for k, v in t.items()}
+        self.name = {v: k for k, v in t.items()}; S = np.zeros((max(t.values()) + 1, len(HEAR) + 1), np.float32); S[:4, 0] = 1
+        for k, g in enumerate(HEAR.values()): S[[t[x] for x in g if x in t], k + 1] = 1
+        m = onnx.load(next(f"{d}/{x}" for x in ("model.onnx", "model.int8.onnx") if os.path.exists(f"{d}/{x}"))); h = onnx.helper   # only our letters come out
+        m.graph.initializer.append(onnx.numpy_helper.from_array(S, "our_letters")); m.graph.node.extend([h.make_node("Softmax", ["logits"], ["shares"], axis=-1), h.make_node("MatMul", ["shares", "our_letters"], ["letters"])])
+        m.graph.output.append(h.make_tensor_value_info("letters", onnx.TensorProto.FLOAT, ["N", "T", S.shape[1]])); self.net = session(m.SerializeToString(), gpu); self.room = (96 if gpu is not None else 24) * 16000      # seconds at a time
 
-    def hear(self, a, text=False):
-        """Log-probability of every letter class at every 20 ms (class 0: nothing said)."""
-        x = np.r_[np.zeros(3200), resample_poly(a.astype(np.float64), 320, 441), np.zeros(4800)]; x = (x - x.mean()) / (x.std() + 1e-7)
-        L = self.net.run(None, {"x": x[None].astype(np.float32)})[0][0]
-        if text:
-            p = L.argmax(1); return "".join(self.name[i] for i, b in zip(p, np.r_[-1, p[:-1]]) if i != b and i > 3)
-        L = np.exp(L - L.max(1, keepdims=True)); L /= L.sum(1, keepdims=True)
-        return np.log(np.stack([L[:, :4].sum(1)] + [L[:, i].sum(1) for i in self.ix], 1).astype(np.float64) + 1e-12)
+    def _in(self, a):
+        x = np.r_[np.zeros(3200), resample_poly(a.astype(np.float64), 320, 441), np.zeros(4800)]; return ((x - x.mean()) / (x.std() + 1e-7)).astype(np.float32)
+
+    def hear(self, A):
+        """For each sound: the log-probability of every letter class at every 20 ms (class 0: nothing said)."""
+        f = lambda Z, n: [np.log(p[:(k - 400) // 320 + 1].astype(np.float64) + 1e-12) for p, k in zip(self.net.run(["letters"], {"x": Z})[0], n)]
+        return together(f, [self._in(a) for a in A], 16000, self.room)
+
+    def text(self, a):
+        p = self.net.run(["logits"], {"x": self._in(a)[None]})[0][0].argmax(1); return "".join(self.name[i] for i, b in zip(p, np.r_[-1, p[:-1]]) if i != b and i > 3)
 
     def doubt(self, a, y):
         """Per letter: 0 is perfect, every wrong or blurred letter raises it."""
-        return -_forward(self.hear(a), np.asarray(y)) / len(y)
+        return -_forward(self.hear([a])[0], np.asarray(y)) / len(y)
 
 
 class Line:
     """One clip: `ids`, the voice's symbols of each sentence; `text`, what the recogniser should hear."""
     def __init__(self, voice, judge, ids, text):
-        self.v, self.j, self.y, self.sent, self.ml = voice, judge, np.asarray(target(text)), [], {}
+        self.v, self.j, self.y, self.sent = voice, judge, np.asarray(target(text)), []
         self.num = [k for k, w in enumerate(plain(text).split()) if number(w)]
-        for s in ids:
-            w = np.cumsum(np.r_[0, np.array(s[:-1]) == 3])                 # symbol 3, the space, ends a spoken word
-            self.sent.append((s, w))
+        for s in ids: self.sent.append((np.cumsum(np.r_[0, np.array(s[:-1]) == 3]), *voice.text(s)))   # symbol 3, the space, ends a spoken word
 
-    def draw(self, rng):
-        """One take, cut by spoken word: the rhythm and the draw of every frame."""
-        t = []
-        for n, (ids, w) in enumerate(self.sent):
-            m, l, d = self.v.read(ids, rng); self.ml[n] = (m, l); nz = rng.standard_normal((1, 192, int(d.sum()))).astype(np.float32); e = np.r_[0, np.cumsum(d)]
-            for k in range(w[-1] + 1): s = np.where(w == k)[0]; t.append((d[s], nz[:, :, e[s[0]]:e[s[-1] + 1]]))
-        return t
+    def draw(self, rng, n):
+        """n takes, each cut by spoken word: the rhythm and the draw of every frame."""
+        T = [[] for _ in range(n)]
+        for w, x, mask, _, _ in self.sent:
+            for t, d in zip(T, np.maximum(1, np.ceil(self.v.beat(x, mask, rng.standard_normal((n, 2, len(w))).astype(np.float32)))).astype(int)):
+                nz = rng.standard_normal((192, int(d.sum()))).astype(np.float32); e = np.r_[0, np.cumsum(d)]
+                for k in range(w[-1] + 1): s = np.where(w == k)[0]; t.append((d[s], nz[:, e[s[0]]:e[s[-1] + 1]]))
+        return T
 
-    def hear(self, t):
-        """(doubt of the whole, doubt of each word, sound, [start, end] of each word in seconds, what was heard)"""
-        out, spans, at, i = [], [], 0.0, 0
-        for n, (ids, w) in enumerate(self.sent):
-            c = t[i:i + w[-1] + 1]; i += len(c); out.append(self.v.sound(*self.ml[n], np.concatenate([x[0] for x in c]), np.concatenate([x[1] for x in c], 2))); p = at
-            for x in c: q = p + x[0].sum() * HOP / SR; spans.append((p, q)); p = q
-            at += len(out[-1]) / SR
-        a = np.concatenate(out); return self.rate(a, spans, self.j.hear(a))
+    def hear(self, T):
+        """For each take: (doubt of the whole, doubt of each word, sound, [start, end] of each word in seconds, what was heard)"""
+        Z = []
+        for t in T:
+            i = 0
+            for w, _, _, m, l in self.sent:
+                c = t[i:i + w[-1] + 1]; i += len(c); k = np.repeat(np.arange(len(w)), np.concatenate([x[0] for x in c])); Z.append(m[0][:, k] + np.concatenate([x[1] for x in c], 1) * np.exp(l[0][:, k]) * NOISE)
+        S = self.v.sound(Z); n = len(self.sent); A = [np.concatenate(S[i:i + n]) for i in range(0, len(S), n)]; H = []
+        for t, a, P in zip(T, A, self.j.hear(A)): e = np.r_[0, np.cumsum([x[0].sum() for x in t])] * HOP / SR; H.append(self.rate(a, list(zip(e[:-1], e[1:])), P))
+        return H
 
     def rate(self, a, spans, P):
-        f, sure = _align(P, self.y); sec = (len(a) * 320 / 441 + 8000) / 16000 / len(P)
-        k = np.minimum(np.searchsorted([e for _, e in spans], (f + .5) * sec - .2), len(spans) - 1); D = np.zeros(len(spans))
+        f, sure = _align(P, self.y); k = np.minimum(np.searchsorted([e for _, e in spans], f * .02 + .0125 - .2), len(spans) - 1); D = np.zeros(len(spans))
         for n in range(len(spans)):
             q = -sure[(k == n) & (self.y != CLS[" "])]
             if len(q): D[n] = (q.mean() + q.max()) / 2
@@ -201,17 +214,15 @@ class Line:
         if not gone or len(y) < 2: return H
         self.y = y; return [self.rate(*h[2:]) for h in H]
 
-    def polish(self, takes=8, tries=14, seed=0, goal=0.02):
-        rng = np.random.default_rng(seed); T = [self.draw(rng) for _ in range(takes)]; H = [self.hear(t) for t in T]; H = self.deaf(H) if self.num else H; D = np.stack([h[1] for h in H])
-        best = [T[int(D[:, k].argmin())][k] for k in range(D.shape[1])]; h = self.hear(best); o = min(range(takes), key=lambda i: H[i][0])
-        if H[o][0] < h[0]: best, h = list(T[o]), H[o]
-        for _ in range(tries):                                             # what is still unclear is drawn again, the rest stays
-            if h[0] < goal or h[1].max() < 0.08: break
-            weak = [k for k in np.argsort(-h[1])[:max(1, len(best) // 5)] if h[1][k] > 0.06]
-            if not weak: break
-            n = self.draw(rng); c = [n[k] if k in weak else best[k] for k in range(len(best))]; g = self.hear(c)
-            if g[0] < h[0]: best, h = c, g
-        return h
+    def polish(self, n=8, rounds=4, seed=0, goal=0.02):
+        """The clearest draw of every word, together; words still unclear are drawn again, n at a time."""
+        rng = np.random.default_rng(seed); C = self.draw(rng, n); H = self.hear(C); H = self.deaf(H) if self.num else H; best = min(H, key=lambda h: h[0])
+        for r in range(rounds + 1):
+            D = np.stack([h[1] for h in H]); mix = [C[i][k] for k, i in enumerate(D.argmin(0))]; weak = set(np.where(D.min(0) > 0.06)[0]) if r < rounds else set()
+            C = [mix] + [[x[k] if k in weak else mix[k] for k in range(len(mix))] for x in (self.draw(rng, n - 1) if weak else [])]
+            H = self.hear(C); b = min(H, key=lambda h: h[0]); best = min(best, b, key=lambda h: h[0])
+            if best[0] < goal or not weak: break
+        return best
 
 
 def breathe(a, spans, most=0.42):
@@ -284,20 +295,20 @@ def seed(name, n=0): return zlib.crc32(name.encode()) + n
 
 
 _made = {}
-def read(text, path, takes=6, tries=10, rounds=2):
-    """Voices `text` into `path`. -> doubt per letter (0.02 is very clear, over 0.08 worth a look)"""
+def read(text, path):
+    """Voices `text` into `path`. -> d: doubt per letter (0.02 is very clear, over 0.08 worth a look); at: ms at which each word begins"""
     from arabic_g2p import phonemize
     from espeak_ph import phonemize as espeak
     import kareem
     if re.search("[0-9A-Za-z٠-٩]", text): raise ValueError(f"the voice skips digits and Latin letters; write them as [40|أَرْبَعُونَ]: {text}")
     if not _made: _made.update(v=Voice(), j=Judge())
     L = Line(_made["v"], _made["j"], [kareem.ids(p) for p in phonemize(text, espeak=espeak)], text); best = None
-    for r in range(rounds):
-        h = L.polish(takes, tries, seed(text, r))
+    for r in range(2):
+        h = L.polish(6, 3, seed(text, r))
         if best is None or h[0] < best[0]: best = h
         if best[0] < 0.045: break
-    save(touch(breathe(best[2], best[3])[0]), path); return best[0]
+    a, spans = breathe(best[2], best[3]); save(touch(a), path); return dict(d=float(best[0]), at=[round(x * 1000) for x, _ in spans])
 
 
 if __name__ == "__main__":
-    print(f"doubt {read(sys.argv[1], sys.argv[2]):.3f}")
+    print(read(sys.argv[1], sys.argv[2]))
