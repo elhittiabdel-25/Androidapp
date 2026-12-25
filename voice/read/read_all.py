@@ -55,7 +55,8 @@ def one(job):
         if best is None or d + w < best["d"] + best["w"]:
             best = dict(id=job["id"], d=round(float(d), 4), w=round(w, 4), heard=t, sec=round(sec, 3), at=[round(x * 1000) for x, _ in spans], end=round(spans[-1][1] * 1000), weak=[round(float(x), 2) for x in h[1]]); shutil.move(tmp, ogg)
             sf.write(f"{OUT}/raw/{card}/{key}.flac", np.clip(raw, -1, 1), R.SR, subtype="PCM_16")
-        if best["d"] < 0.05 and best["w"] < 0.04 or r and best["d"] < 0.06 and len({x[1] for x in seen}) == 1: break
+        # clear to both; or, on a second reading, Whisper hears every word (the judge's own quirks stay); or both keep hearing the same
+        if best["w"] < 0.04 and (r or best["d"] < 0.05 and max(best["weak"]) < 0.12) or r > 1 and len({x[1] for x in seen}) == 1: break
     return dict(best, tries=seen)
 
 

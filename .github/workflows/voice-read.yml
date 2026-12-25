@@ -33,7 +33,7 @@ jobs:
       - name: Start
         if: env.ACT == 'start'
         run: |
-          mkdir -p ds nb; cp voice/read/* ds/
+          mkdir -p ds nb; cp voice/read/*.* ds/
           for i in 1 2 3; do gh release download voice-ft -p kareem-ft-e399.onnx -D ds --clobber && break; sleep 10; done
           ls -la ds; [ -s ds/kareem-ft-e399.onnx ]
           printf '{"title":"reiman-read","id":"%s/reiman-read","licenses":[{"name":"other"}]}' "$KU" > ds/dataset-metadata.json

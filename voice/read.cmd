@@ -1,1 +1,1 @@
-fetch reiman-voice-bench 1 f17372
+start reiman-voice-bench 1 bench3
