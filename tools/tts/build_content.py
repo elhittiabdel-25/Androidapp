@@ -8,7 +8,7 @@ Checks : segment counts match, spoken text matches display text (unless marked p
          and every audio clip is transcribed back with Whisper and scored (run with --asr).
 """
 import json, re, subprocess, sys, os, difflib, shutil, concurrent.futures as cf
-from arabic_tts import prepare, strip
+from arabic_tts import strip
 from roundtrip import asr, wer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,27 +41,12 @@ def encode(wav, out):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, *args, out], check=True)
 
 
-VOICE = os.environ.get("VOICE", "g2p")      # g2p: our phonemizer (arabic_g2p.py) + the model run directly;
-                                            # espeak: the older path (sherpa-onnx's espeak-ng on prepare()d text)
-
-
-def tts_wav(text, wav):
-    """Voice `text` with Piper Kareem into a WAV file."""
-    if VOICE == "espeak":
-        subprocess.run([f"{B}/sherpa-onnx-offline-tts", f"--vits-model={M}/ar_JO-kareem-medium.onnx", f"--vits-tokens={M}/tokens.txt",
-                        f"--vits-data-dir={M}/espeak-ng-data", "--num-threads=2", f"--output-filename={wav}", prepare(text)],
-                       check=True, capture_output=True)
-    else:
-        from kareem import speak
-        speak(text, wav)
-    return wav
-
-
-def tts_clip(text, out, wav=None):
-    """Voice `text` with Piper Kareem into `out` (.ogg or .mp3); the WAV is kept next to it (or at `wav`)."""
-    wav = tts_wav(text, wav or os.path.splitext(out)[0] + ".wav")
-    encode(wav, out)
-    return wav
+def tts_clip(text, out):
+    """Kareem reads `text` into `out` (.ogg), see reader.py; the moments its words begin are noted for the animations."""
+    from reader import read
+    from take_in import note
+    note({"/".join(out.split("/")[-2:])[:-4]: read(text, out)["at"]})
+    return out
 
 def main(out, do_asr):
     cards = json.load(open(f"{HERE}/../cards/cards.json", encoding="utf-8"))

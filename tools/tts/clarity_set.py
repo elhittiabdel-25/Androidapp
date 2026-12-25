@@ -12,7 +12,7 @@ import json, os, sys, shutil, concurrent.futures as cf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import best_take as bt                                  # noqa: E402  (asr, raw, TMP)
+import hear as bt                                  # noqa: E402  (asr, raw, TMP)
 from build_content import spoken, letters              # noqa: E402
 from roundtrip import wer                               # noqa: E402
 import kareem                                           # noqa: E402

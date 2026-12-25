@@ -7,10 +7,9 @@ args = sys.argv[1:]; old = "--old" in args; speed = float(args[args.index("--spe
 out, cid = args[0], args[1]
 c = next(c for c in json.load(open(f"{A}/content/cards.json", encoding="utf-8"))["cards"] if c["id"] == cid); s = c["scene"]; its = s["items"]
 pauses = json.load(open(f"{root}/tools/cards/pauses.json")); from tracks import beat_ms; natural = beat_ms()
-slow = set(open(f"{A}/audio/old-kareem.txt").read().split())
 keys = list(dict.fromkeys(i["at"] for i in its)); clips, t = [], 0.4
 for k in keys:
-    r = speed * (1.25 if f"audio/{cid}/{k}.ogg" in slow else 1); d = pauses[f"{cid}/{k}"][1] / 1000 / r
+    r = speed; d = pauses[f"{cid}/{k}"][1] / 1000 / r
     clips.append((k, t, d, r)); t += d + 0.15
 FPS = 25; at = {k: (a, d) for k, a, d, _ in clips}
 def go(track, x):

@@ -18,7 +18,7 @@ def main(pairs, n, models):
 def one(pairs, n, model):
     sys.path.insert(0, HERE)
     import concurrent.futures as cf
-    import best_take as bt
+    import hear as bt
     import kareem
     from build_content import spoken, letters
     from roundtrip import wer

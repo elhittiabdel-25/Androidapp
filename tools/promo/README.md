@@ -10,3 +10,5 @@
 6. `./run.sh Promo speed > speed.txt`, `python3 sound.py`; `./render.sh FROM TO NAME` renders a segment (96 frames each, two at a time, about 8 min in all); join with ffmpeg's concat, `-c:v copy`; `python3 scan.py` looks for flashes and jumps.
 
 The owner's wishes: the voice not slow, «متجر التطبيقات» spoken instead of Google Play (its name only as text, no logo), English subtitles.
+
+Voice: vo.py still speaks with the older kareem.py. For the next film use tools/tts/reader.py (`read(text, "x.ogg")`), the voice of the app since 2026-12-25.

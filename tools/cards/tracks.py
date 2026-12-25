@@ -6,14 +6,16 @@
 
 For every beat: `frac` and `to`, the part of the clip it is told over (from its cue to the next beat's, or the clip's
 end), and `track`, the points [share of that part, progress of the beat] that make each word in the picture come up as
-the voice says it. When a word is spoken is worked out from the clip's text and its pauses: commas and stops are matched
-to the silences, and the letters between them share the time. When a word comes up in the drawing is measured by the
-local renderer (Audit.kt)."""
+the voice says it. When a word is spoken is known exactly for the clips Kareem read since 2026-12-25 (times.json, from the
+voice itself: tools/tts/take_in.py); for the others (Abdullah's) it is worked out from the clip's text and its pauses: commas
+and stops are matched to the silences, and the letters between them share the time. When a word comes up in the drawing is
+measured by the local renderer (Audit.kt)."""
 import glob, json, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "../.."); O = os.environ.get("SCENE_OUT", "/tmp/scenes")
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "../tts"))
 from build_content import spoken                                    # noqa: E402
 from finish_pack import speech_raw                                  # noqa: E402
+from reader import plain                                            # noqa: E402
 ART = f"{ROOT}/app/src/main/java/app/usulcards/ui/Art.kt"
 MARK = re.compile("[\u0610-\u061a\u064b-\u065f\u0670\u0640]")
 STOP = "،.:؛؟!…"
@@ -70,6 +72,16 @@ def word_times(text, ms, pauses):
     return out
 
 
+def said(text, at):
+    """[(bare word, start ms)] of a clip whose voice told when it began each spoken word («ﷺ» is four of them)."""
+    out, k = [], 0
+    for w in text.split():
+        n = len(plain(w).split())
+        if n: out.append((re.sub(r"[^\w]", "", bare(w)), at[k])); k += n
+    assert k == len(at), text
+    return out
+
+
 def stem(w):
     for p in ("وال", "بال", "فال", "كال", "لل", "ال", "و", "ف", "ب", "ل"):
         if w.startswith(p) and len(w) - len(p) >= 3: return w[len(p):]
@@ -110,7 +122,7 @@ def main():
     shutil.copy(f"{ROOT}/app/src/main/assets/content/cards.json", f"{O}/pack.json")
     subprocess.run([sys.executable, f"{HERE}/finish_pack.py", f"{O}/pack.json"], env={**os.environ, "NO_TRACKS": "1"}, stdout=subprocess.DEVNULL, check=True)
     pack = json.load(open(f"{O}/pack.json", encoding="utf-8")); cards = [c for c in pack["cards"] if (c.get("scene") or {}).get("type") == "art"]
-    speech = json.load(open(f"{HERE}/../tts/speech.json", encoding="utf-8")); pauses = json.load(open(f"{HERE}/pauses.json"))
+    speech = json.load(open(f"{HERE}/../tts/speech.json", encoding="utf-8")); pauses = json.load(open(f"{HERE}/pauses.json")); times = json.load(open(f"{HERE}/times.json"))
     rows = []
     for c in cards:
         s = c["scene"]
@@ -128,7 +140,8 @@ def main():
             at = it["at"]
             if at not in W:
                 key = f"{cid}/{at}"
-                W[at] = (word_times(spoken(speech_raw(speech[cid], at)), pauses[key][1], pauses[key][2]), pauses[key][1])
+                text = spoken(speech_raw(speech[cid], at))
+                W[at] = (said(text, times[key]) if key in times else word_times(text, pauses[key][1], pauses[key][2]), pauses[key][1])
         starts, last = [], {}
         for it in items:
             words, ms = W[it["at"]]

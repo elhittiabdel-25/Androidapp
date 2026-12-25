@@ -1,4 +1,4 @@
-import subprocess, re, difflib, sys, json, os
+import subprocess, re, difflib, sys, json, os, tempfile
 B = "sherpa-onnx-v1.12.20-linux-x64-static/bin"
 M = "vits-piper-ar_JO-kareem-medium"
 W = "sherpa-onnx-whisper-small"
@@ -7,7 +7,7 @@ def tts(text, out, speed=1.0):
                     f"--vits-data-dir={M}/espeak-ng-data", f"--vits-length-scale={1/speed}", f"--output-filename={out}", text],
                    check=True, capture_output=True)
 def asr(wav):
-    w16 = wav.replace(".wav", ".16k.wav")
+    w16 = tempfile.mktemp(suffix=".wav")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-ar", "16000", "-ac", "1", w16], check=True)
     r = subprocess.run([f"{B}/sherpa-onnx-offline", f"--whisper-encoder={W}/small-encoder.int8.onnx", f"--whisper-decoder={W}/small-decoder.int8.onnx",
                         f"--tokens={W}/small-tokens.txt", "--whisper-language=ar", "--whisper-task=transcribe", "--num-threads=4", w16],

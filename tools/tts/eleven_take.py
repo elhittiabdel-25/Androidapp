@@ -2,16 +2,16 @@
 speech check heard badly. Each take is downloaded, its loudness set to the app's clips (-25.4 LUFS, the median of
 the enhanced Kareem) and its pace to theirs (8.8 letters a second, atempo kept within 0.9-1.2), encoded like the
 app's clips, transcribed with the same Whisper-small, and it replaces the clip only if it scores clearly better
-(by more than 0.05 WER), as best_take.py does.
+(by more than 0.05 WER). Add the clips it replaces to abdullah.txt and take them out of tools/cards/times.json.
 
     TTS_TOOLS=DIR python3 tools/tts/eleven_take.py takes.tsv        (lines: card<TAB>key<TAB>mp3 url or path)
-Prints one line per clip; run tools/tts/old_voice.py (finish_pack.py) after, before committing.
+Prints one line per clip.
 """
 import os, re, shutil, subprocess, sys, tempfile, urllib.request, concurrent.futures as cf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import best_take as bt                                   # noqa: E402
+import hear as bt                                   # noqa: E402
 from build_content import spoken, letters, encode        # noqa: E402
 from roundtrip import wer                                # noqa: E402
 
