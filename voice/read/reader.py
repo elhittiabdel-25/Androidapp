@@ -28,19 +28,23 @@ def session(model, gpu=None):
     o = ort.SessionOptions(); o.intra_op_num_threads = int(os.environ.get("TTS_THREADS", "2")); o.inter_op_num_threads = 1; o.log_severity_level = 3
     p = ["CPUExecutionProvider"]
     if gpu is not None: p.insert(0, ("CUDAExecutionProvider", {"device_id": gpu, "cudnn_conv_algo_search": "HEURISTIC", "arena_extend_strategy": "kSameAsRequested"}))
-    s = ort.InferenceSession(model, o, providers=p)
-    if gpu is not None and s.get_providers()[0] != "CUDAExecutionProvider": raise SystemExit("no GPU for onnxruntime")
-    return s
+    s = ort.InferenceSession(model, o, providers=p); r = ort.RunOptions()
+    if gpu is not None:
+        if s.get_providers()[0] != "CUDAExecutionProvider": raise SystemExit("no GPU for onnxruntime")
+        r.add_run_config_entry("memory.enable_memory_arena_shrinkage", f"gpu:{gpu}")            # clips differ in length: give memory back
+    return lambda outs, feeds: s.run(outs, feeds, r)
 
 
 def together(run, X, step, room):
     """Runs a list of arrays [..., length] in batches, padded to whole `step`s, at most `room` of length a batch."""
     out = []; X = list(X)
     while X:
-        size = -(-max(x.shape[-1] for x in X) // step) * step; n = max(1, min(len(X), room // size)); b, X = X[:n], X[n:]
-        Z = np.zeros((n, *b[0].shape[:-1], size), np.float32)
+        size = -(-max(x.shape[-1] for x in X) // step) * step; n = max(1, min(len(X), room // size)); b = X[:n]; Z = np.zeros((n, *b[0].shape[:-1], size), np.float32)
         for z, x in zip(Z, b): z[..., :x.shape[-1]] = x
-        out += list(run(Z, [x.shape[-1] for x in b]))
+        try: out += list(run(Z, [x.shape[-1] for x in b])); X = X[n:]
+        except Exception:                                                  # no memory: half as many
+            if n == 1: raise
+            room = n // 2 * size
     return out
 
 
@@ -56,11 +60,11 @@ class Voice:
         for name, d in ((X, 192), (K, 1), (M, 192), (V, 192), ("/Exp_output_0", 1), ("/Add_output_0", 192), ("/Cast_2_output_0", 1), ("/Mul_7_output_0", 192)): m.graph.value_info.append(info(name, [None, d, None]))
         m.graph.value_info.append(info("/Gather_2_output_0", [])); part = lambda i, o, g=None: session(onnx.utils.Extractor(m).extract_model(i, o).SerializeToString(), g)
         text, beat, flow, dec = part(["input", "input_lengths"], [X, K, M, V]), part([X, K, "/Gather_2_output_0", "/dp/RandomNormalLike_output_0"], ["/Exp_output_0"]), part(["/Add_output_0", "/Cast_2_output_0"], ["/Mul_7_output_0"], gpu), part(["/Mul_7_output_0"], ["output"], gpu)
-        self.text = lambda ids: text.run(None, {"input": np.array([ids], np.int64), "input_lengths": np.array([len(ids)], np.int64)})
-        self.beat = lambda x, k, r: beat.run(None, {X: np.repeat(x, len(r), 0), K: np.repeat(k, len(r), 0), "/Gather_2_output_0": np.array(NOISE_W, np.float32), "/dp/RandomNormalLike_output_0": r})[0][:, 0]
+        self.text = lambda ids: text(None, {"input": np.array([ids], np.int64), "input_lengths": np.array([len(ids)], np.int64)})
+        self.beat = lambda x, k, r: beat(None, {X: np.repeat(x, len(r), 0), K: np.repeat(k, len(r), 0), "/Gather_2_output_0": np.array(NOISE_W, np.float32), "/dp/RandomNormalLike_output_0": r})[0][:, 0]
         def sing(Z, n):
             mask = np.stack([np.arange(Z.shape[2]) < k for k in n])[:, None].astype(np.float32)
-            a = dec.run(None, {"/Mul_7_output_0": flow.run(None, {"/Add_output_0": Z, "/Cast_2_output_0": mask})[0]})[0].reshape(len(Z), -1)
+            a = dec(None, {"/Mul_7_output_0": flow(None, {"/Add_output_0": Z, "/Cast_2_output_0": mask})[0]})[0].reshape(len(Z), -1)
             return [x[:k * HOP] for x, k in zip(a, n)]
         self.sound = lambda Z: together(sing, Z, 64, (96 if gpu is not None else 24) * SR // HOP)      # list of [192, frames] -> list of sounds
 
@@ -155,18 +159,18 @@ class Judge:
         for k, g in enumerate(HEAR.values()): S[[t[x] for x in g if x in t], k + 1] = 1
         m = onnx.load(next(f"{d}/{x}" for x in ("model.onnx", "model.int8.onnx") if os.path.exists(f"{d}/{x}"))); h = onnx.helper   # only our letters come out
         m.graph.initializer.append(onnx.numpy_helper.from_array(S, "our_letters")); m.graph.node.extend([h.make_node("Softmax", ["logits"], ["shares"], axis=-1), h.make_node("MatMul", ["shares", "our_letters"], ["letters"])])
-        m.graph.output.append(h.make_tensor_value_info("letters", onnx.TensorProto.FLOAT, ["N", "T", S.shape[1]])); self.net = session(m.SerializeToString(), gpu); self.room = (96 if gpu is not None else 24) * 16000      # seconds at a time
+        m.graph.output.append(h.make_tensor_value_info("letters", onnx.TensorProto.FLOAT, ["N", "T", S.shape[1]])); self.net = session(m.SerializeToString(), gpu); self.room = (48 if gpu is not None else 24) * 16000      # seconds at a time
 
     def _in(self, a):
         x = np.r_[np.zeros(3200), resample_poly(a.astype(np.float64), 320, 441), np.zeros(4800)]; return ((x - x.mean()) / (x.std() + 1e-7)).astype(np.float32)
 
     def hear(self, A):
         """For each sound: the log-probability of every letter class at every 20 ms (class 0: nothing said)."""
-        f = lambda Z, n: [np.log(p[:(k - 400) // 320 + 1].astype(np.float64) + 1e-12) for p, k in zip(self.net.run(["letters"], {"x": Z})[0], n)]
+        f = lambda Z, n: [np.log(p[:(k - 400) // 320 + 1].astype(np.float64) + 1e-12) for p, k in zip(self.net(["letters"], {"x": Z})[0], n)]
         return together(f, [self._in(a) for a in A], 16000, self.room)
 
     def text(self, a):
-        p = self.net.run(["logits"], {"x": self._in(a)[None]})[0][0].argmax(1); return "".join(self.name[i] for i, b in zip(p, np.r_[-1, p[:-1]]) if i != b and i > 3)
+        p = self.net(["logits"], {"x": self._in(a)[None]})[0][0].argmax(1); return "".join(self.name[i] for i, b in zip(p, np.r_[-1, p[:-1]]) if i != b and i > 3)
 
     def doubt(self, a, y):
         """Per letter: 0 is perfect, every wrong or blurred letter raises it."""
@@ -214,12 +218,12 @@ class Line:
         if not gone or len(y) < 2: return H
         self.y = y; return [self.rate(*h[2:]) for h in H]
 
-    def polish(self, n=8, rounds=4, seed=0, goal=0.02):
-        """The clearest draw of every word, together; words still unclear are drawn again, n at a time."""
+    def polish(self, n=8, rounds=4, seed=0, goal=0.03):
+        """The clearest draw of every word, together; words still unclear are drawn again, five at a time."""
         rng = np.random.default_rng(seed); C = self.draw(rng, n); H = self.hear(C); H = self.deaf(H) if self.num else H; best = min(H, key=lambda h: h[0])
         for r in range(rounds + 1):
             D = np.stack([h[1] for h in H]); mix = [C[i][k] for k, i in enumerate(D.argmin(0))]; weak = set(np.where(D.min(0) > 0.06)[0]) if r < rounds else set()
-            C = [mix] + [[x[k] if k in weak else mix[k] for k in range(len(mix))] for x in (self.draw(rng, n - 1) if weak else [])]
+            C = [mix] + [[x[k] if k in weak else mix[k] for k in range(len(mix))] for x in (self.draw(rng, 5) if weak else [])]
             H = self.hear(C); b = min(H, key=lambda h: h[0]); best = min(best, b, key=lambda h: h[0])
             if best[0] < goal or not weak: break
         return best

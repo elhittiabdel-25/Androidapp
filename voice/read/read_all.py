@@ -70,4 +70,5 @@ for n, job in enumerate(mine + [None]):
             continue
         log.write(json.dumps(b, ensure_ascii=False) + "\n"); log.flush(); S.append((b["d"], b["w"], len(b["tries"])))
     if S and (n % 50 == 49 or n == len(mine)): m = np.mean(S, 0); print(f"{K}: {len(S)}/{len(mine)}  doubt {m[0]:.3f}  misheard {m[1] * 100:.1f}%  readings {m[2]:.1f}  {(time.time() - t0) / len(S):.2f} s a clip |", " ".join(f"{k} {v / len(S):.2f}" for k, v in spent.items()), flush=True)
+    if n == 20: print(K, "memory:", os.popen("nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader").read().replace("\n", " | "), flush=True)
 print(K, "finished", len(again), "failed once", flush=True)
