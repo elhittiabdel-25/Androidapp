@@ -63,6 +63,8 @@ Read this instead of exploring. Keep replies short; the owner is a visual learne
 - Clarity run 12 (kareem-ft-e548/598/648, 2026-11-18): slightly clearer, but the melody switches between speakers
   inside one sentence: REJECTED; keep e399. Voice training paused; the owner will try ElevenLabs later to make
   more training audio. Do not pursue it until he asks.
+- Voice lab (2026-12-25), tools/tts/lab/README.md: `scale_silence` cuts the new Kareem's own pauses, he learned the owner's phone microphone, sentence
+  ends fade; fixes are ready (a touch in the player; reading clips again word by word). Waiting for the owner's ear before the app changes.
 - Training: branch `voice-train`, workflow voice-kaggle (Kaggle GPU via secret KAGGLE_JSON; push voice/kaggle.cmd).
 
 ## Saving tokens
