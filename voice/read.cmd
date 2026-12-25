@@ -1,1 +1,1 @@
-status reiman-voice-read 0 t128765
+fetch reiman-voice-read 0 f2
