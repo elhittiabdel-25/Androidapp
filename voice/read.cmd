@@ -1,1 +1,1 @@
-status reiman-voice-read 0 s1
+status reiman-voice-read 0 s2
