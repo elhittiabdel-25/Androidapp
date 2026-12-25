@@ -11,6 +11,8 @@ The voice itself is the same (kareem-ft-e399). `reader.py` holds the recipe, for
 | Sentence ends faded | last 0.15 s was 28 dB under the voice | `lift`: up to +9 dB for quiet speech |
 | Each take is a throw of dice | badly unclear lines: 8% at randomness 0.667, 2% at 0.5 | 0.5, and every word keeps the clearest of 8 to 23 draws; the line is sounded once, no cuts |
 | Digits were skipped | 6 clips said nothing for «40» | texts with digits are refused: write [40|أَرْبَعُونَ] |
+| Some lines learned by heart, faults and all | about 30 of the 649 clips whose text was in the training recordings: a cut beginning, a slurred end, in every take and at every training stage | such a line is read with 50 or 75% of the original Kareem's text reader (`Voice(share=)`); the sound stays the new Kareem |
+| Now and then a phrase is rushed | 12 clips («الناس» in 0.16 s) | `unhurried`: no word gets less than 0.8 of its usual time |
 
 ## Measured before (40 clips of the app, half of them the old Kareem, 16 kbps Opus, equal loudness; words misheard by Whisper small)
 | | as it was | touch only | read again |
@@ -30,6 +32,7 @@ https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-o
 
 ## All clips (about 3 hours on two Kaggle notebooks with two T4 each, free)
 1. `python3 tools/tts/jobs.py jobs.json`, then on the branch voice-train: `xz -9` it to voice/read/jobs.json.xz, copy reader.py and read_all.py there.
+   For a second pass over the doubtful ones give each job "before", its score so far (doubt + share of words misheard + swallowed): three voices try, only a better clip is written.
 2. Push voice/read.cmd: `start reiman-voice-read-a 0 0/2 x`, and when that run is over `start reiman-voice-read-b 0 1/2 x`; `status ...`; `fetch ...`
    puts the sound (ogg.tar), the sound before the touch (raw.tar.*) and read.jsonl into the release voice-read.
 3. `python3 tools/tts/take_in.py FOLDER`, then pauses.py, tools/scenes/local/build.sh, tracks.py, finish_pack.py.

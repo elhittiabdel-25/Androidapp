@@ -12,7 +12,9 @@ for t in "$@"; do
   echo "$t"
   git -C $ROOT show $t:app/src/main/java/app/usulcards/data/ProgressStore.kt > $W/Old.kt
   git -C $ROOT show $t:app/src/main/assets/content/cards.json | python3 -c 'import json,sys; [print(c["id"], c.get("path") or c.get("module"), sep="\t") for c in json.load(sys.stdin)["cards"]]' > $W/cards.tsv
-  rm -rf $W/old; kc -d $W/old $HERE/FakeContext.kt $HERE/FakeState.kt $W/Old.kt $HERE/UpgradeBefore.kt
+  rm -f $W/data-*.kt; for f in Content Round Cities; do git -C $ROOT show $t:app/src/main/java/app/usulcards/data/$f.kt > $W/data-$f.kt 2>/dev/null || rm -f $W/data-$f.kt; done
+  [ -f $W/data-Round.kt ] && DATAFILES="$HERE/FakeJson.kt $(ls $W/data-*.kt)" || DATAFILES=        # since 1.1.35 progress also holds the round and the map
+  rm -rf $W/old; kc -d $W/old $HERE/FakeContext.kt $HERE/FakeState.kt $DATAFILES $W/Old.kt $HERE/UpgradeBefore.kt
   run -cp $W/old:$STD app.usulcards.UpgradeBeforeKt $W/cards.tsv $W/kept.bin
   (cd $ROOT/app/src/main/assets && run -cp $W/new:$STD app.usulcards.UpgradeAfterKt $W/kept.bin)
 done

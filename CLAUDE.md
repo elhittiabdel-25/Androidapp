@@ -54,17 +54,15 @@ Read this instead of exploring. Keep replies short; the owner is a visual learne
 - Scene review backlog, worst first: tools/cards/REVIEW-2026-11.md (groups 24-29 not yet reviewed).
 
 ## Voice
-- New cards (from 2026-11-15) use the enhanced Kareem: `kareem-ft-e399.onnx` (+ `.onnx.json`) from the `voice-ft`
-  release (fine-tuned on the owner's 51 min of reading, 400 epochs; as clear as Kareem, the owner's melody). Before
-  voicing, download it over `$TTS_TOOLS/vits-piper-ar_JO-kareem-medium/ar_JO-kareem-medium.onnx` (keep the original
-  as `.base.onnx`). About 2000 older clips are still the old Kareem (kept where the speech check heard them better); it is slower,
-  so the app plays the clips listed in assets/audio/old-kareem.txt at 1.25x (tools/tts/old_voice.py, run by
-  finish_pack.py). The speed menu still shows x1.
+- One Kareem everywhere since 2026-12-25: all 8,862 clips read again with `kareem-ft-e399` (fine-tuned on the owner's 51 min of
+  reading) by tools/tts/reader.py: his own pauses, the clearest draw of every word, the phone microphone's colour taken off. The recipe,
+  the numbers, what TTS_TOOLS needs and how to read all clips on Kaggle (~3 h): tools/tts/READING.md. A clip again:
+  `python3 tools/tts/revoice.py card:key`. The voice skips digits: write [40|أَرْبَعُونَ] ("[shown|spoken]").
+- tools/cards/times.json: the ms at which Kareem begins each word, from the voice itself; tracks.py uses it for the animations.
+- 407 clips are Abdullah's (ElevenLabs, paid by the owner, kept on purpose): tools/tts/abdullah.txt.
 - Clarity run 12 (kareem-ft-e548/598/648, 2026-11-18): slightly clearer, but the melody switches between speakers
   inside one sentence: REJECTED; keep e399. Voice training paused; the owner will try ElevenLabs later to make
   more training audio. Do not pursue it until he asks.
-- Voice lab (2026-12-25), tools/tts/lab/README.md: `scale_silence` cuts the new Kareem's own pauses, he learned the owner's phone microphone, sentence
-  ends fade; fixes are ready (a touch in the player; reading clips again word by word). Waiting for the owner's ear before the app changes.
 - Training: branch `voice-train`, workflow voice-kaggle (Kaggle GPU via secret KAGGLE_JSON; push voice/kaggle.cmd).
 
 ## Saving tokens
