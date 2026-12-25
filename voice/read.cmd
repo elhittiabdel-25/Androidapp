@@ -1,1 +1,1 @@
-status reiman-voice-read-b 0 0/2 l12441
+fetch reiman-voice-read-b 0 1/2 m10818
