@@ -33,7 +33,9 @@ jobs:
       - name: Start
         if: env.ACT == 'start'
         run: |
-          mkdir -p ds nb && cp voice/read/* ds/ && gh release download voice-ft -p kareem-ft-e399.onnx -D ds && ls -la ds
+          mkdir -p ds nb; cp voice/read/* ds/
+          for i in 1 2 3; do gh release download voice-ft -p kareem-ft-e399.onnx -D ds --clobber && break; sleep 10; done
+          ls -la ds; [ -s ds/kareem-ft-e399.onnx ]
           printf '{"title":"reiman-read","id":"%s/reiman-read","licenses":[{"name":"other"}]}' "$KU" > ds/dataset-metadata.json
           if kaggle datasets status "$KU/reiman-read" >/dev/null 2>&1; then kaggle datasets version -p ds -m "update $(date -u +%F-%H%M)" --delete-old-versions || exit 1
           else kaggle datasets create -p ds || exit 1; fi
