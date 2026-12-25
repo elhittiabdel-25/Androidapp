@@ -1,1 +1,1 @@
-status reiman-voice-read-a 0 0/2 g32528
+status reiman-voice-read-b 0 0/2 g18142
