@@ -1,1 +1,1 @@
-fetch reiman-voice-read-b 0 1/2 m10818
+start reiman-voice-hard 0 0/1 h1

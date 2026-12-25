@@ -1,11 +1,12 @@
 """Reads all of Kareem's clips again, on GPUs: Kaggle, through the workflow voice-read of the branch voice-train.
 
-    GPU=0 python read_all.py K/N jobs.json OUT MODEL JUDGE_DIR          (process K of N)
+    GPU=0 python read_all.py K/N jobs.json OUT MODEL JUDGE_DIR [ORIGINAL]          (process K of N)
 
 For each clip up to 5 polished readings (reader.py), each stored exactly as the app will play it and heard by two
 recognisers: the judge, letter by letter, and Whisper large-v3-turbo, word by word. The clearest stays.
 Writes OUT/ogg/<card>/<key>.ogg, OUT/raw/<card>/<key>.flac (before the last touch) and OUT/read-K.jsonl (a line a clip).
-jobs.json comes from tools/tts/jobs.py."""
+jobs.json comes from tools/tts/jobs.py. A job with "before", the score of its clip so far, is a hard line: it is read by three voices, ours and
+ours with half and three quarters of the original Kareem (ORIGINAL) reading the text; the clip is written only if it got better."""
 import collections, json, os, re, shutil, sys, time
 import numpy as np, soundfile as sf, torch, whisper
 import onnxruntime as ort
@@ -13,7 +14,7 @@ ort.preload_dlls()
 import reader as R
 
 K, N = map(int, sys.argv[1].split("/")); jobs = json.load(open(sys.argv[2], encoding="utf-8")); OUT = sys.argv[3]; G = int(os.environ.get("GPU", "0")); STOP = time.time() + 3600 * float(os.environ.get("HOURS", "10"))
-voice, judge = R.Voice(sys.argv[4], G), R.Judge(sys.argv[5], G); W = whisper.load_model("turbo", device=f"cuda:{G}"); opt = whisper.DecodingOptions(language="ar", without_timestamps=True, temperature=0.0)
+judge = R.Judge(sys.argv[5], G); VOICES = [R.Voice(sys.argv[4], G)] + ([R.Voice(sys.argv[4], G, x, sys.argv[6]) for x in (.5, .75)] if "before" in jobs[0] else []); W = whisper.load_model("turbo", device=f"cuda:{G}"); opt = whisper.DecodingOptions(language="ar", without_timestamps=True, temperature=0.0)
 
 
 def words(t):
@@ -42,21 +43,31 @@ def timed(name, f):
     def g(*a, **k):
         t = time.time(); r = f(*a, **k); spent[name] += time.time() - t; return r
     return g
-voice.text, voice.beat, voice.sound, judge.hear, heard = timed("text", voice.text), timed("rhythm", voice.beat), timed("sound", voice.sound), timed("judge", judge.hear), timed("whisper", heard)
+for v in VOICES: v.text, v.beat, v.sound = timed("text", v.text), timed("rhythm", v.beat), timed("sound", v.sound)
+judge.hear, heard = timed("judge", judge.hear), timed("whisper", heard)
 R.touch, R.save, R.load = timed("touch", R.touch), timed("file", R.save), timed("file", R.load)
+
+
+def reading(voice, job, r, tail, tmp):
+    """One polished reading, stored in tmp as the app will play it, and what both recognisers make of it."""
+    L = R.Line(voice, judge, job["ids"], job["text"]); h = L.polish(seed=R.seed(job["id"], r)); raw, spans = R.breathe(h[2], h[3]); a = R.touch(raw)
+    sec = R.save(a, tmp, tail); z = R.load(tmp); t = heard(z); weak = [round(float(x), 2) for x in h[1]]
+    return dict(id=job["id"], d=round(float(judge.doubt(z, L.y)), 4), w=round(wrong(job["text"], t), 4), quiet=round(R.swallowed(a, spans), 2), heard=t, sec=round(sec, 3), at=[round(x * 1000) for x, _ in spans], end=round(spans[-1][1] * 1000), weak=weak), raw
 
 
 def one(job):
     card, key = job["id"].split("/"); ogg, tmp = f"{OUT}/ogg/{card}/{key}.ogg", f"/tmp/read-{K}.ogg"; os.makedirs(os.path.dirname(ogg), exist_ok=True); os.makedirs(f"{OUT}/raw/{card}", exist_ok=True)
-    tail = 0.5 if key == "title" else 0.25 if card == "_lead" else R.TAIL; best, seen = None, []
-    for r in range(5):
-        L = R.Line(voice, judge, job["ids"], job["text"]); h = L.polish(seed=R.seed(job["id"], r)); raw, spans = R.breathe(h[2], h[3])
-        sec = R.save(R.touch(raw), tmp, tail); z = R.load(tmp); d = judge.doubt(z, L.y); t = heard(z); w = wrong(job["text"], t); seen.append([round(float(d), 3), round(w, 3)])
-        if best is None or d + w < best["d"] + best["w"]:
-            best = dict(id=job["id"], d=round(float(d), 4), w=round(w, 4), heard=t, sec=round(sec, 3), at=[round(x * 1000) for x, _ in spans], end=round(spans[-1][1] * 1000), weak=[round(float(x), 2) for x in h[1]]); shutil.move(tmp, ogg)
-            sf.write(f"{OUT}/raw/{card}/{key}.flac", np.clip(raw, -1, 1), R.SR, subtype="PCM_16")
+    tail = 0.5 if key == "title" else 0.25 if card == "_lead" else R.TAIL; best, seen, hard = None, [], "before" in job; low = job.get("before", 99)
+    for r in range(6 if hard else 5):
+        n = r if hard and r < 3 else best["voice"] if hard else 0                    # hard: once with each voice, then the best one again
+        b, raw = reading(VOICES[n], job, r + 5 * hard, tail, tmp); b["voice"] = n; b["score"] = round(b["d"] + b["w"] + b["quiet"] + 0.015 * n, 3); seen.append([n, b["d"], b["w"], b["quiet"]])
+        if best is None or b["score"] < best["score"]:
+            best = b
+            if b["score"] < low - 0.01 or not hard: shutil.move(tmp, ogg); sf.write(f"{OUT}/raw/{card}/{key}.flac", np.clip(raw, -1, 1), R.SR, subtype="PCM_16"); best["taken"] = True
+        if hard:
+            if best["score"] < 0.05 or r == 2 and best["score"] > low - 0.03 or r > 2 and best["score"] < 0.1: break      # clear; or nothing helps: the recognisers' own quirk
         # clear to both; or, on a second reading, Whisper hears every word (the judge's own quirks stay); or both keep hearing the same
-        if best["w"] < 0.04 and (r or best["d"] < 0.05 and max(best["weak"]) < 0.12) or r > 1 and len({x[1] for x in seen}) == 1: break
+        elif best["w"] < 0.04 and (r or best["d"] < 0.05 and max(best["weak"]) < 0.12) or r > 1 and len({x[2] for x in seen}) == 1: break
     return dict(best, tries=seen)
 
 
@@ -69,7 +80,6 @@ for n, job in enumerate(mine + [None]):
             print(K, x["id"], "failed:", repr(e)[:160], flush=True); torch.cuda.empty_cache()
             if job: again.append(x)
             continue
-        log.write(json.dumps(b, ensure_ascii=False) + "\n"); log.flush(); S.append((b["d"], b["w"], len(b["tries"])))
-    if S and (n % 50 == 49 or n == len(mine)): m = np.mean(S, 0); print(f"{K}: {len(S)}/{len(mine)}  doubt {m[0]:.3f}  misheard {m[1] * 100:.1f}%  readings {m[2]:.1f}  {(time.time() - t0) / len(S):.2f} s a clip |", " ".join(f"{k} {v / len(S):.2f}" for k, v in spent.items()), flush=True)
-    if n == 20: print(K, "memory:", os.popen("nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader").read().replace("\n", " | "), flush=True)
+        log.write(json.dumps(b, ensure_ascii=False) + "\n"); log.flush(); S.append((b["d"], b["w"], len(b["tries"]), "taken" in b))
+    if S and (n % 50 == 49 or n == len(mine)): m = np.mean(S, 0); print(f"{K}: {len(S)}/{len(mine)}  doubt {m[0]:.3f}  misheard {m[1] * 100:.1f}%  readings {m[2]:.1f}  taken {m[3] * 100:.0f}%  {(time.time() - t0) / len(S):.2f} s a clip |", " ".join(f"{k} {v / len(S):.2f}" for k, v in spent.items()), flush=True)
 print(K, "finished", len(again), "failed once", flush=True)

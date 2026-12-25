@@ -20,6 +20,7 @@ except ImportError: njit = lambda **k: (lambda f: f)
 
 SR, HOP = 22050, 256
 NOISE, NOISE_W = 0.5, 0.8                  # calmer than Piper's 0.667: a quarter of the badly unclear lines, the same melody
+MARKS, QUIET = (4, 8, 10, 11, 12, 13), (0, 1, 2, 3, 120, 121)      # the voice's symbols: punctuation; others that take no time of their own
 HEAD, TAIL = 0.06, 0.39                    # silence around a clip: 0.45 s between two sentences of a card
 TOOLS = os.environ.get("TTS_TOOLS", "/home/claude/tts-tools")
 
@@ -49,10 +50,19 @@ def together(run, X, step, room):
 
 
 class Voice:
-    """Kareem in four parts: text, rhythm, melody, sound; many takes at a time."""
-    def __init__(self, model=None, gpu=None):
+    """Kareem in four parts: text, rhythm, melody, sound; many takes at a time.
+    share: how much of the original Kareem reads the text. The voice knows some 650 lines by heart, those of its training, and about
+    30 of them with the faults of their recording (a cut beginning, a slurred end): read by half or three quarters of the
+    original they come out right, and the sound stays the same man."""
+    def __init__(self, model=None, gpu=None, share=0.0, original=None):
         import onnx
-        m = onnx.load(model or f"{TOOLS}/vits-piper-ar_JO-kareem-medium/ar_JO-kareem-medium.onnx"); info = lambda name, shape: onnx.helper.make_tensor_value_info(name, onnx.TensorProto.FLOAT, shape)
+        m = onnx.load(model or f"{TOOLS}/vits-piper-ar_JO-kareem-medium/ar_JO-kareem-medium.onnx")
+        if share:
+            o = {i.name: i for i in onnx.load(original or f"{TOOLS}/vits-piper-ar_JO-kareem-medium/ar_JO-kareem-medium.base.onnx").graph.initializer}; A = onnx.numpy_helper
+            other = {i for n in m.graph.node if not n.name.startswith(("/enc_p", "/dp")) for i in n.input}
+            for i in m.graph.initializer:
+                if i.name not in other and i.data_type == 1 and i.name in o and o[i.name].dims == i.dims: i.CopyFrom(A.from_array((A.to_array(i) * (1 - share) + A.to_array(o[i.name]) * share).astype(np.float32), i.name))
+        info = lambda name, shape: onnx.helper.make_tensor_value_info(name, onnx.TensorProto.FLOAT, shape)
         for n in list(m.graph.node):                                       # the chance in the rhythm comes from outside
             if n.op_type == "RandomNormalLike" and n.name.startswith("/dp"): m.graph.node.remove(n); m.graph.input.append(info(n.output[0], [None, 2, None]))
         del m.graph.value_info[:]; E = "/enc_p/"
@@ -194,18 +204,30 @@ class Judge:
         return -_forward(self.hear([a])[0], np.asarray(y)) / len(y)
 
 
+def unhurried(d, w, ids, slow=1.0):
+    """Now and then the voice rushes through a phrase («الناس» in 0.16 s): no word gets less than 0.8 of its usual time."""
+    d = d.copy(); sound = ~np.isin(ids, MARKS + QUIET)
+    for k in range(w[-1] + 1):
+        i = np.where((w == k) & sound)[0]
+        if not len(i): continue
+        s = slice(np.searchsorted(w, k), i[-1] + 1); usual = len(i) * 0.064 + 0.021; t = d[s].sum() * HOP / SR      # up to its last sound: the pause after it is free
+        d[s] = np.maximum(1, np.round(d[s] * slow * (0.9 * usual / t if t < 0.8 * usual else 1)))
+    return d
+
+
 class Line:
     """One clip: `ids`, the voice's symbols of each sentence; `text`, what the recogniser should hear."""
     def __init__(self, voice, judge, ids, text):
         self.v, self.j, self.y, self.sent = voice, judge, np.asarray(target(text)), []
         self.num = [k for k, w in enumerate(plain(text).split()) if number(w)]
-        for s in ids: self.sent.append((np.cumsum(np.r_[0, np.array(s[:-1]) == 3]), *voice.text(s)))   # symbol 3, the space, ends a spoken word
+        for s in ids: self.sent.append((np.cumsum(np.r_[0, np.array(s[:-1]) == 3]), *voice.text(s), np.array(s)))   # symbol 3, the space, ends a spoken word
 
-    def draw(self, rng, n):
+    def draw(self, rng, n, slow=1.0):
         """n takes, each cut by spoken word: the rhythm and the draw of every frame."""
         T = [[] for _ in range(n)]
-        for w, x, mask, _, _ in self.sent:
+        for w, x, mask, _, _, ids in self.sent:
             for t, d in zip(T, np.maximum(1, np.ceil(self.v.beat(x, mask, rng.standard_normal((n, 2, len(w))).astype(np.float32)))).astype(int)):
+                d = unhurried(d, w, ids, slow)
                 nz = rng.standard_normal((192, int(d.sum()))).astype(np.float32); e = np.r_[0, np.cumsum(d)]
                 for k in range(w[-1] + 1): s = np.where(w == k)[0]; t.append((d[s], nz[:, e[s[0]]:e[s[-1] + 1]]))
         return T
@@ -215,7 +237,7 @@ class Line:
         Z = []
         for t in T:
             i = 0
-            for w, _, _, m, l in self.sent:
+            for w, _, _, m, l, _ in self.sent:
                 c = t[i:i + w[-1] + 1]; i += len(c); k = np.repeat(np.arange(len(w)), np.concatenate([x[0] for x in c])); Z.append(m[0][:, k] + np.concatenate([x[1] for x in c], 1) * np.exp(l[0][:, k]) * NOISE)
         S = self.v.sound(Z); n = len(self.sent); A = [np.concatenate(S[i:i + n]) for i in range(0, len(S), n)]; H = []
         for t, a, P in zip(T, A, self.j.hear(A)): e = np.r_[0, np.cumsum([x[0].sum() for x in t])] * HOP / SR; H.append(self.rate(a, list(zip(e[:-1], e[1:])), P))
@@ -244,6 +266,12 @@ class Line:
             H = self.hear(C); b = min(H, key=lambda h: h[0]); best = min(best, b, key=lambda h: h[0])
             if best[0] < goal or not weak: break
         return best
+
+
+def swallowed(a, spans):
+    """How much of the words cannot be heard: 0 when each comes within 9 dB of the voice at its loudest moment."""
+    e = np.convolve(a.astype(np.float64) ** 2, np.ones(441) / 441, "same"); top = np.percentile(e, 95)
+    return sum(max(0.0, -9 - 10 * np.log10(e[int(x * SR):max(int(y * SR), int(x * SR) + 200)].max(initial=1e-12) / top)) for x, y in spans) / 10
 
 
 def breathe(a, spans, most=0.42):
@@ -316,18 +344,23 @@ def seed(name, n=0): return zlib.crc32(name.encode()) + n
 
 
 _made = {}
+def voice(share=0.0):
+    if share not in _made: _made[share] = Voice(share=share)
+    return _made[share]
+
+
 def read(text, path):
     """Voices `text` into `path`. -> d: doubt per letter (0.02 is very clear, over 0.08 worth a look); at: ms at which each word begins"""
     from arabic_g2p import phonemize
     from espeak_ph import phonemize as espeak
     import kareem
     if re.search("[0-9A-Za-z٠-٩]", text): raise ValueError(f"the voice skips digits and Latin letters; write them as [40|أَرْبَعُونَ]: {text}")
-    if not _made: _made.update(v=Voice(), j=Judge())
-    L = Line(_made["v"], _made["j"], [kareem.ids(p) for p in phonemize(text, espeak=espeak)], text); best = None
-    for r in range(2):
-        h = L.polish(6, 3, seed(text, r))
-        if best is None or h[0] < best[0]: best = h
-        if best[0] < 0.045: break
+    if "judge" not in _made: _made["judge"] = Judge()
+    ids = [kareem.ids(p) for p in phonemize(text, espeak=espeak)]; best = None
+    for r, share in enumerate((0, 0, .5, .75)):
+        if best and best[0] < (0.045 if r < 2 else 0.12): break
+        h = Line(voice(share), _made["judge"], ids, text).polish(6, 3, seed(text, r))
+        if best is None or h[0] < best[0] - (.02 if share else 0): best = h
     a, spans = breathe(best[2], best[3]); save(touch(a), path); return dict(d=float(best[0]), at=[round(x * 1000) for x, _ in spans])
 
 
