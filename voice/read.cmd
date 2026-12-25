@@ -1,1 +1,1 @@
-start reiman-voice-bench 1 bench1
+status reiman-voice-bench 1 z19728
