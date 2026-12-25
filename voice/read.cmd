@@ -1,1 +1,1 @@
-start reiman-voice-read 80 try1
+status reiman-voice-read 0 s1
