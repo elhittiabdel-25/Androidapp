@@ -23,6 +23,7 @@ jobs:
           mkdir -p ~/.kaggle && printf '%s' "$KAGGLE_JSON" > ~/.kaggle/kaggle.json && chmod 600 ~/.kaggle/kaggle.json
           pip install -q kaggle
           KU=$(python -c "import json,os;print(json.load(open(os.path.expanduser('~/.kaggle/kaggle.json')))['username'])"); K="$KU/$NAME"
+          if [ "$ACT" = drop ]; then kaggle kernels delete -y "$K" 2>&1 | sed "s/$KU/***/g" || kaggle kernels delete --help | head -12; exit 0; fi # only this notebook, which starts with rafiqi-
           if [ "$ACT" = start ]; then
             mkdir nb && SMOKE=$SMOKE HOURS=$HOURS K="$K" SHAPE="$SHAPE" python - <<'P'
           import base64, json, os
