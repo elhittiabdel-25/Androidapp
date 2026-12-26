@@ -1,0 +1,51 @@
+name: rafiqi-train
+# Rafiqi's second ear, taught on a Kaggle GPU (the owner's account, through the KAGGLE_JSON secret). Nothing here belongs to Re-Iman.
+# kaggle.cmd: "start <smoke 0|1> <hours>", "status" or "fetch"; pushing a change to it runs it (last word: anything, to make the line differ).
+# start pushes ear.py as the private script <user>/rafiqi-ear; fetch puts what it left into the pre-release "rafiqi-ear".
+on:
+  push:
+    branches: [rafiqi-train]
+    paths: ["kaggle.cmd"]
+permissions:
+  contents: write
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kaggle
+        env:
+          KAGGLE_JSON: ${{ secrets.KAGGLE_JSON }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read -r ACT SMOKE HOURS REST < kaggle.cmd
+          mkdir -p ~/.kaggle && printf '%s' "$KAGGLE_JSON" > ~/.kaggle/kaggle.json && chmod 600 ~/.kaggle/kaggle.json
+          pip install -q kaggle
+          KU=$(python -c "import json,os;print(json.load(open(os.path.expanduser('~/.kaggle/kaggle.json')))['username'])"); K="$KU/rafiqi-ear"
+          if [ "$ACT" = start ]; then
+            mkdir nb && SMOKE=$SMOKE HOURS=$HOURS K="$K" python - <<'P'
+          import base64, json, os
+          code = base64.b64encode(open("ear.py", "rb").read()).decode()
+          open("nb/main.py", "w").write(f'''import base64, os, subprocess, sys
+          open("/tmp/ear.py", "wb").write(base64.b64decode("{code}"))
+          sys.exit(subprocess.call([sys.executable, "/tmp/ear.py"], env=dict(os.environ, SMOKE="{os.environ["SMOKE"]}", HOURS="{os.environ["HOURS"]}")))
+          '''.replace("\n          ", "\n"))
+          json.dump(dict(id=os.environ["K"], title="rafiqi-ear", code_file="main.py", language="python", kernel_type="script", is_private=True, enable_gpu=True, enable_internet=True,
+                         machine_shape="NvidiaTeslaT4", dataset_sources=[], competition_sources=[], kernel_sources=[]), open("nb/kernel-metadata.json", "w"))
+          P
+            python -m py_compile nb/main.py && kaggle kernels push -p nb | sed "s/$KU/***/g"
+            sleep 45
+          fi
+          kaggle kernels status "$K" 2>&1 | sed "s/$KU/***/g"
+          if [ "$ACT" = fetch ]; then
+            mkdir out && kaggle kernels output "$K" -p out > /dev/null; ls -la out; cat out/log.txt | cut -c1-400 | tail -90; python - <<'P'
+          import glob, json
+          for f in glob.glob("out/*.log"):
+              try: L = json.load(open(f))
+              except Exception: continue
+              print("".join(x.get("data", "") for x in L if x.get("stream_name") == "stderr")[-3000:])
+          P
+            gh release view rafiqi-ear >/dev/null 2>&1 || gh release create rafiqi-ear --prerelease --target rafiqi-train --title "Rafiqi: second ear (training)" --notes "Work in progress for the Rafiqi app; not part of Re-Iman."
+            for f in out/*.pt out/log.txt; do [ -f "$f" ] && gh release upload rafiqi-ear "$f" --clobber; done; true
+          fi
