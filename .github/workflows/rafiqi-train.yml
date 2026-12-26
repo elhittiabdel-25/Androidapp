@@ -38,6 +38,7 @@ jobs:
             sleep 45
           fi
           kaggle kernels status "$K" 2>&1 | sed "s/$KU/***/g"
+          if [ "$ACT" = status ]; then kaggle kernels list -m --sort-by dateRun --page-size 6 2>&1 | sed "s/$KU/***/g" | cut -c1-160; for k in $(kaggle kernels list -m --sort-by dateRun --page-size 4 --csv 2>/dev/null | tail -n +2 | cut -d, -f1); do kaggle kernels status "$k" 2>&1 | sed "s/$KU/***/g"; done; kaggle quota 2>&1 | head -12 | sed "s/$KU/***/g"; fi
           if [ "$ACT" = fetch ]; then
             mkdir out && kaggle kernels output "$K" -p out > /dev/null; ls -la out; cat out/log.txt | cut -c1-400 | tail -90; python - <<'P'
           import glob, json
