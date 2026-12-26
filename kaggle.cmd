@@ -1,1 +1,1 @@
-start 0 7 rafiqi-ear-full NvidiaTeslaT4 1798310670
+status 0 0 rafiqi-ear 1798310738
