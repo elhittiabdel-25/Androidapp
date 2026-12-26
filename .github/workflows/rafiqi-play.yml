@@ -1,0 +1,31 @@
+name: Rafiqi to Google Play
+
+# Puts a release of Rafiqi (github.com/elhittiabdel-25/Rafiqi) into its closed test on Google Play. It lives here because this
+# repository holds the upload key PLAY_SERVICE_ACCOUNT_JSON. This branch has nothing else, and Re-Iman's own files and
+# releases are not touched. To send a version: put it and the checksum of its .aab in version.txt, then push.
+on:
+  push:
+    branches: [rafiqi-play]
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the release and check that it is the one meant
+        run: |
+          read -r VERSION SUM STATUS < version.txt
+          curl -fsSL --retry 3 -o Rafiqi.aab "https://github.com/elhittiabdel-25/Rafiqi/releases/download/v$VERSION/Rafiqi-$VERSION.aab"
+          echo "$SUM  Rafiqi.aab" | sha256sum -c
+          echo "STATUS=$STATUS" >> "$GITHUB_ENV"
+      - uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.ael.rafiqi
+          releaseFiles: Rafiqi.aab
+          track: alpha
+          status: ${{ env.STATUS }}
+          whatsNewDirectory: whatsnew
