@@ -119,12 +119,13 @@ def reciters(minutes,test):
     import pyarrow.parquet as pq; from concurrent.futures import ThreadPoolExecutor; W=[]; got=collections.Counter()
     for v,k in VOICES.items():
         if bool(TEST.search(v))==test: W+=[(v,i) for i in random.Random(v).sample(k,min(len(k),1 if SMOKE else 2))]
-    random.Random(3).shuffle(W); W=W[:2] if SMOKE else W
+    random.Random(3).shuffle(W); W=W[:2] if SMOKE else W; left=collections.Counter(i for _,i in W) # neighbours share a file: it goes after its last use
     def get(w):
         try: return w,hub('fawazahmed0/quran-audio',f'data/train-{w[1]:05d}-of-00261.parquet')
         except Exception as e: say('shard',w,str(e)[:120]); return w,None
     with ThreadPoolExecutor(4) as ex:
         for (v,i),p in ex.map(get,W):
+            left[i]-=1
             if not p: continue
             f=pq.ParquetFile(p); G=list(range(f.num_row_groups)); random.Random(i).shuffle(G); stop=got[v]+minutes*30
             for g in G:
@@ -133,7 +134,8 @@ def reciters(minutes,test):
                     b=r['audio']['bytes']
                     if r['reciter']!=v or not b or not r['verse'] or len(b)>700000 or got[v]>=stop: continue
                     got[v]+=len(b)/14000; yield dict(id=f"{v}:{r['chapter']}:{r['verse']}",voice='q:'+v,sa=(int(r['chapter']),int(r['verse']))),b
-            del f; os.remove(os.path.realpath(p))
+            del f
+            if not left[i]: os.remove(os.path.realpath(p))
 def fetch(name,gen,limit=None):
     """-> <name>.i16 and what is in it"""
     from concurrent.futures import ThreadPoolExecutor
@@ -264,6 +266,7 @@ class Ear(nn.Module):
         for b in s.blocks: x=b(x,mask,s.drop)
         return s.head(s.ln(x))
 def whisper(path,layers=99):
+    if path.endswith('ours.pt'): z=torch.load(path,map_location='cpu',weights_only=False); m=Ear(*z['shape']); m.load_state_dict({k:v.float() if v.is_floating_point() else v for k,v in z['ema'].items()}); return m
     if path.endswith('.safetensors'): from safetensors.torch import load_file; w=load_file(path)
     else: w=torch.load(path,map_location='cpu',weights_only=True)
     g=lambda n:w['model.encoder.'+n].float(); L=min(layers,1+max(int(a.split('.')[3]) for a in w if a.startswith('model.encoder.layers.'))); D=g('conv1.weight').shape[0]; m=Ear(D,L,D//64); sd=m.state_dict()
@@ -329,11 +332,16 @@ def main():
         try:
             if fetch(n,g,lim): names.append(n)
         except Exception: say(n,'FAILED',traceback.format_exc()[-900:])
+    if len(names)<5 and not os.environ.get('ONLY'): say('STOPPED: only',names); sys.exit(1) # better no run than one without its best source
     of=max(1,NG); spawn(label,[(r,of,names) for r in range(of)]); say('labelled')
     REF=json.load(open(os.environ.get('REF') or fetchref())); REF={(a['s'],a['a']):a for a in REF['ayahs']}; keep(names,REF)
     until=T0+HOURS*3600-240; base=os.environ.get('BASE') or hub('tarteel-ai/whisper-base-ar-quran','pytorch_model.bin','model'); jobs=[(0,'base',base,99,3e-4,384. if NG else 48.,until)]
-    if NG>1: jobs.append((1,'small6',hub('openai/whisper-small','model.safetensors','model'),6,3e-4,320.,until))
+    if NG>1:
+        try: jobs.append((1,'more',fetchours(),99,1.5e-4,384.,until))
+        except Exception as e: say('ours not found:',e); jobs.append((1,'small6',hub('openai/whisper-small','model.safetensors','model'),6,3e-4,320.,until))
     spawn(teach,jobs); say('DONE',[(os.path.basename(f),round(os.path.getsize(f)/1e6)) for f in glob.glob(OUT+'/*.pt')])
+def fetchours():
+    import urllib.request; p=TMP+'/ours.pt'; urllib.request.urlretrieve('https://github.com/elhittiabdel-25/androidapp/releases/download/rafiqi-ear/ear-base-best.pt',p); return p
 def fetchref():
     import urllib.request; p=TMP+'/reference.json'; urllib.request.urlretrieve('https://raw.githubusercontent.com/elhittiabdel-25/Rafiqi/main/app/src/main/assets/engine/reference.json',p); return p
 if __name__=='__main__': main()
