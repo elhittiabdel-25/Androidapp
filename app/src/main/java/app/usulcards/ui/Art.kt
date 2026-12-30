@@ -2388,7 +2388,7 @@ internal fun beatMillisC(kind: String): Int = when (kind) {
     "shmuadhsaad1" -> 5500
     "shmasud1", "shkhalid3" -> 5750
     "shbilal0", "shbilal1", "shbilal2", "shbilal3", "shmasud0", "shmasud2", "shmasud3", "shmuadh0", "shmuadh1", "shmuadh3", "shubayy1", "shubayy2", "shubayy3", "shhurayra1", "shhurayra2", "shhurayra3", "shkhalid1", "shkhalid2", "shmuadhsaad2" -> 6000
-    else -> 1000
+    else -> if (kind.last().isDigit() && (kind.startsWith("pr") || kind.startsWith("qs"))) 6000 else 1000       // the stories
 }
 
 /** Seconds since the scene appeared (stays at 0 when the system's animations are off). */

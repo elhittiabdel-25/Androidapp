@@ -37,7 +37,12 @@ Read this instead of exploring. Keep replies short; the owner is a visual learne
   the cards; only tools/cards/round_items.py is hand-written (true or false, order, who said it, events; checked word for
   word by finish_pack.py). `tools/round/test.sh [sample]` runs it over all cards here (~20 s). Screenshots, ~3 min:
   `gh workflow run previews.yml --ref batch5 -f only=RoundPreviewTest` → branch `previews-ui`.
-- The map of cities (2026-12-24): the sections as 17 cities, a second view of the sections page («قائمة | خريطة»). Facts of each
+- The stories (2026-12-30): 107 cards, sections `anbiya` (Mount Sinai) and `sahaba` (Basra). Text: cards_batch114-117.py through
+  stories.py (each card carries its quiz, `quizx`); every phrase is checked by verify_stories.py against Bukhari, Muslim, Tirmidhi,
+  al-Bidaya and the Siyar. Prophets: only Quran and sound hadith, no Isra'iliyyat (owner). Scenes: ArtTale.kt (the stage: nabi, light,
+  rasul, sahabi, crowd, animals) + ArtWave211-215.kt; the tags stand in the `//@ card-id : …` line above each scene, and
+  tools/scenes/tales.py writes scenes_tales.py and Art.kt from them: run it before local/build.sh.
+- The map of cities (2026-12-24): the sections as 19 cities, a second view of the sections page («قائمة | خريطة»). Facts of each
   city: data/Cities.kt (each claim checked; keep the reason next to the section's own books). Land: ui/MapArt.kt from the 11 KB of
   ui/MapData.kt, written by `tools/map/gen.py` (places, ranges, trees, names; needs Natural Earth's land-50m.json, see its head).
   Buildings and city pages: ui/CityArt.kt. Screens: ui/MapScreen.kt, ui/CityScreen.kt; the test is `Rounds.test` + `CityTest`.

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Pictures of the map and its cities in seconds, without Android (run tools/scenes/local/build.sh once a session first):
 #   render.sh OUT.png PX [night]                      the whole map, PX pixels a map unit
-#   render.sh cities OUT.png PX [GLOW]                the seventeen cities side by side
+#   render.sh cities OUT.png PX [GLOW]                the nineteen cities side by side
 #   render.sh scenes OUT.png hadith,quran,... [night] pages of cities
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/../.." && pwd); U=$ROOT/app/src/main/java/app/usulcards/ui

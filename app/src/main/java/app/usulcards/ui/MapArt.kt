@@ -21,7 +21,7 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /*
- * The land under the seventeen cities, from al-Andalus to the Oxus: seas, rivers, ranges, dunes and what grows there.
+ * The land under the nineteen cities, from al-Andalus to the Oxus: seas, rivers, ranges, dunes and what grows there.
  * All of it is drawn from the few kilobytes of MapData.kt (written by tools/map/gen.py), one map unit being one unit
  * of the drawing. No borders and no countries, on purpose.
  */
