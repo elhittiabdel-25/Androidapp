@@ -1,0 +1,15 @@
+name: Where Rafiqi stands on Google Play
+# Asks only: opens a scratch edit, reads the tracks, has Google validate a full release of the current version, and deletes the edit. Nothing is committed.
+on:
+  push:
+    branches: [rafiqi-check]
+permissions:
+  contents: read
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-auth requests && python3 check.py
+        env:
+          KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
