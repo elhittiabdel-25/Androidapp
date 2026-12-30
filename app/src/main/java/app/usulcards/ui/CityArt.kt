@@ -340,10 +340,10 @@ private fun CitySite.sinai() {
         poly(c.up(0.12f), l, 0f, l + (x - l) * 0.42f, h * 0.5f, l + (x - l) * 0.62f, h * 0.56f, x, h, x + (r - x) * 0.12f, h * 0.62f, x + (r - x) * 0.05f, h * 0.3f, x + (r - x) * 0.2f, 0f)
         poly(c.down(0.36f), x, h, x + (r - x) * 0.34f, h * 0.68f, x + (r - x) * 0.46f, h * 0.7f, r, 0f, x + (r - x) * 0.2f, 0f, x + (r - x) * 0.05f, h * 0.3f, x + (r - x) * 0.12f, h * 0.62f)
     }
-    peak(-24f, -13f, 0f, 24f, rock.down(0.12f)); peak(2f, 15f, 24f, 27f, rock.down(0.06f)); peak(-19f, 0f, 19f, 34f, rock)
-    val way = listOf(-7f to 0f, 3f to 5f, -6f to 10.4f, 2f to 15.6f, -4f to 20.4f, 0.4f to 25f)
+    peak(-23f, -12f, 0f, 18f, rock.down(0.12f)); peak(3f, 14f, 23f, 20f, rock.down(0.06f)); peak(-19f, 0f, 19f, 27f, rock)
+    val way = listOf(-7f to 0f, 3f to 4f, -5.6f to 8.2f, 2f to 12.2f, -3f to 16f, 0.4f to 19.6f)
     for ((a, b) in way.zip(way.drop(1))) d.drawLine(Pale.copy(alpha = 0.8f), at(a.first, a.second), at(b.first, b.second), 0.7f * s, StrokeCap.Round)
-    val fire = at(-6.4f, 12.6f)
+    val fire = at(-7f, 11f)
     d.drawCircle(Brush.radialGradient(listOf(WindowLit.copy(alpha = 0.35f + 0.6f * glow), WindowLit.copy(alpha = 0f)), fire, 9f * s), 9f * s, fire)
     d.drawCircle(Color(0xFFFFF2C4), 1.5f * s, fire)
     tree(-19f, -1.6f, 3f); tree(20f, -2f, 3.2f, 1); palm(12f, -2.4f, 8f)
