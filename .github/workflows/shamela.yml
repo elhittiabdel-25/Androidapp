@@ -22,7 +22,7 @@ jobs:
       - name: Fetch books from shamela.ws (skipping ones already here)
         run: |
           : > /tmp/todo.txt
-          while read -r name bid; do [ -n "$name" ] && [ ! -s "sources/shamela/$name.txt" ] && echo "$name $bid" >> /tmp/todo.txt; done < sources/shamela.txt
+          while read -r name bid range; do [ -n "$name" ] && [ ! -s "sources/shamela/$name.txt" ] && echo "$name $bid $range" >> /tmp/todo.txt; done < sources/shamela.txt
           python3 tools/shamela_fetch.py /tmp/todo.txt sources/shamela
       - name: Commit
         run: |

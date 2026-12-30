@@ -1,5 +1,5 @@
 """Fetch whole books from shamela.ws as text: one '=== PAGE n ===' block per page.
-usage: python3 shamela_fetch.py LIST OUTDIR   (LIST lines: <name> <book id>)"""
+usage: python3 shamela_fetch.py LIST OUTDIR   (LIST lines: <name> <book id> [first page] [last page])"""
 import re, sys, os, time, html, urllib.request
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
@@ -46,7 +46,7 @@ def main(lst, out):
             f.write(f"# shamela {bid}: {title.group(1).strip() if title else ''}\n# pages: {last}\n")
             i = info.find("الكتاب")
             f.write("# card: " + info[max(0, i):i + 600] + "\n")
-            for n in range(1, last + 1):
+            for n in range(int(p[2]) if len(p) > 2 else 1, (int(p[3]) if len(p) > 3 else last) + 1):
                 f.write(f"\n=== PAGE {n} ===\n{text_of(get(f'https://shamela.ws/book/{bid}/{n}'))}\n")
                 time.sleep(0.4)
         print("done", name, bid, last)
