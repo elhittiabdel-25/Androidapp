@@ -2027,5 +2027,11 @@ from quiz_quran import QUIZ_QURAN        # noqa: E402  (the Quran cards of v1.4)
 QUIZ.update(QUIZ_QURAN)
 from quiz_sira import QUIZ_SIRA          # noqa: E402  (the Sira cards of v1.5)
 QUIZ.update(QUIZ_SIRA)
+from cards_batch114 import NEW114       # noqa: E402  (the stories carry their quizzes: stories.py)
+from cards_batch115 import NEW115       # noqa: E402
+from cards_batch116 import NEW116       # noqa: E402
+from cards_batch117 import NEW117       # noqa: E402
+STORIES = NEW114 + NEW115 + NEW116 + NEW117
+QUIZ.update({c["id"]: c["quizx"] for c in STORIES})
 from quiz_hadith import QUIZ_HADITH      # noqa: E402  (the Hadith cards of v2.0)
 QUIZ.update(QUIZ_HADITH)

@@ -8,8 +8,8 @@ internal const val MAP_H = 491f
 /** Where each section's city stands: "id x y". */
 internal const val SPOTS =
     "jinayat 74 96;muamalat 80 165;usra 187 142;quran 380 220;tahara 467 200;adhkar 523 151;manhaj 682 165;sira 5" +
-    "72 289;hajj 575 372;tawhid 680 437;shirk 758 317;siyam 676 265;tajwid 811 226;iman 876 126;atima 927 217;had" +
-    "ith 946 85;akhlaq 1006 134"
+    "72 289;hajj 575 372;tawhid 680 437;shirk 758 317;siyam 676 265;tajwid 827 232;iman 876 126;atima 927 217;had" +
+    "ith 946 85;akhlaq 1006 134;anbiya 440 255;sahaba 752 219"
 
 /** Land and inland seas: each outline its first point, then two characters a step, in half units. */
 internal const val COAST =
@@ -51,8 +51,9 @@ internal const val ROADS =
     "147,192 EsMbPYQZWgb}QS~159,331 V?VFUKVLdJkK}JaN|K^P[SdZ~373,284 t}TUm{_axwc]YUZRYPZMy;]L_NaQyU}X}YQP~760,441" +
     " }CuF}G}HUO~933,400 }:m=WJ]?g-~1046,301 }KeN}IfMtNbQcSx]}cu_~933,400 sX_VUTSVQVQpQXSXZb^c`bYWYWh]lY|^~1144,5" +
     "77 ?}LZJjO]RZXhj}~1151,745 }bq]}eZTxeYV__X`Yg~1151,745 }9q@|>gIkI}FcL}H}H}HTO~1516,635 !4!4!4/;~1351,530 !Z!" +
-    "Z!Z!Z1W~1364,330 NtKlGc9uMYNYQYWdhw~1364,330 }d}e}dYT}a]T_Vg_jd~1364,330 }=oCwEfL}MTP}JeLqDaMvN}O^P~1622,451" +
-    " l>`IWO`Rr_fT}N}KkM~1751,252 pl`cW[d}RTa}^t~1751,252 }AVNrAk=p1~1891,170 }SRPfVXUXW_he}TZ"
+    "Z!Z!Z1W~760,441 vWbVYTidrr~880,510 n-b8SISAQ3~1364,330 }mVTrikgpo~1364,330 NtKlGc9uMYNYQYWdhw~1504,438 z@fLY" +
+    "PZSh[}oRQ~1364,330 }=oCwEfL}MTP}JeLqDaMvN}O^P~1654,463 V6VFUNVPWQs_gU}N}KkM~1751,252 pl`cW[d}RTa}^t~1751,252" +
+    " }AVNrAk=p1~1891,170 }SRPfVXUXW_he}TZ"
 
 /** Names of seas, deserts and rivers: the text, x, y, its turn, its kind. */
 internal const val PLACES =
@@ -70,42 +71,41 @@ internal const val GROUNDS =
     "!_*y&7*L!c*y'&*L!e*y'r*O!e*y(c*Q!e*y)z*L!X*t%x*k!a!k'8*k!a!k(R*k!a!g+D*X!N!y*f*4!>*g->*h!>*k.V*k!>*Y*0)k!-.p" +
     "*))f!-.p){)f!-.p)r)f!-.p)i)c!-.p)a)_!-.p)X)_!-.p)Q)d!-.p)K)k!-.p)J)c!-.p)H)Z!-.p)I)R!-.p)O)K!-.p)R)B!-.p)U):" +
     "!-.p)Y)2!-.p)_))!-.p)d(}!-.p)l(x!-.p)s(s!-.p)y(l!-.p)u(d!-.p)t([!-.p)t(R!-.p)m(M!-.p)e(I!-.p)^(B!-.p)X(;!-.p" +
-    ")U(3!-.p)S()!-.p)N'}!-.p)P'u!-.p)T'l!-.p)U'd!-.p+a(K!?.[-o(4!?.[.h(i!?.[+/&t!?.[-v''!?.[/C'f!?.[0r&1!?.[&0'(" +
-    "!?.[&)&=!?.[)R'S!5.}"
+    ")U(3!-.p)S()!-.p)N'}!-.p)P'u!-.p)T'l!-.p)U'd!-.p+a(K!?.[-o(4!?.[.h(i!?.[+/&t!?.[-v''!?.[/S'l!?.[0r&1!?.[&0'(" +
+    "!?.[&)&=!?.[.c'_!?.[)R'S!5.}"
 
 /** What stands on it, from the far edge to the near one: the kind, x and y (two characters each, half units), the size. */
 internal const val SIGHTS =
-    "g:7!85f'P!88f&'!8<g7Y!95f(7!9Bf(O!9>g6N!94g4:!::f'?!;:g0D!;8f(a!;Dg4M!;4f&i!<<f)U!<=f*'!=<g9|!=<f%V!=@g1+!=5" +
-    "g:K!==f*;!=Gf'a!>;g6r!>6f)E!>=f&5!?;g:_!?;f&E!@Ag;A!@9f*V!AFf)j!AAg:r!B=g0d!B6g9N!B8g6`!B=g9c!B:f&{!C8f%c!G?" +
-    "g7:!H:g7(!H8f%q!I9f(E!I<g9&!I6g41!J9f))!J;g4P!K9g6v!K4g6P!L5f)O!MEf)x!MEf'8!N=f*2!OAM&e!P_g:Q!Q7g:s!S4f(v!T:" +
-    "g;(!T<f'[!TDf)b!VDv(Q!YXf%j!Y:f*&![=w-R!]7w.l!_9g:0!_3f&J!a?v'P!aAf)-!b:f&5!dFM12!f]M1Q!lrf)C!p@M1o!qow-p!r:" +
-    "v'T!s=f).!sAc'c!tAM2E!utv(q!yYf)j!z>w.@!z8w--!z8r9Y!zWw-P!{;f#=!|<M2Y!}Tw!;#!7f)Q##@c'u##7M%g#&SM%S#'`r8t#(G" +
-    "f#]#)?w.a#)7v)|#*Bv'b#*Lf###*=f%7#+;M3e#+rf#5#.;M3!#/oM3;#0XM3}#2kv'l#3Ic'}#38e7{#5Ed6h#6If%H#79v)c#7Jf#G#8:" +
-    "v)8#;Vf#%#;?f#}#><M4@#?dw5q#?<t*3#A?f#e#B>d71#CHf#9#C:t)r#E?t3W#F?v-c#INv.0#IPt*J#K;w!E#L7f-B#N@t43#N:t)g#N7" +
-    "t)X#N8v(E#OMt3n#P;v.O#PQv/>#QCt3|#QAf+|#Q@v.r#RMt3^#S9v._#SDf-2#S<t;;#U;f+i#VFw!+#V7v-y#VMv/J#XHv)=#[[t:s#]>" +
-    "w%r#^8v1E#^Fd8B#_Fv.}#aNv/y#aJt;_#c<g-T#e8M3)#fZg-l#g8w&@#g6w6*#h8t:f#i7t*W#i8t'3#j5g.*#l3w&a#l=d7q#nJg.9#n8" +
-    "t;%#n?t;R#q:t:4#q5t:!#r7t*c#r<v)H#rFg.F#s3g03#u;M3=#x]t*s#{;g7R#|<g/S#}8g7;%!7t:8%!?t*[%#6w%b%%6g7&%%:g8)%%4" +
-    "M;c%&]w!5%';w5g%(=g/u%*9M;G%*Yc)V%*6w&C%->w(}%-<g/e%-6t+#%-;g:r%05g-e%1<w![%19g.6%2=g6X%3<g6n%4;g;1%47g:X%53" +
-    "t*s%9:m/>%:Om.a%:Ym/)%=Zm.L%?Fm.q%AUg;H%B4t*i%E:t(+%I7m+6%IRm-h%JWm+h%KRm.+%LNg2H%M5f5A%P:w*=%Q6g2b%R4f5V%T?" +
-    "m-@%VQf5j%Z=g1|%_3g2p%_=f&<%d;g9.%d4f%q%e7w(C%h=g8u%h<M3c%iOf&+%i@M5u%lOg5*%l3M;g%l}M4(%lbg8Q%m5M69%nWw(|%o;" +
-    "w(#%x8w)b%z7g8|%z5g8e%{5w)>%{9g4b%|<w!?&!<m&'&%Aw(c&&6m%s&&Ig5:&&5m&7&'Fg5/&.4M4B&.Nt-X&.3t-N&06w(J&37w)f&:6" +
-    "M4L&;Tm%d&<?w(+&<6w(w&?<v.x&C<w)D&D7M4f&K`M54&Oed6+&RPw+A&R>w*3&S>w*Y&W=w+b&Z6d6b&[Bb8l&[4b8M&`4b8`&b4d7.&eF" +
-    "b5o&f6m83&nLw*w&o9b63&x7b6H&{6m82&{At)['!9t)J'%5t!r')5b11'/9t;h'1:r7V'4Fb%g'5:m5i'6Yb&#'62e7+'7Hb0`';6p4A'=<" +
-    "t!n'>9d&f'BOb17'C4d'1'IKe9r'LJm;8'MPt!o'N=d%t'UWd%A'VGb0r'X:o#U'YGe1m'[Jp5-'`>p4h'b>m:w'cId#z'gPb(c'h8m7<'hP" +
-    "o'A'hLd&w'mOb)R'm4b3l'q:d&@'rIm:t'sNb2I't5o/m'tHb)/'v9m74'wAb(r'w:b2}'y3d:('{Eb2[('4m7*((Fd%A(+Ud%u(/Ip*4(/:" +
-    "m:g(0Lm:P(7Im:>(CKd)2(DUd*)(IPm-j(J>m-z(MEr2((MLr1%(N^r1W(OKk/C(]Um:=(aJd#_(bTd(e(cRd%:(hQr4g(jOk/N(kCo%|(oI" +
-    "r54(oCd;>(pHm:/(vVb7<(x7b6W(|6p-!(}>d)t)!Rk/^)'Ub7I)'4w6')(=d)8)+Np:j)-;d*o)1Ur4|)1Md(*)2Qp-*)3<d;Z)3Qk/m)4J" +
-    "p;.)8@p1|)8Cm-d)9Gp:m)=<d#A)=Np97)@:p-9)@<p8f)B:m-h)C:d'@)C[m-U)DJd!b)D]p8})H;p2<)K=d&.)Ofm-l)WBd*4)[Qm&^)^G" +
-    "m-x)_:m&y)_Ld#z)ead*c)fId%S)gQd(@)k]w//)k9m'*)kIm.+)kBd#?)ncd'c)tRt;a)t9m.:)u>o)T)zFt;i*#;t;U*%<e)3*&Kd*F*(J" +
-    "p7%*)6w/4*/7m&4*0Wt;Y*46e%j*;Ip0t*;;m&=*?Tt;[*B;m&Q*BKd#k*Bbm7X*FBm&q*F]w/-*J:m7V*TMp4**[9p3o*_<p+}*f=d*i*iK" +
-    "d#'*med+H*oXr6?*qQw:0*x;p+q*|?b.F*|8w9N+(7r6m+(Zm(F+)Mr*.++ad#Q+0Ob3c+4:b3D+48r)L+4hw:^+47w9-+5;w8g+56r5>+7Y" +
-    "b.8+94m(s+9Xr%-+<Ww0%+=;d!K+=dd*t+?Rr6)+Acm(`+BKr&<+COp2E+I;w9W+K>r4g+Pgw:|+Q;d#1+Q]o3u+SJw8y+T:w:.+U8b3K+V4" +
-    "r&b+YYb.G+Z:p2<+[<r%c+`fb3O+e4w9B+g7r6g+jpk2.+mQw/z+n:r*R+q[e5;+rIr's+shw:?+v:w9p+w9r)8+wVd!++x^t2L+x6r#d+yg" +
-    "p+s+z;w:f+|=p+b+|@w8i+}>r&J-&Sr6&-(sw7a-(7r)m-*ak2>--Ht2Q--:p+|-.=w91-0>p+g-29d!t-3[r5&-5Nr%U-6Ur4Q-=dp6K-?;" +
-    "w9Y-@7r(`-Dew7^-H<r'G-Hia/>-V=a/'-Z=p5Z-]<e*x-]Gw89-^7w8v-a9p54-b>p5C-b8w6k-g7w7W-g6w8X-h8w7w-q=w7>-t7a.|-tE" +
-    "a%/-x>a!c-}Ja#*.#Cw8h.*=w66.+<a#F./Ga%@.0Ba'<.0?a%a.2Jw6|.4;a&k.7Ia%'.8Aa+G.8Aa(+.9Ga'k.:Ea&A.;Ga)Y.<Gw84.<=" +
-    "a!Q.<Ca*}.>@a!-.>Ca(z.?Ew6U.?7a#%.AHw7F.D<a*2.DDm)q.EFa+a.HHa(C.JJa)E.LCa'T.MFw5;.N9v01.NMw7k.O8a#c.OHa%6.OH" +
-    "a'3.OAa&t.RCa+6.R?a%V.SCa*n.THw5i.T=a&Z.VBa!W.W>w4t.X>a)].XBa%k.Z<a*!.Z<a!t.[Ga's.[>w70._7a+P._Fa*:._Dv0F.`Z" +
-    "v0_.a]t0..b9g(..d<g#0.e<w68.e8g!4.f7a'K.fBa(Z.gLw7L.g:g%(.g5g#u.g8g&M.h7g*|.h:a);.i?g&o.i7g'`.i4g#_.j3a(z.kF" +
-    "g%J.m9g%a.m=g#L.n:g'+.n5g%9.n4t/}.o=g+>.q6g)h.r4g*C.r9g*g.t<t0I.t8g*U.u6g'].u4a20.x@g*z.x3g#k.x<g)P.y3g'{.y;" +
-    "t0-.{?g&o.{5a2[/#Dg'P/#6g(8/%9"
+    "f(h!8Ag6r!88f)H!9=f']!:8g0}!:5g;#!:;g7*!;7f(P!;Bg9x!;;g:M!;7g7X!<=g6F!<4g9J!<=f)d!<>f*5!<=f%p!<<g4[!<:g6S!=4" +
+    "f(@!=?g:f!=;g0E!>3f'*!>>g0V!?4g9g!?4f&s!@Df&+!@>g0k!@6f&H!A9f*O!A9g4=!A;f)V!D>g7D!E7g;?!E:f*&!FEg:B!G9g6y!H5" +
+    "g6c!I;g9|!J4f%|!K?f&}!L;f'V!L9f)G!M<f)&!M<f%f!N=g4I!N4f'F!O9g;&!O<f'4!O@g:l!P=M&e!P_g:J!S4f*@!S9g4;!S:f(m!TF" +
+    "f&<!V=g:8!V7f)d!W?v(Q!YXf)y!ZEf%n!]?f%Z!`Gf&'!`Af)+!a9v'P!aAf&:!f:w.2!f9M12!f]M1Q!lrf)2!l:w-B!n7M1o!qoc'i!r7" +
+    "v'T!s=w5h!t8w-(!t6M2E!utf)J!v9w/#!w>v(q!yYr90!{Rr9f!{QM2Y!}Tf)]#!?f#0##9w.%##7f%<##?w.T#%=M%g#&SM%S#'`f#U#)B" +
+    "v)|#*Bv'b#*LM3e#+rw!K#->M3!#/oM3;#0Xf#.#1:M3}#2kv'l#3If#b#5@f#I#6>f#;#7=v)c#7Jf%G#78f#w#9?v)8#;Ve7h#>FM4@#?d" +
+    "w5a#?6d7&#BVf#!#B@w5}#E6t)e#F7t*.#G<v-c#INv.0#IPt*N#L;t3y#N?t)s#N;d7J#NJt3R#OAf-##OBt3f#O8v(E#OMv.O#PQv/>#QC" +
+    "t;8#Q?v.r#RMf-E#REv._#SDw&F#S8v-y#VMv/J#XHf0c#X8f0S#Y=t4*#Y=v)=#[[t3w#[7v1E#^Ft:m#`>v.}#aNw!+#a;t(J#a<t'/#a7" +
+    "v/y#aJw%k#d6M3)#fZt*p#f6w&^#g7t+!#k8g-[#l9t;X#mAt*l#p7d7a#qEg.P#q4t;H#qAg..#q:t'.#q3v)H#rFt;!#r>t:-#t?g-v#t5" +
+    "d8B#uWw5o#v:w%W#w9w!A#w7c)V#w8t;6#w7t*a#x<M3=#x]g/7#|7g7I#}5g0.%!9g6e%#:g6{%%7M;c%&]t*h%'6g/x%';g.3%(7t:5%):" +
+    "w&d%)9g-F%)3w61%*9g/Z%*8c)L%*6M;G%*Yt*|%+8w&C%.<g-i%04w&#%16w(z%26g:y%36m/>%:Om.a%:Ym/)%=Zt*}%=9w!8%?<m.L%?F" +
+    "m.q%AUt(5%C:t('%E<g2B%E3f5@%F9g2g%H8g20%I3m+6%IRm-h%JWm+h%KRm.+%LNw*6%P:f5K%R@f5_%T8g2M%U:m-@%VQw(M%Y:w)+%^7" +
+    "g8H%_9f6N%_9g2l%a5f&@%aAf&1%b=w!R%c;g96%f5g8q%g9f%p%g9M3c%iOM5u%lOw(g%l8M;g%l}M4(%lbg4r%m8M69%nWw(%%o;w*&%o7" +
+    "g9+%u=g54%u8g8g%u9t/!%x5w)C&#>m&'&%Am%s&&Im&7&'Ft4*&)?g5+&):g4b&-5M4B&.Nt-V&.8w'v&29w(G&3>w(n&4:M4L&;Tm%d&<?" +
+    "w)^&=7v.x&C<w!1&F=d6c&HCw(^&J6w+)&J=M4f&K`b9;&O3M54&Oed63&QHw*#&S:w+O&V9w*C&Y6b9A&]8w*^&c9o7'&hJb8d&j:d6P&lM" +
+    "w+/&l7b5y&l7m83&nLb62&v9t)Y&z7m82&{Ab5k&}5b%i'#:t)D'#3e6w'(Jt!u')9r7P'3Mb%|'45t;g'5<b0y'54b%c'67t!s'>5d&t'CL" +
+    "b%c'E5r7z'FLb1Y'F7t!w'L5e2/'MJm;8'MPb0{'Q9e9s'QJb14'Q5p#Z'Q<d&I']Lb(2'c4m:w'cIb(^'d4d%f'dEb)Y'f5d'+'gSb(M'm7" +
+    "m:t'sNb3G'v7d&)'vLb3e'x3d#|'yId:*'}Gb3*(#9o'C(*Fd%P(.Qm:g(0Lo/N(1Gb2q(18p*:(5;m:P(7Im:>(CKr1z(DLd)((EXd)u(Jk" +
+    "r1-(TXk/C(]Um:=(aJp+K(d:d;Z(hOk/N(kCd%W(lUd(](oPd#h(oYr4g(sCw5c(t7m:/(vVb6j(x2d)J(yjr53(zEd*7({Zw6'(|6p20(}C" +
+    "p(@)#=p+|)&;p;*)&Ak/^)'Ud!t))kb7A))4d%y)+Vb6^).5d'u)4ik/m)4Jp1o)4>r4v)6Jp8s)9>p2%)9=d%-)<dp8d)?8p9&)C=e#G)DK" +
+    "d(b)Hip1{)I;d*U)JWd'A)J^p;))K@p24)M<w/&)O8m-x)U:d*y)[Im&^)^Gm&y)_Ld(4)iad*3)jZd&1)jQm-|)jBe)@)kFm'*)kId#8)nP" +
+    "w/%)o:m..)q:d#w)rYd%X)uPp44)w<t;^)x<d*z*!Jd'Q*%]t;i*'7p6v*);o)o*.Km&4*0Wp7'*8>t;Y*=?d#Q*=Tm&=*?Tt;i*?<m&Q*BK" +
+    "d%3*CSw/9*D=m7X*FBm&q*F]m7V*TMp+_*X@p3s*Z:d+%*^Mp4**_<r6n*eSd#7*o_d!V*o]p+s*p=d+E*tQr66*xZw:S*y6w9s*}9p+n+%9" +
+    "d*k+%Md!-+&Lm(F+)Mr*/+*Pw8x+*=w9G++;r4t+0Tb3Q+0:b3;+14r)?+3_r5M+6im(s+9Xw0&+;6w:h+;;m(`+BKr6z+Blb.[+B9b2p+E:" +
+    "w9o+J>w93+K<r4@+Lro3`+NFb.E+O:r&A+OPp2U+R=r*^+Tiw8m+X9w:H+]9d#%+]Or5!+_[p2B+`<w/z+c9b3^+c7b.Q+d7d!9+d_r'#+ea" +
+    "d#R+eZr%d+e`w9a+f6w;!+j9k2.+mQw:++n;r6;+skw9A+u>r(`+ufr%0+vfw8a+z9p+a+}<r5Z-%dr*6-'[t2T-)<r)D-)Yk2>--Hw7O--7" +
+    "p+z-.9r&L-/gp+h-09r(#-0_r4N-0Nw82-1;d!s-2Lw9j-:>w:?-:8t2N-;9r';-=ip6[->@p6D-B:r4q-DSe*w-MEw8B-R<a/1-VDp5D-Y=" +
+    "w7:-]8p5b-d=a.z-f<w8g-k7p5G-l;a/B-s9w7N-x6a%1-x<w80-x=w6d-y;w7+-y9a#).'Da&0.(?a%S.(@a!;./Fa'a.0Fw8t.1=a'E.2>" +
+    "a#J.2@a!W.3>a(0.6Ga&R.6Da+l.7Da''.8>a%8.9=a#k.:@a!s.=?a&o.?=w7^.?8a+F.AHa+#.AAv0).BXa(n.BAw6<.C=w5f.C7a#5.F<" +
+    "a)..FFa*9.GAw6}.H>a!Z.H>a)T.IJa%'.JBw8R.J<a&A.JFa#^.L>v0A.MQa(S.M>a't.N=m)t.NIa(6.OFw8'.P6a%d.PEa'D.UCa!y.U?" +
+    "w4u.U6a+j.VIa').WCa!I.XHa%=.XEw5L.Y8a(n.ZCa*+.]=a+'.]Ka)@._Gg'x._4a'[._>g*m.`3w7P.`:g#T.b<g(V.b7v0R.cMw6l.d8" +
+    "t0#.e8g%X.e4w66.e:a+P.fAg#x.g9g*Q.h;g!6.j4w73.j:a)b.kDt0F.k8g&M.l<g!j.m5g&d.m<g%-.n4g(E.n<g+f.n6g##.n3t0/.o>" +
+    "g+;.p8g%P.q7g#L.q8t0T.s8g)I.s4t/u.s9g'p.v=g(k.w8g!b.y5g*R.y5g&t.z8g)-.z4g'`/#7g'@/#4a2]/#Ea27/(F"

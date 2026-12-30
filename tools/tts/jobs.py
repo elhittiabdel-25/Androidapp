@@ -15,7 +15,9 @@ LEAD = {"_lead/nabi": "قَالَ النَّبِيُّ ﷺ:", "_lead/hadith": "�
 
 def texts():
     speech = json.load(open(f"{HERE}/speech.json", encoding="utf-8")); cards = json.load(open(f"{ROOT}/app/src/main/assets/content/cards.json", encoding="utf-8"))["cards"]
-    return {**LEAD, **{f"{c['id']}/{a['key']}": spoken(raw_text(speech[c["id"]], a["key"])) for c in cards for a in c["audio"]}}
+    new = {c: ["title"] + [f"{k}-{i}" for k, n in (("face", "face"), ("deep", "deeper"), ("had", "hadith")) for i in range(len(s[n]))]
+           for c, s in speech.items() if c not in {x["id"] for x in cards}}          # cards that have no sound yet
+    return {**{f"{c}/{k}": spoken(raw_text(speech[c], k)) for c, ks in new.items() for k in ks}, **LEAD, **{f"{c['id']}/{a['key']}": spoken(raw_text(speech[c["id"]], a["key"])) for c in cards for a in c["audio"]}}
 
 
 if __name__ == "__main__":

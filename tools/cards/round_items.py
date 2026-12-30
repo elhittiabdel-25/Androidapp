@@ -39,6 +39,13 @@ taqdirat ilm-ghayb isra-miraj ahl-qibla shahada-muayyan tawba
 bs-faran bs-qaydar bs-futuh bs-ashrat bs-zawjat bs-ikram
 riyad-rahim riyad-jar riyad-afw riyad-ghiba riyad-tathabbut riyad-lan riyad-hijran riyad-salam
 hisn-masjid hisn-istikhara hisn-aduw hisn-salat-nabi hisn-istighfar
+pr-adam-iblis pr-adam-shajara pr-adam-dawud pr-ibnay-adam pr-idris pr-nuh-dawa pr-nuh-ibn pr-nuh-judi pr-hud-rih pr-salih-naqa
+pr-salih-sayha pr-lut-duyuf pr-shuayb-mizan pr-shuayb-zulla pr-ib-asnam pr-ib-sara pr-ib-zamzam pr-ib-atba pr-ib-duyuf pr-ys-ruya
+pr-ys-jubb pr-ys-bab pr-ys-qamis pr-mu-yamm pr-mu-madyan pr-mu-firawn pr-mu-sahara pr-mu-ijl pr-mu-tih pr-mu-khidr-hut pr-mu-khidr-sirr
+pr-yunus-hut pr-yunus-qawm pr-dw-jalut pr-dw-hadid pr-sl-minsa pr-mr-nadhr pr-is-maida
+qs-abudharr-bahth qs-abudharr-sarkha qs-salman-nar qs-dimad qs-thumama qs-ghulaman qs-anas-nadr qs-musab qs-jabir qs-asim qs-khubayb
+qs-julaybib qs-hudhayfa qs-salama-ghara qs-salama-sahman qs-kaab-takhalluf qs-kaab-khamsun qs-asma qs-abuayyub qs-dayf qs-bayruha
+qs-thabit qs-usayd qs-masjid
 nw-02 nw-15 nw-35 nw-36 sira-khuluq sira-wafat
 hajj-wujub hajj-sabi hajj-mahzurat hajj-arafa hajj-tazawwud udh-hukm udh-imsak ram-hilal ram-hayd ram-muftirat
 tar-hukm tar-adad tar-qunut itk-hukm itk-masjid
@@ -262,6 +269,73 @@ ORDER = [
     ("gz-tabuk", "رتّب ما وقع في غزوة تبوك", "",
      ["face:0 | عزم الروم على غزو المسلمين", "face:0 | وحث الأغنياء على الإنفاق", "face:1 | فتصدق أبو بكر بكل ماله",
       "face:2 | وسار في رجب"]),
+    # ---- the stories of the prophets and the companions
+    ("pr-adam-khalq", "رتّب قصة خلق آدم", "",
+     ["face:0 | أخبر الله ملائكته", "face:1 | فخلق آدم من طين", "face:1 | ونفخ فيه الروح", "face:2 | فيسلم عليهم"]),
+    ("pr-ibnay-adam", "رتّب قصة ابني آدم", "",
+     ["face:0 | قرب ابنا آدم قربانا", "face:0 | فاشتعل الحسد", "face:1 | فقال له أخوه إنه لن يمد يده", "face:2 | نفسه زينت له القتل"]),
+    ("pr-nuh-asnam", "كيف بدأت عبادة الأصنام؟ رتّب", "",
+     ["face:0 | كانوا رجالا صالحين", "face:1 | ينصبوا في مجالسهم أنصابا", "face:2 | هلك ذلك الجيل ونسي العلم", "face:2 | عبدت الأصنام"]),
+    ("pr-nuh-safina", "رتّب قصة السفينة", "",
+     ["face:0 | لن يؤمن أحد بعد من آمن", "face:0 | يصنع سفينة", "face:2 | يفور الماء من التنور", "face:2 | حمل من كل نوع زوجين"]),
+    ("pr-nuh-judi", "رتّب نهاية الطوفان", "",
+     ["face:0 | فابتلعت ماءها", "face:0 | ورست السفينة على الجودي", "face:1 | ونادى نوح ربه في ابنه", "face:2 | اهبط بسلام وبركات"]),
+    ("pr-salih-sayha", "رتّب نهاية ثمود", "",
+     ["face:0 | فعقر الناقة", "face:0 | لم يبق لهم إلا ثلاثة أيام", "face:1 | تحالف تسعة مفسدين", "face:2 | وأخذتهم الصيحة"]),
+    ("pr-ib-kawkab", "رتّب ما نظر إليه إبراهيم في مناظرته", "",
+     ["face:1 | كوكب", "face:2 | القمر", "face:2 | الشمس"]),
+    ("pr-ib-asnam", "رتّب قصة إبراهيم مع الأصنام", "",
+     ["face:0 | انتظر إبراهيم حتى خرج القوم", "face:1 | فجعلها قطعا", "face:1 | وترك صنما واحدا", "face:2 | أشار إلى الكبير"]),
+    ("pr-ib-zamzam", "رتّب قصة زمزم", "",
+     ["face:0 | نفد الماء", "face:1 | قامت على الصفا", "face:2 | سمعت صوتا", "face:2 | حتى ظهر الماء"]),
+    ("pr-ib-dhabh", "رتّب قصة الذبح", "",
+     ["face:0 | يهب له ولدا صالحا", "face:0 | رأى أنه يذبحه", "face:1 | فعرض الأمر على ابنه", "face:2 | جاء النداء"]),
+    ("pr-ib-duyuf", "رتّب قصة ضيوف إبراهيم", "",
+     ["face:0 | دخل على إبراهيم ضيوف", "face:0 | وجاء بعجل سمين مشوي", "face:1 | فأحس منهم خوفا", "face:2 | وبشروه بغلام عليم"]),
+    ("pr-ys-jubb", "رتّب ما فعل إخوة يوسف", "",
+     ["face:0 | طلب الإخوة أن يخرج يوسف معهم", "face:1 | فألقوه في البئر", "face:2 | ورجعوا عشاء يبكون"]),
+    ("pr-ys-bab", "رتّب ما وقع ليوسف في مصر", "",
+     ["face:0 | فاشتراه رجل من مصر", "face:1 | وأغلقت الأبواب", "face:1 | وأسرع إلى الباب هاربا", "face:2 | فأمسكت قميصه من خلفه"]),
+    ("pr-ys-malik", "رتّب السنين كما فسرها يوسف", "",
+     ["face:2 | سبع سنين خصب", "face:2 | سبع شداد", "face:2 | عام يغاث فيه الناس"]),
+    ("pr-ys-ikhwa", "رتّب قصة يوسف مع إخوته", "",
+     ["face:0 | فعرفهم ولم يعرفوه", "face:1 | بأخيهم الصغير", "face:1 | ضمه إليه سرا", "face:2 | وضع مكيال الملك في رحل أخيه"]),
+    ("pr-mu-yamm", "رتّب قصة ولادة موسى", "",
+     ["face:0 | ولد موسى", "face:1 | ترضعه", "face:1 | وألقته في اليم", "face:2 | فحمله الماء إلى بيت"]),
+    ("pr-mu-madyan", "رتّب قصة موسى في مدين", "",
+     ["face:0 | وصل موسى إلى مدين", "face:1 | سألهما", "face:2 | فسقى لهما", "face:2 | جلس في الظل"]),
+    ("pr-mu-sahara", "رتّب ما وقع يوم الزينة", "",
+     ["face:0 | جمع فرعون سحرته", "face:1 | ألقوا حبالهم وعصيهم", "face:1 | فأحس موسى في نفسه خوفا", "face:2 | عصاه تبتلع كل ما صنعوا"]),
+    ("pr-mu-bahr", "رتّب قصة البحر", "",
+     ["face:0 | خرج موسى بقومه ليلا", "face:0 | فتبعهم فرعون بجنوده", "face:1 | إنا لمدركون", "face:2 | فضرب البحر بعصاه"]),
+    ("pr-mu-khidr-thalath", "رتّب ما فعل الخضر", "",
+     ["face:1 | فنزع الخضر لوحا منها", "face:2 | قتل غلاما", "face:2 | أقام جدارا مائلا"]),
+    ("pr-ayyub", "رتّب قصة أيوب", "",
+     ["face:0 | ابتلي أيوب", "face:0 | نادى ربه بأدب", "face:1 | فنبع ماء بارد", "face:2 | وأعاد الله إليه أهله"]),
+    ("pr-yunus-hut", "رتّب قصة يونس", "",
+     ["face:0 | فخرج مغاضبا", "face:1 | فركب سفينة ممتلئة", "face:1 | فوقعت القرعة عليه", "face:1 | وابتلعه الحوت"]),
+    ("pr-dw-jalut", "رتّب قصة طالوت", "",
+     ["face:0 | فبعث الله لهم طالوت", "face:1 | امتحنهم بنهر", "face:2 | رأى الباقون جيش جالوت"]),
+    ("pr-sl-hudhud", "رتّب قصة الهدهد", "",
+     ["face:0 | تفقد سليمان الطير", "face:1 | فجاء الهدهد بخبر من سبأ", "face:2 | وأرسل معه كتابا"]),
+    ("pr-is-mahd", "رتّب قصة عيسى في المهد", "",
+     ["face:0 | عادت مريم إلى قومها", "face:0 | فاتهموها", "face:1 | أشارت إليه", "face:2 | فجاءهم الصوت من المهد"]),
+    ("qs-salman-nar", "رتّب رحلة سلمان", "",
+     ["face:1 | فسمع أصوات قوم في كنيسة", "face:1 | فحبسه وجعل في رجليه حديدا", "face:2 | وهرب إلى الشام", "face:2 | ينتقل من عالم إلى عالم"]),
+    ("qs-salman-alamat", "رتّب ما فعل سلمان في المدينة", "",
+     ["face:0 | فعرفها بنخلها", "face:1 | سمع بقدوم النبي ﷺ", "face:2 | هذا صدقة", "face:2 | هذه هدية"]),
+    ("qs-khubayb", "رتّب قصة خبيب مع الطفل", "",
+     ["face:0 | فاستعار شفرة حلاقة", "face:1 | فغفلت عن طفلها", "face:1 | ففزعت", "face:2 | ما كنت لأفعل ذلك"]),
+    ("qs-hudhayfa", "رتّب قصة حذيفة ليلة الأحزاب", "",
+     ["face:1 | سألها ثلاثا فلم يجب أحد", "face:1 | قم يا حذيفة", "face:2 | ذهب عنه البرد"]),
+    ("qs-salama-ghara", "رتّب قصة سلمة", "",
+     ["face:0 | فساقها كلها", "face:1 | فأرسل من يخبر المدينة", "face:1 | وصعد أكمة", "face:2 | انطلق وحده على رجليه"]),
+    ("qs-kaab-bishara", "رتّب قصة بشارة كعب", "",
+     ["face:1 | فسمع صوت صارخ", "face:2 | فخر ساجدا", "face:2 | وأعطى البشير ثوبيه"]),
+    ("qs-dayf", "رتّب قصة الضيف", "",
+     ["face:0 | جاء رجل جائع إلى النبي ﷺ", "face:1 | فأخذه رجل من الأنصار إلى بيته", "face:2 | نومي الصبيان", "face:2 | فأطفأته"]),
+    ("qs-masjid", "رتّب القصة", "",
+     ["face:0 | تنظف مسجد النبي ﷺ", "face:0 | غابت يوما فسأل عنها", "face:1 | ماتت", "face:2 | دلوني على قبرها"]),
     ("four-masail", "رتّب المسائل الأربع", "=", ["العلم", "العمل به", "الدعوة إليه", "الصبر على الأذى فيه"]),
     # ---- the Prophet's words ﷺ and the adhkar, as the card gives them
     ("tawhid-fadl", "رتّب الحديث القدسي", "hadith:1",

@@ -12,21 +12,8 @@ two tags) and whose label is the caption. What may be drawn, and how, is in CODE
 """
 
 
-def I(label, cue=None, at=None, sub="", side=None, value=None, kind=""):
-    d = {"label": label, "cue": cue, "sub": sub, "kind": kind}
-    if at is not None:
-        d["at"] = at
-    if side is not None:
-        d["side"] = side
-    if value is not None:
-        d["value"] = value
-    return d
-
-
-def S(type, items, layout="", title="", tone="", sides=(), note=""):
-    return {"type": type, "layout": layout, "title": title, "tone": tone,
-            "sides": [{"title": t, "tone": k} for t, k in sides], "items": items, "note": note}
-
+from scenes_kit import I, S                          # noqa: E402
+from scenes_tales import TALES                       # noqa: E402  (the stories: tools/scenes/tales.py)
 
 OK, WARN, GOLD = "ok", "warn", "gold"
 
@@ -7798,3 +7785,4 @@ SCENES = {
         I("منديل", None, "deep-1", sub="سَيِّدُ قَوْمِهِ|مِنْدِيلٌ", kind="shmuadhsaad3"),
     ], layout="shmuadhsaad"),
 }
+SCENES.update(TALES)

@@ -19,6 +19,7 @@ from scenes import SCENES                      # noqa: E402
 from categories import CATEGORIES              # noqa: E402
 from shelf import SHELF                        # noqa: E402
 from quiz_choices import QUIZ                  # noqa: E402
+from scenes_tales import TALES                 # noqa: E402
 from gloss import GLOSS                        # noqa: E402
 from round_items import add_play               # noqa: E402
 from build_content import spoken, letters      # noqa: E402
@@ -1256,6 +1257,7 @@ ART_KINDS = {
     "shkhalid": {"shkhalid0", "shkhalid1", "shkhalid2", "shkhalid3"},
     "shmuadhsaad": {"shmuadhsaad0", "shmuadhsaad1", "shmuadhsaad2", "shmuadhsaad3"},
 }
+ART_KINDS.update({s["layout"]: {i["kind"] for i in s["items"]} for s in TALES.values()})
 TARGET = {"title": "title", "face": "face", "deep": "deeper", "had": "hadith"}
 
 errors, notes = [], []

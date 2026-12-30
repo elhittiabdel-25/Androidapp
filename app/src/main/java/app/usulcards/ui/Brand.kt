@@ -190,6 +190,16 @@ fun CategoryGlyph(kind: String, color: Color, size: Dp = 26.dp) {
                 }
                 drawPath(p, color, style = line)
             }
+            "mount" -> {   // the mount and a light on its side: the stories of the prophets
+                val p = Path().apply { moveTo(w * 0.06f, h * 0.88f); lineTo(w * 0.42f, h * 0.2f); lineTo(w * 0.6f, h * 0.52f); lineTo(w * 0.7f, h * 0.4f); lineTo(w * 0.94f, h * 0.88f); close() }
+                drawPath(p, color, style = line)
+                drawCircle(color, w * 0.07f, Offset(w * 0.42f, h * 0.6f))
+                for (k in -1..1) drawLine(color, Offset(w * (0.76f + k * 0.08f), h * (0.2f - (1 - k * k) * 0.02f)), Offset(w * (0.76f + k * 0.12f), h * (0.1f - (1 - k * k) * 0.03f)), sw * 0.7f, StrokeCap.Round)
+            }
+            "roundel" -> {   // three names around one light: the companions
+                drawCircle(color, w * 0.1f, Offset(w * 0.5f, h * 0.52f))
+                for ((x, y) in listOf(0.5f to 0.18f, 0.2f to 0.72f, 0.8f to 0.72f)) drawCircle(color, w * 0.14f, Offset(w * x, h * y), style = line)
+            }
             "chain" -> {   // a chain of three linked rings: the isnad of the hadith
                 for (i in 0 until 3) {
                     val c = Offset(w * (0.22f + 0.28f * i), h * (0.3f + 0.2f * i))

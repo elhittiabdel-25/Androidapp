@@ -14,7 +14,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /*
- * The seventeen cities of the map, each by the building it is known for (or was, in the days of its scholars).
+ * The nineteen cities of the map, each by the building it is known for (or was, in the days of its scholars).
  * A city is drawn in a frame of its own: x from -24 to 24, y from the ground up to about 40, one unit being [CitySite.s].
  * Its windows light up with [CitySite.glow], the part of its paths that is finished.
  */
@@ -144,6 +144,8 @@ internal fun DrawScope.city(id: String, foot: Offset, s: Float, glow: Float) {
             "usra" -> qayrawan()
             "muamalat" -> fas()
             "jinayat" -> qurtuba()
+            "anbiya" -> sinai()
+            "sahaba" -> basra()
         }
     }
 }
@@ -154,7 +156,7 @@ internal fun DrawScope.city(id: String, foot: Offset, s: Float, glow: Float) {
  */
 private val Around = mapOf(
     "hajj" to "k", "sira" to "kp", "tahara" to "vt", "adhkar" to "mt", "manhaj" to "dpw", "quran" to "dpw", "shirk" to "dp", "siyam" to "rp",
-    "tawhid" to "vt", "hadith" to "Mt", "iman" to "Mg", "akhlaq" to "Mt", "atima" to "mg", "tajwid" to "mc", "usra" to "mt", "muamalat" to "vt", "jinayat" to "vt",
+    "tawhid" to "vt", "hadith" to "Mt", "iman" to "Mg", "akhlaq" to "Mt", "atima" to "mg", "tajwid" to "mc", "usra" to "mt", "muamalat" to "vt", "jinayat" to "vt", "anbiya" to "m", "sahaba" to "dpw",
 )
 
 /** The city's own picture, wider than high: its land, its sky, the city in the middle, its garland and the learner's mark. */
@@ -329,6 +331,36 @@ private fun CitySite.diriyah() {
     block(-7f, 14f, 16f, Mud.up(0.14f)); eyes(-4.4f, 11f, 4, 2.9f)
     arch(Mud.down(0.45f), 0f, 0f, 5.6f, 8.4f); rect(Color(0xFF7A4E2C), -2f, 0f, 4f, 5.6f); d.drawLine(Gold, at(0f, 0f), at(0f, 5.6f), 0.4f * s)
     palm(-18f, -2.4f, 10f, 1); palm(17.4f, -2.4f, 11f)
+}
+
+/** The Mount of Sinai: granite heights, the path that climbs them, and the light seen on its side. */
+private fun CitySite.sinai() {
+    val rock = Color(0xFFB9836A)
+    fun peak(l: Float, x: Float, r: Float, h: Float, c: Color) {
+        poly(c.up(0.12f), l, 0f, l + (x - l) * 0.42f, h * 0.5f, l + (x - l) * 0.62f, h * 0.56f, x, h, x + (r - x) * 0.12f, h * 0.62f, x + (r - x) * 0.05f, h * 0.3f, x + (r - x) * 0.2f, 0f)
+        poly(c.down(0.36f), x, h, x + (r - x) * 0.34f, h * 0.68f, x + (r - x) * 0.46f, h * 0.7f, r, 0f, x + (r - x) * 0.2f, 0f, x + (r - x) * 0.05f, h * 0.3f, x + (r - x) * 0.12f, h * 0.62f)
+    }
+    peak(-24f, -13f, 0f, 24f, rock.down(0.12f)); peak(2f, 15f, 24f, 27f, rock.down(0.06f)); peak(-19f, 0f, 19f, 34f, rock)
+    val way = listOf(-7f to 0f, 3f to 5f, -6f to 10.4f, 2f to 15.6f, -4f to 20.4f, 0.4f to 25f)
+    for ((a, b) in way.zip(way.drop(1))) d.drawLine(Pale.copy(alpha = 0.8f), at(a.first, a.second), at(b.first, b.second), 0.7f * s, StrokeCap.Round)
+    val fire = at(-6.4f, 12.6f)
+    d.drawCircle(Brush.radialGradient(listOf(WindowLit.copy(alpha = 0.35f + 0.6f * glow), WindowLit.copy(alpha = 0f)), fire, 9f * s), 9f * s, fire)
+    d.drawCircle(Color(0xFFFFF2C4), 1.5f * s, fire)
+    tree(-19f, -1.6f, 3f); tree(20f, -2f, 3.2f, 1); palm(12f, -2.4f, 8f)
+}
+
+/** Basra: its first mosque of brick and reeds, the date groves and the water of the Shatt. */
+private fun CitySite.basra() {
+    for ((x, h) in listOf(-22f to 17f, -16f to 14f, 17f to 16f, 23f to 19f)) palm(x, 3f, h, h.toInt())
+    val c = Brick.up(0.14f)
+    wall(c, 8.4f, 0f, 6.4f, 27f); rect(Pale, 7.8f, 26.6f, 7.6f, 1.2f); wall(c, 9.4f, 27.8f, 4.4f, 6f); dome(Pale, 11.6f, 34.4f, 2.2f, 3.6f)
+    for (k in 0..2) arch(window, 11.6f, 6f + k * 7f, 1.8f, 4f)
+    wall(Mud.up(0.16f), -18f, 0f, 26.4f, 12f)
+    repeat(14) { d.drawLine(if (it % 2 == 0) Leaf.down(0.1f) else Color(0xFF9DAF5A), at(-18.4f + it * 2.06f, 12.4f), at(-17.4f + it * 2.06f, 15.4f), 1.1f * s, StrokeCap.Round) }
+    arches(Mud.down(0.4f), 5, -15.4f, 0f, 3.8f, 8.8f, 4.9f); arches(window, 5, -15.4f, 0f, 2.6f, 7.2f, 4.9f)
+    oval(Color(0xFF3FA9C4), 0f, -2.6f, 46f, 5f)
+    poly(Color(0xFF7A4E2C), -12f, -1.6f, -2f, -1.6f, -4f, -4f, -10f, -4f); poly(Pale, -7f, -1f, -7f, 6f, -2.4f, 0f)
+    palm(-23f, -1.4f, 11f, 1); palm(20f, -1.6f, 12f)
 }
 
 /** The tall mud minaret of Unayzah in the middle of its palms. */
