@@ -1,1 +1,1 @@
-phones 0 0 rafiqi-phones 1798736566
+start 1 0.35 rafiqi-ear-tlog-try NvidiaTeslaT4 1798736885
