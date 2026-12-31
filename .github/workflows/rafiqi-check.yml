@@ -1,4 +1,4 @@
-name: Where Rafiqi stands on Google Play
+name: Look at Tarteel's published recordings
 on:
   push:
     branches: [rafiqi-check]
@@ -9,4 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && python3 check.py
+      - run: pip install -q huggingface_hub pyarrow soundfile && python3 check.py
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}

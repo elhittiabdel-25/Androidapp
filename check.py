@@ -1,11 +1,27 @@
-"""The size of each ayah of Al-Husary, asked for once; the app shows the size of a surah before it is downloaded."""
-import concurrent.futures as c, urllib.request as u, time
-U = "https://cdn.islamic.network/quran/audio/128/ar.husary/%d.mp3"
-def size(n):
-    for t in range(6):
-        try: return int(u.urlopen(u.Request(U % n, method="HEAD", headers={"User-Agent": "rafiqi"}), timeout=20).headers["Content-Length"])
-        except Exception as e: time.sleep(2 + 3 * t); err = e
-    print("no", n, err); return 0
-with c.ThreadPoolExecutor(6) as p: S = list(p.map(size, range(1, 6237)))
-print("missing", S.count(0))
-for i in range(0, 6236, 60): print("SIZES", i, " ".join(str(round(s / 1000)) for s in S[i:i + 60]))
+"""Can tarteel-ai/tlog be read, under which licence, and what is in it? Prints no recording and no secret."""
+import os, sys, collections, io
+t = os.environ.get("HF_TOKEN", ""); print("RESULT token present:", bool(t.strip()))
+if not t.strip(): sys.exit(0)
+from huggingface_hub import HfApi, hf_hub_download, HfFileSystem
+api = HfApi(token=t.strip()); R = "tarteel-ai/tlog"
+try: w = api.whoami(); print("RESULT token works, role:", w.get("auth", {}).get("accessToken", {}).get("role"))
+except Exception as e: print("RESULT token refused:", type(e).__name__); sys.exit(0)
+i = api.dataset_info(R, files_metadata=True); print("RESULT licence:", (i.card_data or {}).get("license"), "| gated:", i.gated, "| changed:", i.last_modified)
+f = [(s.rfilename, s.size or 0) for s in i.siblings]; print("RESULT files", len(f), "GB", round(sum(s for _, s in f) / 1e9, 1)); print("RESULT kinds", collections.Counter(n.split("/")[-1].split("-")[0] for n, _ in f).most_common(12)); print("RESULT some", f[:4], f[-2:])
+try:
+    p = hf_hub_download(R, "README.md", repo_type="dataset", token=t.strip())
+    print("RESULT access: yes"); print("\n".join("CARD " + l[:400] for l in open(p).read().split("\n")[:110]))
+except Exception as e: print("RESULT access: no,", type(e).__name__); sys.exit(0)
+import pyarrow.parquet as pq, soundfile as sf
+fs = HfFileSystem(token=t.strip())
+seen = set()
+for n, s in f:
+    k = n.split("/")[-1].split("-")[0]
+    if not n.endswith(".parquet") or k in seen: continue
+    seen.add(k); g = pq.ParquetFile(fs.open(f"datasets/{R}/{n}")); print("RESULT", n, "rows", g.metadata.num_rows, "groups", g.num_row_groups, "MB", round(s / 1e6)); print("RESULT columns", g.schema_arrow.names, [str(x) for x in g.schema_arrow.types])
+    b = next(g.iter_batches(batch_size=200)).to_pylist(); a = [r.get("audio") for r in b if isinstance(r.get("audio"), dict) and r["audio"].get("bytes")]
+    d = []
+    for x in a:
+        try: q = sf.info(io.BytesIO(x["bytes"])); d.append((q.duration, q.samplerate, q.format))
+        except Exception as e: d.append((0, 0, type(e).__name__))
+    print("RESULT of 200: seconds in the middle", sorted(x[0] for x in d)[len(d) // 2] if d else None, collections.Counter(x[1:] for x in d).most_common(4)); print("RESULT fields", [{k: (v if not isinstance(v, (dict, bytes)) else "sound") for k, v in r.items()} for r in b[:4]])
