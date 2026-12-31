@@ -1,6 +1,6 @@
 """Rafiqi's second ear, on a Kaggle GPU: a small network (Whisper's encoder) learns from a big one (w2v-BERT, 606M, MIT) which sounds are said in a recitation.
 python ear.py            does everything: fetch, label, teach (one network per GPU), leave ear-<name>.pt and log.txt in OUT
-Sound: RetaSy (CC BY 4.0), quran-audio (CC0), Common Voice Arabic (CC0), quran-recitation-errors (MIT), nurlingo (CC BY 4.0)."""
+Sound: RetaSy (CC BY 4.0), quran-audio (CC0), Common Voice Arabic (CC0), quran-recitation-errors (MIT), nurlingo (CC BY 4.0), tlog by Tarteel AI (CC BY 4.0)."""
 import os,sys,io,json,math,time,glob,re,tarfile,subprocess,pickle,random,collections,unicodedata,traceback
 for k,v in (("HF_HUB_DISABLE_PROGRESS_BARS","1"),("TRANSFORMERS_VERBOSITY","error"),("HF_HOME","/tmp/hf"),("TOKENIZERS_PARALLELISM","false")): os.environ.setdefault(k,v)
 import numpy as np,torch,torch.nn as nn,torch.nn.functional as F
@@ -136,6 +136,14 @@ def reciters(minutes,test):
                     got[v]+=len(b)/14000; yield dict(id=f"{v}:{r['chapter']}:{r['verse']}",voice='q:'+v,sa=(int(r['chapter']),int(r['verse']))),b
             del f
             if not left[i]: os.remove(os.path.realpath(p))
+def phones(limit=None):
+    """tarteel-ai/tlog: people reciting to their phones. phones.py chose them and put them beside this notebook; who recited is not known"""
+    import pyarrow.parquet as pq; n=0
+    for f in sorted(glob.glob(os.environ.get('PHONES','/kaggle/input/**/phones-*.parquet'),recursive=True)):
+        for b in pq.ParquetFile(f).iter_batches(batch_size=128):
+            for r in b.to_pylist():
+                n+=1; yield dict(id='p:'+r['id'],voice='p:'+r['id'],sa=(r['s'],r['a']),far=.35,test=r['test']),r['flac']
+                if limit and n>=limit: return
 def fetch(name,gen,limit=None):
     """-> <name>.i16 and what is in it"""
     from concurrent.futures import ThreadPoolExecutor
@@ -182,12 +190,12 @@ def keep(names,REF):
             if k not in L: why['no label']+=1; continue
             s,t,c=L[k]; rate=len(s)/(i['n']/SR); i=dict(i,said=s,t=t,sure=c)
             if len(s)<2 or rate>28: why['empty']+=1; continue
-            if not i.get('test') and c<-.13: why['unsure']+=1; continue
+            if (not i.get('test') or 'far' in i) and c<-.13: why['unsure']+=1; continue
             if 'sa' in i:
                 r=REF.get(tuple(i['sa']))
                 if not r: why['no text']+=1; continue
                 w=r['p'].split('|'); d=dist((''.join(w[:-1])+r['we']).translate(fold),s.translate(fold))/max(1,len(s)); D.append(d)
-                if d>.10: why['far from the text']+=1; continue
+                if d>i.get('far',.10): why['far from the text']+=1; continue
             if 'text' in i:
                 a,b=bones(i['text']),heard(s); d=dist(a,b)/max(1,len(a)); D.append(d)
                 if d>.22: why['far from the text']+=1; continue
@@ -284,7 +292,8 @@ def exam():
     A=A[:600]; B=[]; rng=np.random.default_rng(5)
     try: S=[Source('unknown')]; B=[(x,''.join(S3[k-1] for k in i)) for x,i in (sample(S,[1.],rng,6.,whole=0.,bend=0.) for _ in range(200))] if S[0].I else []
     except Exception as e: say('no unknown reciters:',e)
-    return A,B
+    X=np.memmap('phones.i16',np.int16,'r'); C=[(np.asarray(X[i['at']:i['at']+i['n']]),i['said']) for i in pickle.load(open('phones.pkl','rb')) if i.get('test') and i['n']<20*SR][:500]
+    return A,B,C
 @torch.no_grad()
 def wrong(m,mel,items,dev):
     e=n=0; o=sorted(range(len(items)),key=lambda k:len(items[k][0]))
@@ -297,10 +306,10 @@ def teach(rank,name,init,layers,lr,total,until,q):
     try:
         dev=f'cuda:{rank}' if NG else 'cpu'; torch.manual_seed(rank)
         if NG: torch.cuda.set_device(rank); torch.backends.cuda.matmul.allow_tf32=True
-        m=whisper(init,layers).to(dev); m.drop=.1; ema={k:v.detach().clone() for k,v in m.state_dict().items()}; test=Ear(m.c1.out_channels,len(m.blocks),m.blocks[0].H).to(dev).eval(); mel=Mel(dev); rooms=Rooms(dev); A,B=exam(); shape=(m.c1.out_channels,len(m.blocks),m.blocks[0].H)
+        m=whisper(init,layers).to(dev); m.drop=.1; ema={k:v.detach().clone() for k,v in m.state_dict().items()}; test=Ear(m.c1.out_channels,len(m.blocks),m.blocks[0].H).to(dev).eval(); mel=Mel(dev); rooms=Rooms(dev); A,B,C=exam(); shape=(m.c1.out_channels,len(m.blocks),m.blocks[0].H)
         head=[p for n,p in m.named_parameters() if n.startswith('head')]; rest=[p for n,p in m.named_parameters() if not n.startswith('head')]; opt=torch.optim.AdamW([dict(params=rest,k=1.),dict(params=head,k=5.)],lr,weight_decay=.02,fused=bool(NG)); sc=torch.amp.GradScaler('cuda',enabled=bool(NG))
-        parts=['ordinary','learn','reciters','speech']; share=[.38,.07,.35,.20]; k=[(p,h) for p,h in zip(parts,share) if os.path.exists(p+'.pkl') and len(pickle.load(open(p+'.pkl','rb')))]
-        D=iter(torch.utils.data.DataLoader(Endless([p for p,_ in k],[h for _,h in k],total,100+rank),batch_size=None,num_workers=2 if NG else 1,prefetch_factor=6,pin_memory=bool(NG))); t0=time.time(); span=until-t0; step=0; tot=collections.deque(maxlen=200); secs=0; next_=t0+min(600,span*.1); best=1e9; say(name,sum(p.numel() for p in m.parameters())/1e6,'M; test',len(A),len(B),'; learns for',round(span/60),'min from',[p for p,_ in k])
+        parts=['ordinary','phones','learn','reciters','speech']; share=[.22,.38,.05,.22,.13]; k=[(p,h) for p,h in zip(parts,share) if os.path.exists(p+'.pkl') and len(pickle.load(open(p+'.pkl','rb')))]
+        D=iter(torch.utils.data.DataLoader(Endless([p for p,_ in k],[h for _,h in k],total,100+rank),batch_size=None,num_workers=2 if NG else 1,prefetch_factor=6,pin_memory=bool(NG))); t0=time.time(); span=until-t0; step=0; tot=collections.deque(maxlen=200); secs=0; next_=t0+min(600,span*.1); best=1e9; say(name,sum(p.numel() for p in m.parameters())/1e6,'M; test',len(A),len(B),len(C),'; learns for',round(span/60),'min from',[p for p,_ in k])
         def save(tag,extra): torch.save(dict(ema={a:b.half() if b.is_floating_point() else b for a,b in ema.items()},shape=shape,reach=0,step=step,**extra),f'{OUT}/ear-{name}{tag}.pt')
         while (now:=time.time())<until:
             x,y,L=next(D); x=x.to(dev,non_blocking=True); y=y.to(dev,non_blocking=True); g=min(1.,(step+1)/400)*(.5*(1+math.cos(math.pi*(now-t0)/span))*.985+.015)
@@ -317,9 +326,9 @@ def teach(rank,name,init,layers,lr,total,until,q):
             if step%20==0: tot.append(float(loss))
             if step in (20,200) or step%2000==0: say(name,'step',step,'loss',round(float(np.mean(tot)),3),f'{secs/(time.time()-t0):.0f}x real time')
             if time.time()>next_:
-                next_=time.time()+(60 if SMOKE else 1200); test.load_state_dict(ema); a,b=wrong(test,mel,A,dev),wrong(test,mel,B,dev) if B else 0.; say(name,'step',step,'loss',round(float(np.mean(tot)),3),f'| ordinary readers {a:.2f}% wrong, unknown reciters mixed {b:.2f}%'); save('',dict(ordinary=a,mixed=b))
-                if a+.5*b<best: best=a+.5*b; save('-best',dict(ordinary=a,mixed=b))
-        test.load_state_dict(ema); a,b=wrong(test,mel,A,dev),wrong(test,mel,B,dev) if B else 0.; say(name,'END step',step,f'| ordinary readers {a:.2f}% wrong, unknown reciters mixed {b:.2f}%'); save('',dict(ordinary=a,mixed=b))
+                next_=time.time()+(60 if SMOKE else 1200); test.load_state_dict(ema); a,b,c=wrong(test,mel,A,dev),wrong(test,mel,B,dev) if B else 0.,wrong(test,mel,C,dev); say(name,'step',step,'loss',round(float(np.mean(tot)),3),f'| ordinary readers {a:.2f}% wrong, unknown reciters mixed {b:.2f}%, phones {c:.2f}%'); save('',dict(ordinary=a,mixed=b))
+                if a+.5*b+.5*c<best: best=a+.5*b+.5*c; save('-best',dict(ordinary=a,mixed=b))
+        test.load_state_dict(ema); a,b,c=wrong(test,mel,A,dev),wrong(test,mel,B,dev) if B else 0.,wrong(test,mel,C,dev); say(name,'END step',step,f'| ordinary readers {a:.2f}% wrong, unknown reciters mixed {b:.2f}%, phones {c:.2f}%'); save('',dict(ordinary=a,mixed=b))
     except Exception: say(name,'FAILED',traceback.format_exc()[-1500:])
     q.put(rank); os._exit(0)
 def spawn(f,args):
@@ -327,12 +336,12 @@ def spawn(f,args):
 def main():
     say('GPUs',NG,[torch.cuda.get_device_name(i) for i in range(NG)],'cores',os.cpu_count(),'torch',torch.__version__,'smoke' if SMOKE else '',HOURS,'h')
     names=[]
-    for n,g,lim in (('ordinary',retasy(),None),('learn',(x for f in (errors,learners) for x in f()),.2 if SMOKE else None),('unknown',reciters(2 if SMOKE else 12,True),None),('reciters',reciters(3 if SMOKE else 100,False),.3 if SMOKE else 55),('speech',speech(.3 if SMOKE else 38),None)):
+    for n,g,lim in (('ordinary',retasy(),None),('learn',(x for f in (errors,learners) for x in f()),.2 if SMOKE else None),('phones',phones(300 if SMOKE else None),None),('unknown',reciters(2 if SMOKE else 12,True),None),('reciters',reciters(3 if SMOKE else 100,False),.3 if SMOKE else 55),('speech',speech(.3 if SMOKE else 38),None)):
         if os.environ.get('ONLY') and n not in os.environ['ONLY'].split(','): continue
         try:
             if fetch(n,g,lim): names.append(n)
         except Exception: say(n,'FAILED',traceback.format_exc()[-900:])
-    if len(names)<5 and not os.environ.get('ONLY'): say('STOPPED: only',names); sys.exit(1) # better no run than one without its best source
+    if len(names)<6 and not os.environ.get('ONLY'): say('STOPPED: only',names); sys.exit(1) # better no run than one without its best source
     of=max(1,NG); spawn(label,[(r,of,names) for r in range(of)]); say('labelled')
     REF=json.load(open(os.environ.get('REF') or fetchref())); REF={(a['s'],a['a']):a for a in REF['ayahs']}; keep(names,REF)
     until=T0+HOURS*3600-240; base=os.environ.get('BASE') or hub('tarteel-ai/whisper-base-ar-quran','pytorch_model.bin','model'); jobs=[(0,'base',base,99,3e-4,384. if NG else 48.,until)]
@@ -341,7 +350,7 @@ def main():
         except Exception as e: say('ours not found:',e); jobs.append((1,'small6',hub('openai/whisper-small','model.safetensors','model'),6,3e-4,320.,until))
     spawn(teach,jobs); say('DONE',[(os.path.basename(f),round(os.path.getsize(f)/1e6)) for f in glob.glob(OUT+'/*.pt')])
 def fetchours():
-    import urllib.request; p=TMP+'/ours.pt'; urllib.request.urlretrieve('https://github.com/elhittiabdel-25/androidapp/releases/download/rafiqi-ear/ear-base-best.pt',p); return p
+    import urllib.request; p=TMP+'/ours.pt'; urllib.request.urlretrieve('https://github.com/elhittiabdel-25/androidapp/releases/download/rafiqi-ear/ear-base.pt',p); return p
 def fetchref():
     import urllib.request; p=TMP+'/reference.json'; urllib.request.urlretrieve('https://raw.githubusercontent.com/elhittiabdel-25/Rafiqi/main/app/src/main/assets/engine/reference.json',p); return p
 if __name__=='__main__': main()

@@ -1,6 +1,6 @@
 name: rafiqi-train
 # Rafiqi's second ear, taught on a Kaggle GPU (the owner's account, through the KAGGLE_JSON secret). Nothing here belongs to Re-Iman.
-# kaggle.cmd: "start <smoke 0|1> <hours> <notebook> <machine, - for any>", "status 0 0 <notebook>" or "fetch 0 0 <notebook>"; pushing a change to it runs it (last word: anything, to make the line differ).
+# kaggle.cmd: "start <smoke 0|1> <hours> <notebook> <machine, - for any>", "status 0 0 <notebook>", "phones <smoke> 0 rafiqi-phones" or "fetch 0 0 <notebook>"; pushing a change to it runs it (last word: anything, to make the line differ).
 # start pushes ear.py as the private script <user>/rafiqi-ear; fetch puts what it left into the pre-release "rafiqi-ear".
 on:
   push:
@@ -11,18 +11,26 @@ permissions:
 jobs:
   kaggle:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: Kaggle
         env:
           KAGGLE_JSON: ${{ secrets.KAGGLE_JSON }}
           GH_TOKEN: ${{ github.token }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }} # opens tarteel-ai/tlog, whose conditions the owner accepted; only phones.py reads it
         run: |
           read -r ACT SMOKE HOURS NAME SHAPE REST < kaggle.cmd; case "$NAME" in rafiqi-*) ;; *) exit 1;; esac
           mkdir -p ~/.kaggle && printf '%s' "$KAGGLE_JSON" > ~/.kaggle/kaggle.json && chmod 600 ~/.kaggle/kaggle.json
           pip install -q kaggle
           KU=$(python -c "import json,os;print(json.load(open(os.path.expanduser('~/.kaggle/kaggle.json')))['username'])"); K="$KU/$NAME"
+          if [ "$ACT" = phones ]; then # the recordings become a private dataset of the owner's, <user>/<notebook>
+            pip install -q huggingface_hub pyarrow soundfile soxr; SMOKE=$SMOKE python phones.py ds 2>&1 | grep -E "^(RESULT|Traceback|[A-Za-z.]*Error)"
+            [ "$SMOKE" = 1 ] && exit 0
+            printf '{"title":"%s","id":"%s","licenses":[{"name":"CC-BY-4.0"}]}' "$NAME" "$K" > ds/dataset-metadata.json
+            { kaggle datasets status "$K" 2>/dev/null | grep -q ready && kaggle datasets version -p ds -m again || kaggle datasets create -p ds; } 2>&1 | tail -3 | sed "s/$KU/***/g; s/^/RESULT /"
+            for i in $(seq 40); do sleep 30; s=$(kaggle datasets status "$K" 2>&1 | tail -1); [ "$s" = ready ] && break; done; echo "RESULT dataset: $s" | sed "s/$KU/***/g"; exit 0
+          fi
           if [ "$ACT" = drop ]; then kaggle kernels delete -y "$K" 2>&1 | sed "s/$KU/***/g" || kaggle kernels delete --help | head -12; exit 0; fi # only this notebook, which starts with rafiqi-
           if [ "$ACT" = start ]; then
             mkdir nb && SMOKE=$SMOKE HOURS=$HOURS K="$K" SHAPE="$SHAPE" python - <<'P'
@@ -33,7 +41,7 @@ jobs:
           sys.exit(subprocess.call([sys.executable, "/tmp/ear.py"], env=dict(os.environ, SMOKE="{os.environ["SMOKE"]}", HOURS="{os.environ["HOURS"]}")))
           '''.replace("\n          ", "\n"))
           json.dump(dict(id=os.environ["K"], title=os.environ["K"].split("/")[1], code_file="main.py", language="python", kernel_type="script", is_private=True, enable_gpu=True, enable_internet=True,
-                         dataset_sources=[], competition_sources=[], kernel_sources=[], **({} if os.environ["SHAPE"] == "-" else dict(machine_shape=os.environ["SHAPE"]))), open("nb/kernel-metadata.json", "w"))
+                         dataset_sources=[os.environ["K"].split("/")[0] + "/rafiqi-phones"], competition_sources=[], kernel_sources=[], **({} if os.environ["SHAPE"] == "-" else dict(machine_shape=os.environ["SHAPE"]))), open("nb/kernel-metadata.json", "w"))
           P
             python -m py_compile nb/main.py && kaggle kernels push -p nb | sed "s/$KU/***/g"
             sleep 45
