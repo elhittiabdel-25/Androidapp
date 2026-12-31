@@ -41,7 +41,7 @@ jobs:
           sys.exit(subprocess.call([sys.executable, "/tmp/ear.py"], env=dict(os.environ, SMOKE="{os.environ["SMOKE"]}", HOURS="{os.environ["HOURS"]}")))
           '''.replace("\n          ", "\n"))
           json.dump(dict(id=os.environ["K"], title=os.environ["K"].split("/")[1], code_file="main.py", language="python", kernel_type="script", is_private=True, enable_gpu=True, enable_internet=True,
-                         dataset_sources=[os.environ["K"].split("/")[0] + "/rafiqi-phones"], competition_sources=[], kernel_sources=[], **({} if os.environ["SHAPE"] == "-" else dict(machine_shape=os.environ["SHAPE"]))), open("nb/kernel-metadata.json", "w"))
+                         dataset_sources=[os.environ["K"].split("/")[0] + "/rafiqi-phones"], competition_sources=[], kernel_sources=[os.environ["K"].split("/")[0] + "/rafiqi-ear-voices"], **({} if os.environ["SHAPE"] == "-" else dict(machine_shape=os.environ["SHAPE"]))), open("nb/kernel-metadata.json", "w"))
           P
             python -m py_compile nb/main.py && kaggle kernels push -p nb | sed "s/$KU/***/g"
             sleep 45

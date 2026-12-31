@@ -335,6 +335,7 @@ def spawn(f,args):
     c=mp.get_context('spawn'); q=c.Queue(); P=[c.Process(target=f,args=(*a,q)) for a in args]; [p.start() for p in P]; [p.join() for p in P]
 def main():
     say('GPUs',NG,[torch.cuda.get_device_name(i) for i in range(NG)],'cores',os.cpu_count(),'torch',torch.__version__,'smoke' if SMOKE else '',HOURS,'h')
+    if NG>1: say('starts from',fetchours())
     names=[]
     for n,g,lim in (('ordinary',retasy(),None),('learn',(x for f in (errors,learners) for x in f()),.2 if SMOKE else None),('phones',phones(300 if SMOKE else None),None),('unknown',reciters(2 if SMOKE else 12,True),None),('reciters',reciters(3 if SMOKE else 100,False),.3 if SMOKE else 55),('speech',speech(.3 if SMOKE else 38),None)):
         if os.environ.get('ONLY') and n not in os.environ['ONLY'].split(','): continue
@@ -347,10 +348,14 @@ def main():
     until=T0+HOURS*3600-240; base=os.environ.get('BASE') or hub('tarteel-ai/whisper-base-ar-quran','pytorch_model.bin','model'); jobs=[(0,'base',base,99,3e-4,384. if NG else 48.,until)]
     if NG>1:
         try: jobs.append((1,'more',fetchours(),99,1.5e-4,384.,until))
-        except Exception as e: say('ours not found:',e); jobs.append((1,'small6',hub('openai/whisper-small','model.safetensors','model'),6,3e-4,320.,until))
+        except Exception as e: say('STOPPED:',e); sys.exit(1)
     spawn(teach,jobs); say('DONE',[(os.path.basename(f),round(os.path.getsize(f)/1e6)) for f in glob.glob(OUT+'/*.pt')])
 def fetchours():
-    import urllib.request; p=TMP+'/ours.pt'; urllib.request.urlretrieve('https://github.com/elhittiabdel-25/androidapp/releases/download/rafiqi-ear/ear-app.pt',p); return p
+    """the network in the app now, as its own training left it; checked, because another one must not take its place"""
+    import hashlib,shutil
+    for f in glob.glob('/kaggle/input/**/ear-base.pt',recursive=True):
+        if hashlib.sha256(open(f,'rb').read()).hexdigest()=='4042c889517f0de9f55398718f2b143124dbdc66fe406686b9603bf8efa02ca8': return shutil.copy(f,TMP+'/ours.pt')
+    raise RuntimeError('the network of the app is not beside this notebook')
 def fetchref():
     import urllib.request; p=TMP+'/reference.json'; urllib.request.urlretrieve('https://raw.githubusercontent.com/elhittiabdel-25/Rafiqi/main/app/src/main/assets/engine/reference.json',p); return p
 if __name__=='__main__': main()

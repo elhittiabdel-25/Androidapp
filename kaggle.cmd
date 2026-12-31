@@ -1,1 +1,1 @@
-fetch 0 0 rafiqi-ear-tlog-try 1798738398
+start 0 7.5 rafiqi-ear-tlog NvidiaTeslaT4 1798738489
