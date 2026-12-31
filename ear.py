@@ -350,7 +350,7 @@ def main():
         except Exception as e: say('ours not found:',e); jobs.append((1,'small6',hub('openai/whisper-small','model.safetensors','model'),6,3e-4,320.,until))
     spawn(teach,jobs); say('DONE',[(os.path.basename(f),round(os.path.getsize(f)/1e6)) for f in glob.glob(OUT+'/*.pt')])
 def fetchours():
-    import urllib.request; p=TMP+'/ours.pt'; urllib.request.urlretrieve('https://github.com/elhittiabdel-25/androidapp/releases/download/rafiqi-ear/ear-base.pt',p); return p
+    import urllib.request; p=TMP+'/ours.pt'; urllib.request.urlretrieve('https://github.com/elhittiabdel-25/androidapp/releases/download/rafiqi-ear/ear-app.pt',p); return p
 def fetchref():
     import urllib.request; p=TMP+'/reference.json'; urllib.request.urlretrieve('https://raw.githubusercontent.com/elhittiabdel-25/Rafiqi/main/app/src/main/assets/engine/reference.json',p); return p
 if __name__=='__main__': main()
